@@ -3,7 +3,7 @@
   <img src="./PreviewIcon.png?v=2" alt="App Icon" width="150">
   <br>
   <h1>Gestalt</h1>
-  <p>精简版 iOS / iPadOS MobileGestalt 配置工具（中英双语）</p>
+  <p>精简版 iOS / iPadOS MobileGestalt 配置工具</p>
   <p>支持 iOS / iPadOS 27.0 – 27.2.1 / 27.3 beta 1</p>
 </div>
 
