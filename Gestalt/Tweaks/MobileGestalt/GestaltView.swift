@@ -83,14 +83,19 @@ struct GestaltView: View {
 
                     if showRegionTweak || mgOverrideGates || store.mgRegionRestrictionsBinding().wrappedValue {
                         PlainToggle(L("更改地区"), isOn: store.mgRegionRestrictionsBinding())
+                        Picker("目标地区", selection: store.mgTargetRegionBinding()) {
+                            ForEach(MGTargetRegion.allCases) { region in
+                                Text(region.displayName).tag(region)
+                            }
+                        }
                         if store.mgRegionRestrictionsBinding().wrappedValue {
                             HStack(spacing: 10) {
                                 Picker("修改模式", selection: store.mgRegionUnlockModeBinding()) {
-                                    Text("完整美版 LL + LL/A").tag(MGRegionUnlockMode.fullUS)
-                                    Text("仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）").tag(MGRegionUnlockMode.regionCodeOnly)
+                                    Text("完整\(store.preferredTargetRegion.displayName) \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
+                                    Text("仅改区域代码 \(store.targetRegionCode)（保留 CH/A 后缀与双卡兼容）").tag(MGRegionUnlockMode.regionCodeOnly)
                                 }
                                 Button {
-                                    Alertinator.shared.alert(title: L("地区修改模式说明"), body: MGMsg.regionModeInfo)
+                                    Alertinator.shared.alert(title: L("地区修改模式说明"), body: MGMsg.regionModeInfo(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
                                 } label: {
                                     Image(systemName: "info.circle")
                                         .frame(width: 24, height: 22)
@@ -101,7 +106,7 @@ struct GestaltView: View {
                                 HStack {
                                     Text("监管型号")
                                     Spacer()
-                                    TextField("如 A3473", text: store.mgRegModelBinding())
+                                    TextField("如 \(store.expectedTargetRegModel ?? "A3473")", text: store.mgRegModelBinding())
                                         .multilineTextAlignment(.trailing)
                                         .textInputAutocapitalization(.characters)
                                         .autocorrectionDisabled()
@@ -124,7 +129,7 @@ struct GestaltView: View {
                 }
             }
             .navigationTitle("Gestalt")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -154,7 +159,7 @@ struct GestaltView: View {
                                 .modifier(SectionPlatter())
                             InfoSheetCell(title: L("Apple 智能与机型伪装"), symbol: "apple.intelligence", context: MGMsg.spoofAI)
                             InfoSheetCell(title: L("iPadOS 界面模式"), symbol: "ipad", context: MGMsg.ipadOS)
-                            InfoSheetCell(title: L("解除地区限制（国行解锁）"), symbol: "map", context: MGMsg.region)
+                            InfoSheetCell(title: L("解除地区限制（国行解锁）"), symbol: "map", context: MGMsg.regionUnlockPrompt(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
                         } button: {
                             Button(idiotButtonTimerComplete ? L("我已知晓，查看变更预览") : L("请阅读上方提示（4 秒）...")) {
                                 hasShownSheet = true

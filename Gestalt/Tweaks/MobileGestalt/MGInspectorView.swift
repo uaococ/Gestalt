@@ -22,30 +22,38 @@ struct AppleIntelligenceCheckupCard: View {
         let isLiveActive: Bool
     }
 
-    private var expectedUSModel: String {
+    private var expectedRegionModel: String {
         let hwProd = originalHardwareProductType()
         let ogReg = (store.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? ""
-        return usRegulatoryModelNumber(productType: hwProd, originalRegModel: ogReg) ?? "A3473"
+        if let m = regionalRegulatoryModelNumber(region: store.preferredTargetRegion, productType: hwProd, originalRegModel: ogReg) {
+            return m
+        }
+        let staged = (store.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
+        if !staged.isEmpty { return staged }
+        if !ogReg.isEmpty { return ogReg }
+        return "A3473"
     }
 
     private var factors: [FactorItem] {
-        // 1. RegionCode & RegionInfoFromSysconfig
+        // 1. RegionCode & RegionInfoFromSysconfig (target = selected region, generation-aware code)
+        let targetCode = store.targetRegionCode
+        let targetSuffix = store.targetRegionSuffix
         let stagedRegCode = (store.cacheExtra[MGKey.regionCode] as? String) ?? ""
         let stagedSysconfig = (store.cacheExtra[MGKey.regionSysconfig] as? String) ?? ""
         let ogRegCode = (store.originalCacheExtraValue(forKey: MGKey.regionCode) as? String) ?? stagedRegCode
         let isNativeNonRestrictedRegion = !ogRegCode.isEmpty && ogRegCode != "CH" && ogRegCode != "ZA"
-        let isLLOnlyMode = (stagedRegCode == "LL" && stagedSysconfig != "LL/A")
-        let regionReady = (stagedRegCode == "LL") || (isNativeNonRestrictedRegion && stagedRegCode != "CH")
+        let isRegionCodeOnlyMode = (stagedRegCode == targetCode && stagedSysconfig != targetSuffix)
+        let regionReady = (stagedRegCode == targetCode) || (isNativeNonRestrictedRegion && stagedRegCode != "CH")
         let liveRegion = mgQueryLiveString(forKey: MGKey.regionCode) ?? ""
         let regionLiveOK = !liveRegion.isEmpty && liveRegion != "CH" && liveRegion != "ZA"
 
-        // 2. US RegulatoryModelNumber (97JDvERpVwO+GHtthIh7hA) or Kept Factory Model in LL-Only Mode
+        // 2. RegulatoryModelNumber (97JDvERpVwO+GHtthIh7hA) for the selected region, or Kept Factory Model in region-code-only mode
         let stagedRegModel = (store.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
         let ogRegModel = (store.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? ""
-        let usTarget = expectedUSModel
-        let regModelReady = isLLOnlyMode
+        let targetModel = expectedRegionModel
+        let regModelReady = isRegionCodeOnlyMode
             ? !stagedRegModel.isEmpty
-            : ((!stagedRegModel.isEmpty && (stagedRegModel == usTarget || (stagedRegModel.hasPrefix("A") && stagedRegModel != ogRegModel))) || (isNativeNonRestrictedRegion && !stagedRegModel.isEmpty))
+            : ((!stagedRegModel.isEmpty && (stagedRegModel == targetModel || (stagedRegModel.hasPrefix("A") && stagedRegModel != ogRegModel))) || (isNativeNonRestrictedRegion && !stagedRegModel.isEmpty))
         let liveRegModel = mgQueryLiveString(forKey: MGKey.regModelNumber) ?? ""
         let regModelLiveOK = !liveRegModel.isEmpty && (liveRegModel == stagedRegModel || isNativeNonRestrictedRegion)
 
@@ -108,14 +116,14 @@ struct AppleIntelligenceCheckupCard: View {
         return [
             FactorItem(
                 id: "region",
-                title: isLLOnlyMode ? L("1. 区域代码标识 (仅 LL 兼容模式)") : L("1. 销售地区标识 (LL / LL/A)"),
+                title: isRegionCodeOnlyMode ? L("1. 区域代码标识 (仅 \(targetCode) 兼容模式)") : L("1. 销售地区标识 (\(targetCode) / \(targetSuffix))"),
                 detail: L("配置：\(regCodeDisplay) / \(sysconfigDisplay) · 真机实时：\(liveRegionDisplay)"),
                 isReady: regionReady,
                 isLiveActive: regionLiveOK
             ),
             FactorItem(
                 id: "regmodel",
-                title: isLLOnlyMode ? L("2. 监管型号（保留原厂 \(keptRegModelDisplay)）") : L("2. 监管型号 (\(usTarget))"),
+                title: isRegionCodeOnlyMode ? L("2. 监管型号（保留原厂 \(keptRegModelDisplay)）") : L("2. 监管型号 (\(targetModel))"),
                 detail: L("配置：\(stagedRegModelDisplay) · 真机实时：\(liveRegModelDisplay)"),
                 isReady: regModelReady,
                 isLiveActive: regModelLiveOK

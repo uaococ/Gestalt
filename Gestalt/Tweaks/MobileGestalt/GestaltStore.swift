@@ -29,8 +29,17 @@ enum MGRegionUnlockMode: String, CaseIterable, Identifiable {
 
 enum MGMsg {
     // warnings
-    static var region: String { L("开启后默认把销售地区改为完整美版 (LL + LL/A) 并映射对应美版监管型号 (Axxxx)；你也可在下方子选项切换为「仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。") }
-    static var regionModeInfo: String { L("【地区修改模式细化说明】\n\n1. 完整美版 LL + LL/A（默认）：\n同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。") }
+    static func regionUnlockPrompt(region: MGTargetRegion, productType: String) -> String {
+        let code = region.regionCode(forProductType: productType)
+        let suffix = region.regionSuffix(forProductType: productType)
+        return L("开启后默认把销售地区改为完整\(region.displayName) (\(code) + \(suffix)) 并映射对应\(region.displayName)监管型号 (Axxxx)；你也可在下方子选项切换为「仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。")
+    }
+    static func regionModeInfo(region: MGTargetRegion, productType: String) -> String {
+        let name = region.displayName
+        let code = region.regionCode(forProductType: productType)
+        let suffix = region.regionSuffix(forProductType: productType)
+        return L("【地区修改模式细化说明】\n\n1. 完整\(name) \(code) + \(suffix)（默认）：\n同时将区域代码改为 \(code)、系统销售地区改为 \(suffix)，并自动填入对应的\(name)监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 \(code)，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽目标地区型号引发基带卡槽冲突。")
+    }
     static var ipadOS: String { L("如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。") }
     static var support: String { L("请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。") }
     static var mgReset: String { L("重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。") }
@@ -406,9 +415,31 @@ final class GestaltStore: ObservableObject {
         }
     }
 
+    // 目标地区（更改地区要改成的地区，默认美国；与 MGRegionUnlockMode 分开保存）
+    var preferredTargetRegion: MGTargetRegion {
+        get {
+            let raw = UserDefaults.standard.string(forKey: MGTargetRegion.defaultsKey) ?? MGTargetRegion.us.rawValue
+            return MGTargetRegion(rawValue: raw) ?? .us
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: MGTargetRegion.defaultsKey)
+        }
+    }
+
+    /// 当前所选目标地区的地区代码 / 销售地区后缀（按机型分代：iPhone 17+ 代码不同）
+    var targetRegionCode: String { preferredTargetRegion.regionCode(forProductType: originalHardwareProductType()) }
+    var targetRegionSuffix: String { preferredTargetRegion.regionSuffix(forProductType: originalHardwareProductType()) }
+
+    /// 当前所选目标地区对应的监管型号（无映射时为 nil，如 iPad 选非美地区）
+    var expectedTargetRegModel: String? {
+        let prodType = originalHardwareProductType()
+        let ogReg = (self.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? (self.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
+        return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
+    }
+
     var currentRegionUnlockMode: MGRegionUnlockMode {
-        if (self.cacheExtra[MGKey.regionCode] as? String) == "LL" {
-            return ((self.cacheExtra[MGKey.regionSysconfig] as? String) == "LL/A") ? .fullUS : .regionCodeOnly
+        if (self.cacheExtra[MGKey.regionCode] as? String) == targetRegionCode {
+            return ((self.cacheExtra[MGKey.regionSysconfig] as? String) == targetRegionSuffix) ? .fullUS : .regionCodeOnly
         }
         return preferredRegionUnlockMode
     }
@@ -464,12 +495,12 @@ final class GestaltStore: ObservableObject {
     func mgRegionRestrictionsBinding() -> Binding<Bool> {
         return Binding<Bool>(
             get: {
-                return self.cacheExtra[MGKey.regionCode] as? String == "LL"
+                return self.cacheExtra[MGKey.regionCode] as? String == self.targetRegionCode
             },
             set: { enabled in
                 self.objectWillChange.send()
                 if enabled {
-                    Alertinator.shared.alert(title: L("解除地区限制提示"), body: MGMsg.region)
+                    Alertinator.shared.alert(title: L("解除地区限制提示"), body: MGMsg.regionUnlockPrompt(region: self.preferredTargetRegion, productType: originalHardwareProductType()))
                     self.applyRegionUnlock(mode: self.preferredRegionUnlockMode)
                 } else {
                     if let ogCode = self.originalCacheExtraValue(forKey: MGKey.regionCode) as? String, !ogCode.isEmpty {
@@ -503,28 +534,45 @@ final class GestaltStore: ObservableObject {
             set: { newMode in
                 self.objectWillChange.send()
                 self.preferredRegionUnlockMode = newMode
-                if (self.cacheExtra[MGKey.regionCode] as? String) == "LL" {
+                if (self.cacheExtra[MGKey.regionCode] as? String) == self.targetRegionCode {
                     self.applyRegionUnlock(mode: newMode)
                 }
             }
         )
     }
 
-    func applyRegionUnlock(mode: MGRegionUnlockMode) {
-        self.cacheExtra[MGKey.regionCode] = "LL"
+    func mgTargetRegionBinding() -> Binding<MGTargetRegion> {
+        return Binding<MGTargetRegion>(
+            get: { self.preferredTargetRegion },
+            set: { newRegion in
+                let wasOn = self.mgRegionRestrictionsBinding().wrappedValue
+                self.objectWillChange.send()
+                self.preferredTargetRegion = newRegion
+                if wasOn {
+                    self.applyRegionUnlock(mode: self.preferredRegionUnlockMode, region: newRegion)
+                }
+            }
+        )
+    }
+
+    func applyRegionUnlock(mode: MGRegionUnlockMode, region: MGTargetRegion? = nil) {
+        let target = region ?? preferredTargetRegion
+        let prodType = originalHardwareProductType()
+        let code = target.regionCode(forProductType: prodType)
+        let suffix = target.regionSuffix(forProductType: prodType)
+        self.cacheExtra[MGKey.regionCode] = code
         switch mode {
         case .fullUS:
-            self.cacheExtra[MGKey.regionSysconfig] = "LL/A"
+            self.cacheExtra[MGKey.regionSysconfig] = suffix
             if !raveSupported(), self.originalCacheExtraValue(forKey: MGKey.regionInfo) != nil {
-                self.cacheExtra[MGKey.regionInfo] = "LL/A"
+                self.cacheExtra[MGKey.regionInfo] = suffix
             } else {
                 self.cacheExtra.removeObject(forKey: MGKey.regionInfo)
             }
-            // Always prefer true factory hardware ProductType so model spoofing never mismatches US A-model number
-            let prodType = originalHardwareProductType()
+            // Always prefer true factory hardware ProductType so model spoofing never mismatches the target region A-model number
             let ogRegModel = (self.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? (self.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
-            if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ogRegModel) {
-                self.cacheExtra[MGKey.regModelNumber] = usModel
+            if let model = regionalRegulatoryModelNumber(region: target, productType: prodType, originalRegModel: ogRegModel) {
+                self.cacheExtra[MGKey.regModelNumber] = model
             }
         case .regionCodeOnly:
             if raveSupported() {
@@ -538,7 +586,7 @@ final class GestaltStore: ObservableObject {
     }
 
     func applyUSRegionAndRegulatoryModel() {
-        applyRegionUnlock(mode: .fullUS)
+        applyRegionUnlock(mode: .fullUS, region: .us)
     }
     
     func mgRegModelBinding() -> Binding<String> {

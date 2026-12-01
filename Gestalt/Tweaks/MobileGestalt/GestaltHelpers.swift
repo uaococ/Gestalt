@@ -900,6 +900,111 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
     return productTypeMap[productType]
 }
 
+// MARK: - Multi-region support
+
+/// Target region for 更改地区 (region unlock). Default is US (.us), preserving the original behaviour.
+enum MGTargetRegion: String, CaseIterable, Identifiable {
+    case us = "us"
+    case jp = "jp"
+    case tw = "tw"
+    case hk = "hk"
+    case sg = "sg"
+    case uk = "uk"
+    case de = "de"
+
+    static let defaultsKey = "mgTargetRegion"
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .us: return L("美国")
+        case .jp: return L("日本")
+        case .tw: return L("台湾")
+        case .hk: return L("香港")
+        case .sg: return L("新加坡")
+        case .uk: return L("英国")
+        case .de: return L("德国")
+        }
+    }
+
+    /// MobileGestalt RegionCode for this region. Region codes changed with iPhone 17:
+    /// Taiwan / Hong Kong / Singapore / UK use different codes on iPhone 17+ (iPhone18,x / iPhone19,x)
+    /// than on earlier generations. Apple publishes no official RegionCode list; these come from
+    /// retail part numbers (suffix = code + "/A") and community lists (The Apple Wiki Model Regions).
+    func regionCode(forProductType productType: String) -> String {
+        let is17Plus = productType.hasPrefix("iPhone18,") || productType.hasPrefix("iPhone19,")
+        switch self {
+        case .us: return "LL"
+        case .jp: return "J"
+        case .tw: return is17Plus ? "ZP" : "TA"
+        case .hk: return is17Plus ? "ZA" : "ZP"
+        case .sg: return is17Plus ? "X" : "ZA"
+        case .uk: return is17Plus ? "QN" : "B"
+        case .de: return "ZD"
+        }
+    }
+
+    func regionSuffix(forProductType productType: String) -> String {
+        regionCode(forProductType: productType) + "/A"
+    }
+}
+
+/// One iPhone model with its RegulatoryModelNumber (Axxxx) per region.
+/// Source: Apple Support "Identify your iPhone model" (support.apple.com/en-us/108044).
+/// Taiwan / Singapore / UK / Germany usually share one number ("other countries and regions").
+private struct MGRegionModelGroup {
+    let productTypes: [String]
+    /// MGTargetRegion.rawValue -> A-number
+    let numbers: [String: String]
+}
+
+private let mgRegionModelGroups: [MGRegionModelGroup] = [
+    // iPhone 14 Series
+    MGRegionModelGroup(productTypes: ["iPhone14,7"], numbers: ["us": "A2649", "jp": "A2881", "tw": "A2882", "hk": "A2884", "sg": "A2882", "uk": "A2882", "de": "A2882"]),
+    MGRegionModelGroup(productTypes: ["iPhone14,8"], numbers: ["us": "A2632", "jp": "A2885", "tw": "A2886", "hk": "A2888", "sg": "A2886", "uk": "A2886", "de": "A2886"]),
+    MGRegionModelGroup(productTypes: ["iPhone15,2"], numbers: ["us": "A2650", "jp": "A2889", "tw": "A2890", "hk": "A2892", "sg": "A2890", "uk": "A2890", "de": "A2890"]),
+    MGRegionModelGroup(productTypes: ["iPhone15,3"], numbers: ["us": "A2651", "jp": "A2893", "tw": "A2894", "hk": "A2896", "sg": "A2894", "uk": "A2894", "de": "A2894"]),
+    // iPhone 15 Series
+    MGRegionModelGroup(productTypes: ["iPhone15,4"], numbers: ["us": "A2846", "jp": "A3089", "tw": "A3090", "hk": "A3092", "sg": "A3090", "uk": "A3090", "de": "A3090"]),
+    MGRegionModelGroup(productTypes: ["iPhone15,5"], numbers: ["us": "A2847", "jp": "A3093", "tw": "A3094", "hk": "A3096", "sg": "A3094", "uk": "A3094", "de": "A3094"]),
+    MGRegionModelGroup(productTypes: ["iPhone16,1"], numbers: ["us": "A2848", "jp": "A3101", "tw": "A3102", "hk": "A3104", "sg": "A3102", "uk": "A3102", "de": "A3102"]),
+    MGRegionModelGroup(productTypes: ["iPhone16,2"], numbers: ["us": "A2849", "jp": "A3105", "tw": "A3106", "hk": "A3108", "sg": "A3106", "uk": "A3106", "de": "A3106"]),
+    // iPhone 16 / 16e Series
+    MGRegionModelGroup(productTypes: ["iPhone17,3"], numbers: ["us": "A3081", "jp": "A3286", "tw": "A3287", "hk": "A3288", "sg": "A3287", "uk": "A3287", "de": "A3287"]),
+    MGRegionModelGroup(productTypes: ["iPhone17,4"], numbers: ["us": "A3082", "jp": "A3289", "tw": "A3290", "hk": "A3291", "sg": "A3290", "uk": "A3290", "de": "A3290"]),
+    MGRegionModelGroup(productTypes: ["iPhone17,1"], numbers: ["us": "A3083", "jp": "A3292", "tw": "A3293", "hk": "A3294", "sg": "A3293", "uk": "A3293", "de": "A3293"]),
+    MGRegionModelGroup(productTypes: ["iPhone17,2"], numbers: ["us": "A3084", "jp": "A3295", "tw": "A3296", "hk": "A3297", "sg": "A3296", "uk": "A3296", "de": "A3296"]),
+    // iPhone 16e: Japan A3409 per Apple's page (one secondary source lists A3408 instead — unverified)
+    MGRegionModelGroup(productTypes: ["iPhone17,5"], numbers: ["us": "A3212", "jp": "A3409", "tw": "A3409", "hk": "A3409", "sg": "A3409", "uk": "A3409", "de": "A3409"]),
+    // iPhone 17 / Air / 17e Series
+    MGRegionModelGroup(productTypes: ["iPhone18,3"], numbers: ["us": "A3258", "jp": "A3519", "tw": "A3520", "hk": "A3520", "sg": "A3520", "uk": "A3520", "de": "A3520"]),
+    MGRegionModelGroup(productTypes: ["iPhone18,1"], numbers: ["us": "A3256", "jp": "A3522", "tw": "A3523", "hk": "A3523", "sg": "A3523", "uk": "A3523", "de": "A3523"]),
+    MGRegionModelGroup(productTypes: ["iPhone18,2"], numbers: ["us": "A3257", "jp": "A3525", "tw": "A3526", "hk": "A3526", "sg": "A3526", "uk": "A3526", "de": "A3526"]),
+    MGRegionModelGroup(productTypes: ["iPhone18,4"], numbers: ["us": "A3260", "jp": "A3516", "tw": "A3517", "hk": "A3517", "sg": "A3517", "uk": "A3517", "de": "A3517"]),
+    MGRegionModelGroup(productTypes: ["iPhone18,5"], numbers: ["us": "A3575", "jp": "A3575", "tw": "A3634", "hk": "A3634", "sg": "A3634", "uk": "A3634", "de": "A3634"]),
+    // iPhone 18 Pro / Pro Max / Duo Series (base iPhone 18 has no non-US rows: Apple has not released it)
+    MGRegionModelGroup(productTypes: ["iPhone19,2", "iPhone19,6"], numbers: ["us": "A3472", "jp": "A3713", "tw": "A3714", "hk": "A3714", "sg": "A3714", "uk": "A3714", "de": "A3714"]),
+    MGRegionModelGroup(productTypes: ["iPhone19,3", "iPhone19,7"], numbers: ["us": "A3473", "jp": "A3716", "tw": "A3717", "hk": "A3717", "sg": "A3717", "uk": "A3717", "de": "A3717"]),
+    MGRegionModelGroup(productTypes: ["iPhone19,4", "iPhone19,8"], numbers: ["us": "A3447", "jp": "A3719", "tw": "A3720", "hk": "A3720", "sg": "A3720", "uk": "A3720", "de": "A3720"]),
+]
+
+/// RegulatoryModelNumber for the given target region, looked up by ProductType first,
+/// then by the device's original (factory) regulatory model number.
+/// US keeps the original usRegulatoryModelNumber (which also covers iPads);
+/// other regions return nil when the model has no mapping (e.g. iPad, base iPhone 18),
+/// in which case the caller leaves the factory regulatory model untouched.
+func regionalRegulatoryModelNumber(region: MGTargetRegion, productType: String, originalRegModel: String = "") -> String? {
+    if region == .us {
+        return usRegulatoryModelNumber(productType: productType, originalRegModel: originalRegModel)
+    }
+    for group in mgRegionModelGroups {
+        if group.productTypes.contains(productType) || (!originalRegModel.isEmpty && group.numbers.values.contains(originalRegModel)) {
+            return group.numbers[region.rawValue]
+        }
+    }
+    return nil
+}
+
 /// Maps Mainland China hardware ProductType back to factory Mainland China (CH/A) RegulatoryModelNumber
 /// when OriginalGestalt.plist was previously polluted with a US regulatory model by an external tool.
 func chinaRegulatoryModelNumber(productType: String) -> String? {
