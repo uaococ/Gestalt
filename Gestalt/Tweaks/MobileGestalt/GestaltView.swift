@@ -24,7 +24,6 @@ struct GestaltView: View {
     @State private var mgEnableDeviceName = false
     @AppStorage("mgDeviceName") private var mgDeviceName = ""
     @AppStorage("ogMachineName") private var ogMachineName = ""
-    @AppStorage("showRegionTweak") private var showRegionTweak = false
     @AppStorage("mgCustKeyArray") var customKeys: [MGCustomKey] = []
     @State private var mgProductType = ""
     
@@ -53,79 +52,78 @@ struct GestaltView: View {
     
     var body: some View {
         List {
-                
+                Section {
+                    AppleIntelligenceCheckupCard(store: store, hasWriteAccess: hasWriteAccess)
+                }
+
+                Section {
+                    PlainToggle(L("更改地区"), isOn: store.mgRegionRestrictionsBinding())
+                    Picker("目标地区", selection: store.mgTargetRegionBinding()) {
+                        ForEach(MGTargetRegion.allCases) { region in
+                            Text(region.displayName).tag(region)
+                        }
+                    }
+                    HStack(spacing: 10) {
+                        Text("修改模式")
+                        Button {
+                            Alertinator.shared.alert(title: L("地区修改模式说明"), body: MGMsg.regionModeInfo(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .frame(width: 24, height: 22)
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                        Picker("", selection: store.mgRegionUnlockModeBinding()) {
+                            Text("完整\(store.preferredTargetRegion.displayName) \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
+                            Text("仅改区域代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
+                        }
+                        .labelsHidden()
+                    }
+                    if store.currentRegionUnlockMode == .fullUS {
+                        HStack {
+                            Text("监管型号")
+                            Spacer()
+                            TextField("如 \(store.expectedTargetRegModel ?? "A3473")", text: store.mgRegModelBinding())
+                                .multilineTextAlignment(.trailing)
+                                .textInputAutocapitalization(.characters)
+                                .autocorrectionDisabled()
+                        }
+                    } else {
+                        let keptSuffix = store.strVal(forKey: MGKey.regionSysconfig)
+                        let keptModel = store.strVal(forKey: MGKey.regModelNumber)
+                        let suffixDisplay = keptSuffix.isEmpty ? L("原厂") : keptSuffix
+                        let modelDisplay = keptModel.isEmpty ? L("原厂") : keptModel
+                        HStack {
+                            Text("保留销售后缀与型号")
+                            Spacer()
+                            Text("\(suffixDisplay) · \(modelDisplay)")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
                 Section {
                     let greenTeaReady = store.canModifyGreenTeaCache()
                     let wapiReady = store.canModifyWapiCache()
 
                     PlainToggle(
-                        L("解除国行底层限制（eSIM / FaceTime 音频）"),
-                        infoType: .info,
-                        infoTitle: L("解除国行底层限制说明"),
+                        L("解除国行地区限制"),
+                        infoType: .infoBlack,
+                        infoTitle: L("解除国行地区限制说明"),
                         infoMessage: MGMsg.chinaCacheUnlock,
                         isOn: store.mgChinaRestrictionCacheBinding()
                     )
                     .disabled(!greenTeaReady)
 
                     PlainToggle(
-                        L("将“无线局域网”显示为“Wi-Fi”"),
-                        infoType: .warning,
+                        L("“无线局域网”显示为“Wi-Fi”"),
+                        infoType: .infoBlack,
                         infoTitle: L("无线局域网改 Wi-Fi 重要提示"),
                         infoMessage: MGMsg.wapiToWifi,
                         isOn: store.mgWapiWifiBinding()
                     )
                     .disabled(!wapiReady)
-                }
-
-                Section {
-                    AppleIntelligenceCheckupCard(store: store, hasWriteAccess: hasWriteAccess)
-
-
-                    if showRegionTweak || mgOverrideGates || store.mgRegionRestrictionsBinding().wrappedValue {
-                        PlainToggle(L("更改地区"), isOn: store.mgRegionRestrictionsBinding())
-                        Picker("目标地区", selection: store.mgTargetRegionBinding()) {
-                            ForEach(MGTargetRegion.allCases) { region in
-                                Text(region.displayName).tag(region)
-                            }
-                        }
-                        if store.mgRegionRestrictionsBinding().wrappedValue {
-                            HStack(spacing: 10) {
-                                Picker("修改模式", selection: store.mgRegionUnlockModeBinding()) {
-                                    Text("完整\(store.preferredTargetRegion.displayName) \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
-                                    Text("仅改区域代码 \(store.targetRegionCode)（保留 CH/A 后缀与双卡兼容）").tag(MGRegionUnlockMode.regionCodeOnly)
-                                }
-                                Button {
-                                    Alertinator.shared.alert(title: L("地区修改模式说明"), body: MGMsg.regionModeInfo(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
-                                } label: {
-                                    Image(systemName: "info.circle")
-                                        .frame(width: 24, height: 22)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            if store.currentRegionUnlockMode == .fullUS {
-                                HStack {
-                                    Text("监管型号")
-                                    Spacer()
-                                    TextField("如 \(store.expectedTargetRegModel ?? "A3473")", text: store.mgRegModelBinding())
-                                        .multilineTextAlignment(.trailing)
-                                        .textInputAutocapitalization(.characters)
-                                        .autocorrectionDisabled()
-                                }
-                            } else {
-                                let keptSuffix = store.strVal(forKey: MGKey.regionSysconfig)
-                                let keptModel = store.strVal(forKey: MGKey.regModelNumber)
-                                let suffixDisplay = keptSuffix.isEmpty ? L("原厂") : keptSuffix
-                                let modelDisplay = keptModel.isEmpty ? L("原厂") : keptModel
-                                HStack {
-                                    Text("保留销售后缀与型号")
-                                    Spacer()
-                                    Text("\(suffixDisplay) · \(modelDisplay)")
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
                 }
             }
             .navigationTitle("Gestalt")
@@ -377,26 +375,12 @@ struct GestaltView: View {
             mgOgSubtype = ogArtwork["ArtworkDeviceSubType"] as? Int ?? 0
             mgOgDeviceName = ogArtwork["ArtworkDeviceProductDescription"] as? String ?? ""
             
-            let ogRegionCode = ogCacheExtra[MGKey.regionCode] as? String ?? ""
-            let ogRegionSysconfig = ogCacheExtra[MGKey.regionSysconfig] as? String ?? ""
-            let localeRegion = Locale.current.region?.identifier ?? ""
-            if ogRegionCode != "LL" || ogRegionSysconfig != "LL/A" || localeRegion != "US" {
-                showRegionTweak = true
-            }
-            
             guard let parsedBaseline = try PropertyListSerialization.propertyList(from: mgData, options: [], format: nil) as? NSDictionary,
                   let currentDict = try PropertyListSerialization.propertyList(from: mgData, options: [.mutableContainersAndLeaves], format: nil) as? NSMutableDictionary else {
                 throw L("无法解析 MobileGestalt 字典数据")
             }
             mgBaselineDict = parsedBaseline
             MGCacheDataCoordinator.shared.recordBaselineIfNeeded(liveDict: currentDict, savedOriginalDict: ogDict)
-            if !showRegionTweak,
-               case .success((let layout, let curData)) = MGCacheDataCoordinator.shared.resolveValidated(for: currentDict, checkWapiSlot: true) {
-                let origFlags = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: ogDict)
-                if origFlags?.greenTea == true || origFlags?.wapi == true || (layout.wapiOffset.map { curData[$0] == 1 } ?? false) {
-                    showRegionTweak = true
-                }
-            }
             switch MGCacheDataCoordinator.shared.resolveValidated(for: currentDict) {
             case .success((let layout, _)):
                 let wapiDesc = layout.wapiOffset.map { String(format: "0x%X", $0) } ?? "N/A"

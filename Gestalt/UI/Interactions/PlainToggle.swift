@@ -8,7 +8,7 @@
 import SwiftUI
 
 enum ToggleInfoType: Codable {
-    case none, info, warning
+    case none, info, warning, infoBlack
 }
 
 struct PlainToggle: View {
@@ -51,12 +51,12 @@ struct PlainToggle: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if infoType == .info || infoType == .warning {
+                    if infoType != .none {
                         Button(action: {
                             Alertinator.shared.alert(title: infoTitle, body: infoMessage)
                         }) {
-                            Image(systemName: infoType == .info ? "info.circle" : "exclamationmark.triangle")
-                                .foregroundStyle(infoType == .warning ? Color.orange : Color.accentColor)
+                            Image(systemName: infoType == .warning ? "exclamationmark.triangle" : "info.circle")
+                                .foregroundStyle(infoType == .warning ? Color.orange : (infoType == .infoBlack ? Color.black : Color.accentColor))
                         }
                         .buttonStyle(.plain)
                         .padding(.trailing, 6)

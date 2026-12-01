@@ -76,11 +76,11 @@ struct AppleIntelligenceCheckupCard: View {
         if intInstallConflict {
             gateDetail = L("⚠️ 检测到已开启 InternalInstall 内部模式（与 AI 互斥）")
         } else if siriHubConflict {
-            gateDetail = L("⚠️ 检测到已开启 SiriHub 路由（会卡死“正在添加 Siri 支持内容”，可一键修复）")
+            gateDetail = L("⚠️ 检测到已开启 SiriHub 路由（会卡死“正在添加 Siri 支持内容”，请手动修复）")
         } else if store.isPersonalTranslatorAccidentallyDisabled() {
-            gateDetail = L("⚠️ 检测到个人实时翻译槽位 (#266) 被旧版误关（会导致相册消除/扩图与相机 Siri 瞬间报错，可一键修复）")
+            gateDetail = L("⚠️ 检测到个人实时翻译槽位 (#266) 被旧版误关（会导致相册消除/扩图与相机 Siri 瞬间报错，请手动修复）")
         } else if advAIConflict {
-            gateDetail = L("⚠️ 检测到已开启进阶 AI 实验槽位（会导致照片“高质量”消除报错，可一键修复）")
+            gateDetail = L("⚠️ 检测到已开启进阶 AI 实验槽位（会导致照片“高质量”消除报错，请手动修复）")
         } else if !greenTeaCleared {
             gateDetail = L("国行 green-tea 限制槽位未解除（建议开启下方底层解除）")
         } else {
@@ -156,10 +156,10 @@ struct AppleIntelligenceCheckupCard: View {
                 Image(systemName: allReady ? "sparkles" : "wand.and.stars")
                     .foregroundStyle(allReady ? Color.green : Color.orange)
                     .font(.subheadline.weight(.semibold))
-                Text("Apple 智能激活四要素体检")
+                Text("Apple 智能激活四要素")
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                Text(allLive ? L("真机已生效") : (allReady ? L("已配齐 · 待应用重启") : L("已配齐 \(readyCount)/\(items.count)")))
+                Text(allLive ? L("真机已生效") : (allReady ? L("已配齐待应用") : L("已配齐 \(readyCount)/\(items.count)")))
                     .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -190,28 +190,6 @@ struct AppleIntelligenceCheckupCard: View {
                 }
             }
 
-            HStack(spacing: 10) {
-                if !allReady {
-                    Button {
-                        Haptic.shared.play(.soft)
-                        store.applyAppleIntelligenceOneClickFix()
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: "bolt.fill")
-                            Text("一键配齐 / 修复")
-                        }
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color.accentColor, in: Capsule())
-                        .foregroundStyle(.white)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!hasWriteAccess && !weOnADebugBuild)
-                }
-
-            }
-            .padding(.top, 2)
         }
         .padding(.vertical, 4)
     }
