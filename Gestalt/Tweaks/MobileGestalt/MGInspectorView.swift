@@ -407,14 +407,14 @@ struct MGInspectorView: View {
 
         let badgeText: String
         let badgeColor: Color
-        if stagedNorm != origNorm && hasStagedValue {
-            if liveNorm == stagedNorm {
-                badgeText = L("已修改并真机生效")
-                badgeColor = .blue
-            } else {
-                badgeText = L("⏳ 待应用生效")
-                badgeColor = .blue
-            }
+        if hasStagedValue && stagedNorm != liveNorm {
+            // 当前配置与真机值不一致：有待应用的更改（新修改，或恢复出厂值）
+            badgeText = L("待应用")
+            badgeColor = .blue
+        } else if stagedNorm != origNorm && hasStagedValue {
+            // 当前配置与真机一致，且与原机不同：已修改并真机生效
+            badgeText = L("已修改并真机生效")
+            badgeColor = .blue
         } else if liveNorm == "true" {
             badgeText = L("本机原生")
             badgeColor = .blue

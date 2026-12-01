@@ -29,18 +29,23 @@ struct SettingsView: View {
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
+                        Spacer(minLength: 4)
+                        Button {
+                            promptGestaltFactoryRestore()
+                        } label: {
+                            Text("一键恢复")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color.blue.opacity(0.16), in: Capsule())
+                                .foregroundStyle(Color.blue)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!hasWriteAccess && !weOnADebugBuild)
                     }
                     .padding(.vertical, 2)
                 } header: {
                     HeaderLabel(L("安全备份"), symbol: "shield.checkered")
-                }
-
-                Section {
-                    Button("一键恢复配置") {
-                        promptGestaltFactoryRestore()
-                    }
-                    .foregroundStyle(.blue)
-                    .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
 
                 Section {
@@ -105,7 +110,7 @@ struct SettingsView: View {
 
 
             }
-            .navigationTitle("设置")
+            .navigationTitle("备份与恢复")
             .fileImporter(
                 isPresented: $showBackupImporter,
                 allowedContentTypes: [.propertyList],

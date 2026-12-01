@@ -52,17 +52,17 @@ struct GestaltApp: App {
             TabView(selection: $currentTab) {
                 ContentView()
                     .tabItem {
-                        Label("主页", systemImage: "house")
+                        Image(systemName: "house")
                     }
                     .tag(0)
                 TweaksView()
                     .tabItem {
-                        Label("Gestalt", systemImage: "wrench.and.screwdriver")
+                        Image(systemName: "wrench.and.screwdriver")
                     }
                     .tag(1)
                 SettingsView()
                     .tabItem {
-                        Label("设置", systemImage: "gear")
+                        Image(systemName: "gear")
                     }
                     .tag(2)
             }
