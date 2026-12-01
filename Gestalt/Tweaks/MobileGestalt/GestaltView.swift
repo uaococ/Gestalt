@@ -1,6 +1,6 @@
 //
 //  GestaltView.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 8/14/26.
 //
@@ -10,7 +10,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct GestaltView: View {
-    @EnvironmentObject private var mgr: ErosionManager
+    @EnvironmentObject private var mgr: GestaltManager
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
     @AppStorage("mgWriteAtomically") private var mgWriteAtomically = true
@@ -495,7 +495,7 @@ struct GestaltView: View {
         }
 
         // Self-healing sanitizer: strip non-cached iOS 27 keys and binary CacheData slot keys from CacheExtra
-        // in case the device was previously polluted by an older third-party tool before installing Erosion-CN.
+        // in case the device was previously polluted by an older third-party tool before installing Gestalt.
         if raveSupported() {
             cacheExtra.removeObject(forKey: MGKey.regionInfo)
             cacheExtra.removeObject(forKey: "0L5PkT61qoH1b/B1USWqjQ")

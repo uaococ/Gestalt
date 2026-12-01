@@ -1,6 +1,6 @@
 //
-//  ErosionApp.swift
-//  Erosion
+//  GestaltApp.swift
+//  Gestalt
 //
 //  Created by lunginspector on 8/14/26.
 //
@@ -16,8 +16,8 @@ var pipe = Pipe()
 var sema = DispatchSemaphore(value: 0)
 
 @main
-struct ErosionApp: App {
-    @StateObject private var mgr = ErosionManager.shared
+struct GestaltApp: App {
+    @StateObject private var mgr = GestaltManager.shared
     @StateObject private var langMgr = LocalizationManager.shared
     @State private var currentTab = 0
     @State private var didBootstrapLogs = false
@@ -90,7 +90,7 @@ struct ErosionApp: App {
                     }
                 }
                 print("")
-                print("[*] Erosion v\(AppInfo.appVersion) (\(build))")
+                print("[*] Gestalt v\(AppInfo.appVersion) (\(build))")
                 print(L("[*] 运行环境：\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)，设备标识符：\(machineName()) (\(buildNumber()))"))
                 if !isSupported() && !weOnADebugBuild {
                     Alertinator.shared.alert(title: L("当前 \(device.systemName) 版本暂不支持！"), body: AppMsg.unsupported, showCancel: false, actionLabel: "退出", action: { exitinator() })

@@ -1,6 +1,6 @@
 //
 //  AppInfo.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 9/12/26.
 //

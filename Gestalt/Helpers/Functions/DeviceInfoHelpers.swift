@@ -1,6 +1,6 @@
 //
 //  DeviceInfoHelpers.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 8/14/26.
 //

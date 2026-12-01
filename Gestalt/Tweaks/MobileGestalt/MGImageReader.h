@@ -1,6 +1,6 @@
 //
 //  MGImageReader.h
-//  Erosion
+//  Gestalt
 //
 
 #ifndef MGImageReader_h

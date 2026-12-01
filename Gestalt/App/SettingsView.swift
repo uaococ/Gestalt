@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 8/20/26.
 //
@@ -9,7 +9,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: GestaltManager
     @State private var showBackupImporter = false
     @State private var dualVaultReady = false
     @State private var hasWriteAccess = false

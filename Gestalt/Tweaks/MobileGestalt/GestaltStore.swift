@@ -1,6 +1,6 @@
 //
 //  GestaltStore.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 8/19/26.
 //

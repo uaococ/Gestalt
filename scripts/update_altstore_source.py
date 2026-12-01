@@ -12,13 +12,13 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "Kianuni/Erosion-CN")
+REPO = os.environ.get("GITHUB_REPOSITORY", "ucuw/Gestalt")
 MAX_VERSIONS = 8
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT / "apps.json"
 
 LOCALIZED_DESC = (
-    "Erosion-CN 是面向 iOS / iPadOS 27.0–27.2.1 & 27.3 beta 1（及 26.x 部分功能）的中英双语系统配置与 MobileGestalt 研究工具箱（防白苹果安全加固版）。\n\n"
+    "Gestalt 是面向 iOS / iPadOS 27.0–27.2.1 & 27.3 beta 1（及 26.x 部分功能）的中英双语系统配置与 MobileGestalt 研究工具箱（防白苹果安全加固版）。\n\n"
     "• 原位覆盖写入（pwrite + F_FULLFSYNC）与写后全量读回校验，杜绝重启反弹与 0 字节白苹果\n"
     "• 无损 CoreFoundation 类型直通，根治相机取景黑屏\n"
     "• 运行时动态解析 libMobileGestalt.dylib 槽位 + 双金库 SHA-256 备份一键恢复原厂\n"
@@ -31,7 +31,7 @@ LOCALIZED_DESC = (
 
 def http_get_bytes(url: str) -> bytes:
     headers = {
-        "User-Agent": "Erosion-CN-AltStore-Sync/1.0",
+        "User-Agent": "Gestalt-AltStore-Sync/1.0",
         "Accept": "application/vnd.github+json",
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -103,7 +103,7 @@ def main() -> None:
             if local_ipa.exists() and local_ipa.stat().st_size == asset.get("size"):
                 ipa_bytes = local_ipa.read_bytes()
             else:
-                dl_headers = {"User-Agent": "Erosion-CN-AltStore-Sync/1.0"}
+                dl_headers = {"User-Agent": "Gestalt-AltStore-Sync/1.0"}
                 req = urllib.request.Request(asset["browser_download_url"], headers=dl_headers)
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     ipa_bytes = resp.read()
@@ -121,7 +121,7 @@ def main() -> None:
             entry["buildVersion"] = build_ver
         entry.update({
             "date": rel.get("published_at") or rel.get("created_at"),
-            "localizedDescription": (rel.get("body") or f"Erosion-CN v{version}").strip(),
+            "localizedDescription": (rel.get("body") or f"Gestalt v{version}").strip(),
             "downloadURL": asset["browser_download_url"],
             "size": int(asset["size"]),
             "sha256": sha256,
@@ -138,7 +138,7 @@ def main() -> None:
     icon_url = f"https://raw.githubusercontent.com/{REPO}/main/PreviewIcon.png"
 
     app_obj: dict = {
-        "name": "Erosion-CN",
+        "name": "Gestalt",
         "bundleIdentifier": bundle_id,
         "developerName": "Kianuni",
         "subtitle": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语）",
@@ -166,10 +166,10 @@ def main() -> None:
     })
 
     source_doc = {
-        "name": "Erosion-CN Official",
-        "identifier": "com.kianuni.erosion-cn.source",
-        "subtitle": "Erosion-CN 官方自动更新源 (SideStore / AltStore / Feather)",
-        "description": "Kianuni/Erosion-CN 官方软件源：基于 worse_query 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）。每次 GitHub Release 发布自动同步。",
+        "name": "Gestalt Official",
+        "identifier": "com.ucuw.gestalt.source",
+        "subtitle": "Gestalt 官方自动更新源 (SideStore / AltStore / Feather)",
+        "description": "ucuw/Gestalt 官方软件源：基于 worse_query 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）。每次 GitHub Release 发布自动同步。",
         "iconURL": icon_url,
         "website": f"https://github.com/{REPO}",
         "tintColor": "#CF7D46",

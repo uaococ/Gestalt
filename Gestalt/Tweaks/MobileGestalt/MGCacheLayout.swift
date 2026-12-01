@@ -1,6 +1,6 @@
 //
 //  MGCacheLayout.swift
-//  Erosion
+//  Gestalt
 //
 //  Strict runtime MobileGestalt CacheData descriptor resolver and byte-level validator.
 //  Resolves offsets exclusively from the running device's loaded /usr/lib/libMobileGestalt.dylib.

@@ -1,6 +1,6 @@
 //
 //  MGImageReader.m
-//  Erosion
+//  Gestalt
 //
 
 #import "MGImageReader.h"

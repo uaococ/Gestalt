@@ -1,6 +1,6 @@
 //
 //  LocalizationManager.swift
-//  Erosion
+//  Gestalt
 //
 
 import Foundation

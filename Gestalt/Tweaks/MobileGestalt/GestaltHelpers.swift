@@ -432,14 +432,14 @@ func mgImportExternalOriginalBackup(from externalURL: URL) -> Result<String, Err
         let preCheck = mgValidatePlistData(data)
         guard preCheck.0,
               let importedDict = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? NSDictionary else {
-            throw NSError(domain: "Erosion.MGImport", code: 1, userInfo: [NSLocalizedDescriptionKey: preCheck.1])
+            throw NSError(domain: "Gestalt.MGImport", code: 1, userInfo: [NSLocalizedDescriptionKey: preCheck.1])
         }
 
         let impExtra = importedDict["CacheExtra"] as? NSDictionary
         let impProd = impExtra?[MGKey.prodType] as? String ?? ""
         let kernelHW = machineName()
         if !impProd.isEmpty && !kernelHW.isEmpty && impProd != kernelHW {
-            throw NSError(domain: "Erosion.MGImport", code: 2, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份机型 (\(impProd)) 与本机真实硬件 (\(kernelHW)) 不一致！")])
+            throw NSError(domain: "Gestalt.MGImport", code: 2, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份机型 (\(impProd)) 与本机真实硬件 (\(kernelHW)) 不一致！")])
         }
 
         let vaultDir = MGURL.fsGestaltURL.deletingLastPathComponent()
@@ -450,17 +450,17 @@ func mgImportExternalOriginalBackup(from externalURL: URL) -> Result<String, Err
             let impBuild = importedDict["CacheVersion"] as? String ?? ""
             let liveBuild = liveDict["CacheVersion"] as? String ?? ""
             if !impBuild.isEmpty && !liveBuild.isEmpty && impBuild != liveBuild {
-                throw NSError(domain: "Erosion.MGImport", code: 3, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份系统版本 (\(impBuild)) 与当前系统 (\(liveBuild)) 不一致！")])
+                throw NSError(domain: "Gestalt.MGImport", code: 3, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份系统版本 (\(impBuild)) 与当前系统 (\(liveBuild)) 不一致！")])
             }
             let impUUID = importedDict["CacheUUID"] as? String ?? ""
             let liveUUID = liveDict["CacheUUID"] as? String ?? ""
             if !impUUID.isEmpty && !liveUUID.isEmpty && impUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
-                throw NSError(domain: "Erosion.MGImport", code: 4, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheUUID 与当前系统不匹配！")])
+                throw NSError(domain: "Gestalt.MGImport", code: 4, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheUUID 与当前系统不匹配！")])
             }
             let impLen = (importedDict["CacheData"] as? Data)?.count ?? 0
             let liveLen = (liveDict["CacheData"] as? Data)?.count ?? 0
             if impLen > 0 && liveLen > 0 && impLen != liveLen {
-                throw NSError(domain: "Erosion.MGImport", code: 5, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheData 字节长度 (\(impLen)) 与当前系统 (\(liveLen)) 不一致！")])
+                throw NSError(domain: "Gestalt.MGImport", code: 5, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheData 字节长度 (\(impLen)) 与当前系统 (\(liveLen)) 不一致！")])
             }
         }
 
@@ -714,7 +714,7 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
               let expectedDict = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? NSDictionary,
               let actualDict = try PropertyListSerialization.propertyList(from: readbackBytes, options: [], format: nil) as? NSDictionary,
               mgPlistValuesEqual(expectedDict, actualDict) else {
-            throw NSError(domain: "Erosion.MGVerify", code: -1, userInfo: [NSLocalizedDescriptionKey: L("磁盘读回数据与预期键值/类型不一致")])
+            throw NSError(domain: "Gestalt.MGVerify", code: -1, userInfo: [NSLocalizedDescriptionKey: L("磁盘读回数据与预期键值/类型不一致")])
         }
         print("(mg) readback verified (\(readbackBytes.count) bytes)")
         return (true, "succeeded")
@@ -1216,7 +1216,7 @@ func mgResetSystemConfigSafely() throws {
     } else if fm.fileExists(atPath: CNURL.cloudConfig.path) {
         if let currentDict = NSDictionary(contentsOf: CNURL.cloudConfig),
            !mgIsGenuineMDMCloudConfig(currentDict) {
-            // Remove fake supervision plist left by older Erosion versions (SEC-M4-01)
+            // Remove fake supervision plist left by older Gestalt versions (SEC-M4-01)
             try fm.removeItem(at: CNURL.cloudConfig)
             try? fm.removeItem(at: CNURL.cloudConfigBackup)
             UserDefaults.standard.set(false, forKey: "cn_cloud_config_originally_existed")

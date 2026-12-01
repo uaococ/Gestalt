@@ -1,6 +1,6 @@
 //
 //  WriteHelpers.swift
-//  Erosion
+//  Gestalt
 //
 //  Hardened in-place storage write protocol (Zero 0-byte window + F_FULLFSYNC + automatic rollback).
 //

@@ -1,6 +1,6 @@
 //
 //  InfoSheet.swift
-//  Erosion
+//  Gestalt
 //
 //  Created by lunginspector on 8/20/26.
 //
