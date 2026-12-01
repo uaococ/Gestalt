@@ -154,7 +154,7 @@ struct AppleIntelligenceCheckupCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: allReady ? "sparkles" : "wand.and.stars")
-                    .foregroundStyle(allReady ? Color.green : Color.orange)
+                    .foregroundStyle(allReady ? Color.green : Color.blue)
                     .font(.subheadline.weight(.semibold))
                 Text("Apple 智能激活四要素")
                     .font(.subheadline.weight(.semibold))
@@ -165,16 +165,16 @@ struct AppleIntelligenceCheckupCard: View {
                     .padding(.vertical, 3)
                     .background(
                         Capsule()
-                            .fill(allLive ? Color.green.opacity(0.18) : (allReady ? Color.blue.opacity(0.18) : Color.orange.opacity(0.18)))
+                            .fill(allLive ? Color.green.opacity(0.18) : Color.blue.opacity(0.18))
                     )
-                    .foregroundStyle(allLive ? Color.green : (allReady ? Color.blue : Color.orange))
+                    .foregroundStyle(allLive ? Color.green : Color.blue)
             }
 
             VStack(alignment: .leading, spacing: 7) {
                 ForEach(items) { item in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: item.isReady ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                            .foregroundStyle(item.isReady ? Color.green : Color.orange)
+                            .foregroundStyle(item.isReady ? Color.green : Color.blue)
                             .font(.caption)
                             .padding(.top, 2)
                         VStack(alignment: .leading, spacing: 1) {
@@ -413,7 +413,7 @@ struct MGInspectorView: View {
                 badgeColor = .green
             } else {
                 badgeText = L("⏳ 待应用生效")
-                badgeColor = .orange
+                badgeColor = .blue
             }
         } else if liveNorm == "true" {
             badgeText = L("本机原生")

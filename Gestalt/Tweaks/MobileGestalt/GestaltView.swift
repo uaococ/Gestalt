@@ -74,10 +74,11 @@ struct GestaltView: View {
                         .buttonStyle(.plain)
                         Spacer()
                         Picker("", selection: store.mgRegionUnlockModeBinding()) {
-                            Text("完整\(store.preferredTargetRegion.displayName) \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
-                            Text("仅改区域代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
+                            Text("完整 \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
+                            Text("仅改代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
                         }
                         .labelsHidden()
+                        .layoutPriority(1)
                     }
                     if store.currentRegionUnlockMode == .fullUS {
                         HStack {

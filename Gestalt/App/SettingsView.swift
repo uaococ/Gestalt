@@ -21,7 +21,7 @@ struct SettingsView: View {
                     HStack(spacing: 10) {
                         Image(systemName: dualVaultReady ? "checkmark.shield.fill" : "shield.lefthalf.filled")
                             .font(.title3)
-                            .foregroundStyle(dualVaultReady ? Color.green : Color.orange)
+                            .foregroundStyle(dualVaultReady ? Color.green : Color.blue)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(dualVaultReady ? L("双重原厂安全备份已锁定") : L("本地原厂备份已就绪"))
                                 .font(.subheadline.weight(.semibold))
@@ -33,12 +33,12 @@ struct SettingsView: View {
                         Button {
                             promptGestaltFactoryRestore()
                         } label: {
-                            Text("一键恢复原厂")
+                            Text("一键恢复原厂配置")
                                 .font(.caption.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
-                                .background(Color.orange.opacity(0.16), in: Capsule())
-                                .foregroundStyle(Color.orange)
+                                .background(Color.green.opacity(0.16), in: Capsule())
+                                .foregroundStyle(Color.green)
                         }
                         .buttonStyle(.plain)
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
@@ -52,6 +52,7 @@ struct SettingsView: View {
                     Button("注销设备 (Respring)") {
                         mgr.shouldRespring = true
                     }
+                    .foregroundStyle(.black)
                 } header: {
                     HeaderLabel("快捷操作", symbol: "gearshape")
                 }
@@ -64,18 +65,22 @@ struct SettingsView: View {
                             presentShareSheet(with: tempURL)
                         }
                     }
+                    .foregroundStyle(.black)
                     Button("导出原始备份 (OriginalGestalt)") {
                         presentShareSheet(with: MGURL.savedGestaltURL)
                     }
+                    .foregroundStyle(.black)
                     Button("导入外部原始备份 (.plist)") {
                         showBackupImporter = true
                     }
+                    .foregroundStyle(.black)
                     if fm.fileExists(atPath: MGURL.preApplyGestaltURL.path) {
                         Button("导出上次写入前快照 (PreApply)") {
                             presentShareSheet(with: MGURL.preApplyGestaltURL)
                         }
+                        .foregroundStyle(.black)
                     }
-                    Button("重新生成原始备份", role: .destructive) {
+                    Button("重新生成原始备份") {
                         Alertinator.shared.alert(title: L("警告！"), body: MGMsg.mgResetSavWarn, actionLabel: L("确认覆盖"), action: {
                             try? fm.removeItem(at: MGURL.savedGestaltURL)
                             try? fm.removeItem(at: MGURL.savedGestaltSHA256URL)
@@ -85,7 +90,8 @@ struct SettingsView: View {
                             GestaltStore.shared.needsGestaltReload = true
                         })
                     }
-                    Button("清除并重建缓存", role: .destructive) {
+                    .foregroundStyle(.black)
+                    Button("清除并重建缓存") {
                         Alertinator.shared.alert(title: L("确定要彻底重建原厂 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: L("确认重建"), action: {
                             switch mgExecuteCleanCacheRebuild() {
                             case .success:
@@ -95,6 +101,7 @@ struct SettingsView: View {
                             }
                         })
                     }
+                    .foregroundStyle(.black)
                     .disabled(!hasWriteAccess && !weOnADebugBuild)
                 } header: {
                     HeaderLabel(L("数据备份与导出"), symbol: "loupe")

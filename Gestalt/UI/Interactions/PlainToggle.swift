@@ -47,7 +47,7 @@ struct PlainToggle: View {
                         if !subtitle.isEmpty {
                             Text(subtitle.loc)
                                 .font(.caption)
-                                .foregroundStyle(infoType == .warning ? Color.orange : Color.secondary)
+                                .foregroundStyle(infoType == .warning ? Color.blue : Color.secondary)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -56,7 +56,7 @@ struct PlainToggle: View {
                             Alertinator.shared.alert(title: infoTitle, body: infoMessage)
                         }) {
                             Image(systemName: infoType == .warning ? "exclamationmark.triangle" : "info.circle")
-                                .foregroundStyle(infoType == .warning ? Color.orange : (infoType == .infoBlack ? Color.black : Color.accentColor))
+                                .foregroundStyle(infoType == .warning ? Color.blue : (infoType == .infoBlack ? Color.black : Color.accentColor))
                         }
                         .buttonStyle(.plain)
                         .padding(.trailing, 6)
