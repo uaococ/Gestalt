@@ -1,6 +1,6 @@
 <div align="center">
   <br>
-  <img src="./PreviewIcon.png" alt="App Icon" width="150">
+  <img src="./PreviewIcon.png?v=2" alt="App Icon" width="150">
   <br>
   <h1>Gestalt</h1>
   <p>精简版 iOS / iPadOS MobileGestalt 配置工具（中英双语）</p>
