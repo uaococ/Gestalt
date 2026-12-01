@@ -4,7 +4,7 @@ set -e
 
 cd "$(dirname "$0")"
 
-APPLICATION_NAME=Erosion
+APPLICATION_NAME=Gestalt
 APP_VERSION=$(grep -m1 'MARKETING_VERSION =' "$APPLICATION_NAME.xcodeproj/project.pbxproj" | sed -E 's/.*= *([^;]+);/\1/' | tr -d '[:space:]')
 IPA_NAME="Gestalt_v${APP_VERSION}.ipa"
 
@@ -62,9 +62,9 @@ fi
 
 echo "[*] Adding entitlements..."
 if command -v ldid >/dev/null 2>&1; then
-    ldid -S"$WORKING_LOCATION/Erosion/Erosion.entitlements" "$TARGET_APP"
+    ldid -S"$WORKING_LOCATION/Gestalt/Gestalt.entitlements" "$TARGET_APP"
 else
-    codesign --force --sign - --entitlements "$WORKING_LOCATION/Erosion/Erosion.entitlements" --generate-entitlement-der --timestamp=none "$TARGET_APP"
+    codesign --force --sign - --entitlements "$WORKING_LOCATION/Gestalt/Gestalt.entitlements" --generate-entitlement-der --timestamp=none "$TARGET_APP"
 fi
 
 echo "[*] Packaging..."

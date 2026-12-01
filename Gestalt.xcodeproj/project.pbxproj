@@ -12,27 +12,27 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		151457FF302FE21A00DDFE07 /* Erosion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Erosion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		151457FF302FE21A00DDFE07 /* Gestalt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gestalt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1541E9D53036B56800C8AF93 /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk/System/Library/Frameworks/MobileCoreServices.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		15556FFF303C04DB006C2969 /* Exceptions for "Erosion" folder in "Erosion" target */ = {
+		15556FFF303C04DB006C2969 /* Exceptions for "Gestalt" folder in "Gestalt" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 151457FE302FE21A00DDFE07 /* Erosion */;
+			target = 151457FE302FE21A00DDFE07 /* Gestalt */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		15145801302FE21A00DDFE07 /* Erosion */ = {
+		15145801302FE21A00DDFE07 /* Gestalt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				15556FFF303C04DB006C2969 /* Exceptions for "Erosion" folder in "Erosion" target */,
+				15556FFF303C04DB006C2969 /* Exceptions for "Gestalt" folder in "Gestalt" target */,
 			);
-			path = Erosion;
+			path = Gestalt;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -53,7 +53,7 @@
 		151457F6302FE21A00DDFE07 = {
 			isa = PBXGroup;
 			children = (
-				15145801302FE21A00DDFE07 /* Erosion */,
+				15145801302FE21A00DDFE07 /* Gestalt */,
 				1541E9D43036B56800C8AF93 /* Frameworks */,
 				15145800302FE21A00DDFE07 /* Products */,
 			);
@@ -62,7 +62,7 @@
 		15145800302FE21A00DDFE07 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				151457FF302FE21A00DDFE07 /* Erosion.app */,
+				151457FF302FE21A00DDFE07 /* Gestalt.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -78,9 +78,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		151457FE302FE21A00DDFE07 /* Erosion */ = {
+		151457FE302FE21A00DDFE07 /* Gestalt */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1514580A302FE21C00DDFE07 /* Build configuration list for PBXNativeTarget "Erosion" */;
+			buildConfigurationList = 1514580A302FE21C00DDFE07 /* Build configuration list for PBXNativeTarget "Gestalt" */;
 			buildPhases = (
 				151457FB302FE21A00DDFE07 /* Sources */,
 				151457FC302FE21A00DDFE07 /* Frameworks */,
@@ -91,14 +91,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				15145801302FE21A00DDFE07 /* Erosion */,
+				15145801302FE21A00DDFE07 /* Gestalt */,
 			);
-			name = Erosion;
+			name = Gestalt;
 			packageProductDependencies = (
 				1541E9D23036B49300C8AF93 /* ZIPFoundation */,
 			);
-			productName = Erosion;
-			productReference = 151457FF302FE21A00DDFE07 /* Erosion.app */;
+			productName = Gestalt;
+			productReference = 151457FF302FE21A00DDFE07 /* Gestalt.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -117,7 +117,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 151457FA302FE21A00DDFE07 /* Build configuration list for PBXProject "Erosion" */;
+			buildConfigurationList = 151457FA302FE21A00DDFE07 /* Build configuration list for PBXProject "Gestalt" */;
 			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -135,7 +135,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				151457FE302FE21A00DDFE07 /* Erosion */,
+				151457FE302FE21A00DDFE07 /* Gestalt */,
 			);
 		};
 /* End PBXProject section */
@@ -289,7 +289,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Gestalt/Gestalt.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -299,7 +299,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Erosion/Info.plist;
+				INFOPLIST_FILE = Gestalt/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Gestalt;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -327,7 +327,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = Erosion/bridge.h;
+				SWIFT_OBJC_BRIDGING_HEADER = Gestalt/bridge.h;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -342,7 +342,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Gestalt/Gestalt.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -352,7 +352,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Erosion/Info.plist;
+				INFOPLIST_FILE = Gestalt/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Gestalt;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -380,7 +380,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = Erosion/bridge.h;
+				SWIFT_OBJC_BRIDGING_HEADER = Gestalt/bridge.h;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -391,7 +391,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		151457FA302FE21A00DDFE07 /* Build configuration list for PBXProject "Erosion" */ = {
+		151457FA302FE21A00DDFE07 /* Build configuration list for PBXProject "Gestalt" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				15145808302FE21C00DDFE07 /* Debug */,
@@ -400,7 +400,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1514580A302FE21C00DDFE07 /* Build configuration list for PBXNativeTarget "Erosion" */ = {
+		1514580A302FE21C00DDFE07 /* Build configuration list for PBXNativeTarget "Gestalt" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1514580B302FE21C00DDFE07 /* Debug */,
