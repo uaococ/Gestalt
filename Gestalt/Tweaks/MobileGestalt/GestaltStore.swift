@@ -38,7 +38,7 @@ enum MGMsg {
         let name = region.displayName
         let code = region.regionCode(forProductType: productType)
         let suffix = region.regionSuffix(forProductType: productType)
-        return L("【地区修改模式细化说明】\n\n1. 完整\(name) \(code) + \(suffix)（默认）：\n同时将区域代码改为 \(code)、系统销售地区改为 \(suffix)，并自动填入对应的\(name)监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 \(code)，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽目标地区型号引发基带卡槽冲突。")
+        return L("【地区修改模式细化说明】\n\n1. 完整\(name) \(code) + \(suffix)（默认）：\n同时将区域代码改为 \(code)、销售地区改为 \(suffix)，并自动填入对应的\(name)监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 \(code)，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽目标地区型号引发基带卡槽冲突。")
     }
     static var ipadOS: String { L("如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。") }
     static var support: String { L("请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。") }

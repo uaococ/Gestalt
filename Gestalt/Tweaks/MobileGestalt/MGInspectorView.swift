@@ -210,8 +210,8 @@ struct MGInspectorView: View {
     private var curatedItems: [CuratedProbeItem] {
         [
             // Region & Regulatory
-            CuratedProbeItem(title: L("销售地区代码 (RegionCode)"), key: MGKey.regionCode, category: L("国行解锁与地区准入")),
-            CuratedProbeItem(title: L("系统销售地区 (RegionInfoFromSysconfig)"), key: MGKey.regionSysconfig, category: L("国行解锁与地区准入")),
+            CuratedProbeItem(title: L("地区代码 (RegionCode)"), key: MGKey.regionCode, category: L("国行解锁与地区准入")),
+            CuratedProbeItem(title: L("销售地区 (RegionInfoFromSysconfig)"), key: MGKey.regionSysconfig, category: L("国行解锁与地区准入")),
             CuratedProbeItem(title: L("监管型号 (RegulatoryModelNumber)"), key: MGKey.regModelNumber, category: L("国行解锁与地区准入")),
             CuratedProbeItem(title: L("非国行设备标记 (not-green-tea)"), key: MGCacheDataLayout.notGreenTeaKey, category: L("国行解锁与地区准入")),
             CuratedProbeItem(title: L("国行限制标记 (green-tea)"), key: MGCacheDataLayout.greenTeaKey, category: L("国行解锁与地区准入")),

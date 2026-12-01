@@ -101,7 +101,7 @@ func mgKeyDisplayName(_ key: String) -> String {
     let names: [String: String] = [
         MGKey.regionCode: L("地区代码 (RegionCode)"),
         MGKey.regionInfo: L("销售地区 (RegionInfo)"),
-        MGKey.regionSysconfig: L("系统销售地区 (RegionInfoFromSysconfig)"),
+        MGKey.regionSysconfig: L("销售地区 (RegionInfoFromSysconfig)"),
         MGKey.regModelNumber: L("监管型号 (RegulatoryModelNumber)"),
         MGKey.appIntell: L("Apple智能"),
         MGKey.photosCleanUp: L("相册“消除”功能 (Photos Clean Up)"),
