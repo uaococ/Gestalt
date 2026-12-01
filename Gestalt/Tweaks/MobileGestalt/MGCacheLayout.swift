@@ -986,8 +986,8 @@ final class MGCacheDataCoordinator {
 
         let slots: [(id: String, label: String, key: String, slot: Int, trueHint: String, falseHint: String)] = {
             var arr: [(String, String, String, Int, String, String)] = [
-                ("green-tea", L("国行限制标记 (green-tea)"), MGCacheDataLayout.greenTeaKey, layout.greenTeaIndex, L("true (0x01 · 受限)"), L("false (0x00 · 已解除)")),
-                ("not-green-tea", L("非国行设备标记 (not-green-tea)"), MGCacheDataLayout.notGreenTeaKey, layout.notGreenTeaIndex, L("true (0x01 · 非国行)"), L("false (0x00 · 国行默认)"))
+                ("green-tea", L("国行设备标记 (green-tea)"), MGCacheDataLayout.greenTeaKey, layout.greenTeaIndex, L("true (0x01 · 受限)"), L("false (0x00 · 已解除)")),
+                ("not-green-tea", L("非国行标记 (not-green-tea)"), MGCacheDataLayout.notGreenTeaKey, layout.notGreenTeaIndex, L("true (0x01 · 非国行)"), L("false (0x00 · 国行默认)"))
             ]
             if let wIdx = layout.wapiIndex, layout.validateSingleBooleanSlot(wIdx, in: beforeData) && layout.validateSingleBooleanSlot(wIdx, in: afterData) {
                 arr.append(("wapi", L("无线局域网显示标记 (wapi)"), MGCacheDataLayout.wapiKey, wIdx, L("true (0x01 · 无线局域网)"), "false (0x00 · Wi-Fi)"))
