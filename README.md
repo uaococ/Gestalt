@@ -43,7 +43,7 @@
 
 ## 版本
 
-- 当前版本：**v1.0.0（Build 1）**，Bundle ID `com.jbdotparty.Erosion`，显示名 **Gestalt**。
+- 当前版本：**v1.0.0（Build 1）**，Bundle ID `com.ucuw.Gestalt`，显示名 **Gestalt**。
 
 ## 许可
 
