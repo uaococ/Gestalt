@@ -32,7 +32,7 @@
 
 ## 安装
 
-1. 在本仓库 **Actions → Build IPA → Run workflow** 构建，下载未签名 IPA（`Gestalt_v1.0.8_Bilingual.ipa`）。
+1. 在本仓库 **Actions → Build IPA → Run workflow** 构建，下载未签名 IPA（`Gestalt_v1.0.0.ipa`）。
 2. 使用 SideStore / AltStore / LiveContainer / Feather 等工具自签安装；升级时直接覆盖安装。
 
 ## 使用
@@ -43,7 +43,7 @@
 
 ## 版本
 
-- 当前版本：**v1.0.8（Build 33）**，Bundle ID `com.jbdotparty.Erosion`，显示名 **Gestalt**。
+- 当前版本：**v1.0.0（Build 33）**，Bundle ID `com.jbdotparty.Erosion`，显示名 **Gestalt**。
 
 ## 许可
 
