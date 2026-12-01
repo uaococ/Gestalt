@@ -411,7 +411,7 @@ func mgEnsureOriginalBackupWithVault(liveData: Data) throws -> (recoveredFromVau
             mgExcludeFromCloudBackup(MGURL.savedGestaltURL)
             try Data(hex.utf8).write(to: MGURL.savedGestaltSHA256URL, options: .atomic)
             mgExcludeFromCloudBackup(MGURL.savedGestaltSHA256URL)
-            print(L("[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回原厂备份 (\(vaultBuild))！"))
+            print(L("[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (\(vaultBuild))！"))
             return (true, nil)
         }
     }
@@ -474,7 +474,7 @@ func mgImportExternalOriginalBackup(from externalURL: URL) -> Result<String, Err
         MGCacheDataCoordinator.shared.clearRecordedBaselines()
         let buildStr = (importedDict["CacheVersion"] as? String) ?? L("当前版本")
         let shaPrefix = String(mgComputeSHA256Hex(data).prefix(12))
-        return .success(L("已成功校验并导入原厂备份（版本：\(buildStr)，机型：\(impProd)，SHA-256：\(shaPrefix)...），同时已同步锁定至系统安全金库。"))
+        return .success(L("已成功校验并导入备份（版本：\(buildStr)，机型：\(impProd)，SHA-256：\(shaPrefix)...），同时已同步锁定至系统安全金库。"))
     } catch {
         return .failure(error)
     }
@@ -553,14 +553,14 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
     guard integrityCheck.0 else {
         return .blockedNeedsCleanRebuild(
             title: L("原始备份缺失或校验未通过！"),
-            reason: L("\(integrityCheck.1)\n\n你可以选择下方的「重建系统纯净原厂缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100% 原厂参数。")
+            reason: L("\(integrityCheck.1)\n\n你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100% 参数。")
         )
     }
 
     guard let mgDictToApply = NSMutableDictionary(contentsOf: MGURL.savedGestaltURL) else {
         return .blockedNeedsCleanRebuild(
             title: L("无法读取原始备份！"),
-            reason: L("未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净原厂缓存」在重启时自动重建原厂配置。")
+            reason: L("未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。")
         )
     }
 
@@ -570,7 +570,7 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         if !ogBuild.isEmpty && !liveBuild.isEmpty && ogBuild != liveBuild {
             return .blockedNeedsCleanRebuild(
                 title: L("已安全拦截跨 iOS 版本备份覆盖"),
-                reason: L("检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险。\n\n点击下方「重建系统纯净原厂缓存」即可安全删除旧缓存，并在重启后由 \(liveBuild) 系统自动重算 100% 原厂参数！")
+                reason: L("检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险。\n\n点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 \(liveBuild) 系统自动重算 100% 参数！")
             )
         }
 
@@ -579,7 +579,7 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         if !ogUUID.isEmpty && !liveUUID.isEmpty && ogUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
             return .blockedNeedsCleanRebuild(
                 title: L("已安全拦截不匹配的 CacheUUID 还原"),
-                reason: L("原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100% 原厂状态。")
+                reason: L("原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。\n\n点击「重建系统纯净缓存」并重启即可安全恢复 100% 状态。")
             )
         }
 
@@ -588,7 +588,7 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         if ogCacheLen > 0 && liveCacheLen > 0 && ogCacheLen != liveCacheLen {
             return .blockedNeedsCleanRebuild(
                 title: L("已安全拦截长度不一致的二进制缓存还原"),
-                reason: L("原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100% 原厂状态。")
+                reason: L("原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！\n\n点击「重建系统纯净缓存」并重启即可安全恢复 100% 状态。")
             )
         }
 
@@ -598,7 +598,7 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         if !ogProd.isEmpty && !actualHW.isEmpty && ogProd != actualHW {
             return .blockedNeedsCleanRebuild(
                 title: L("已拦截跨机型备份还原！"),
-                reason: L("该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净原厂缓存」恢复本机原厂配置。")
+                reason: L("该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。")
             )
         }
     }

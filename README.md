@@ -14,13 +14,13 @@
 
 ## 简介
 
-**Gestalt** 精简自 [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN)（源自 [jailbreakdotparty/Erosion](https://github.com/jailbreakdotparty/Erosion)），只保留 MobileGestalt 相关功能：真机生效核验、国行地区限制解除、地区与功能准入，以及原厂安全备份。
+**Gestalt** 精简自 [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN)（源自 [jailbreakdotparty/Erosion](https://github.com/jailbreakdotparty/Erosion)），只保留 MobileGestalt 相关功能：真机生效核验、国行地区限制解除、地区与功能准入，以及安全备份。
 
-- **真机生效核验**：主页实时读取本机 `MobileGestalt` 生效值，与原厂备份、当前配置三源同屏对比；显示本机型号、型号名称与系统版本。
+- **真机生效核验**：主页实时读取本机 `MobileGestalt` 生效值，与备份、当前配置三源同屏对比；显示本机型号、型号名称与系统版本。
 - **国行底层限制解除**：解除国行底层限制、「无线局域网」显示为「Wi-Fi」。
 - **地区与功能准入**：Apple 智能激活四要素、更改地区（目标地区：美国 / 日本 / 台湾 / 香港 / 新加坡 / 英国 / 德国）、修改模式、监管型号。
 - **写入安全**：原位覆盖写入（`pwrite` + `F_FULLFSYNC`），保留系统文件 Inode 与属主；应用前逐项预览变更，写后全量读回校验，不一致自动回滚。
-- **原厂双备份 + 一键恢复**：沙盒与系统金库双重 `SHA-256` 备份，卸载重装不丢，可一键还原原机出厂参数。
+- **双备份 + 一键恢复**：沙盒与系统金库双重 `SHA-256` 备份，卸载重装不丢，可一键还原原机出厂参数。
 
 ## 系统兼容性
 
@@ -39,7 +39,7 @@
 
 1. 打开 **Gestalt**，在主页确认本机型号与系统版本，以及各模块的真机生效状态。
 2. 在 **Gestalt** 页按需修改开关，点击右上角「应用」，在变更对比预览中核对后确认写入；涉及地区或底层缓存修改时，写入后请手动重启一次设备。
-3. 需要恢复时，在「设置 → 原厂安全备份」一键还原原机出厂参数，重启后生效。
+3. 需要恢复时，在「设置 → 安全备份」一键还原原机出厂参数，重启后生效。
 
 ## 版本
 

@@ -63,6 +63,7 @@ struct PlainToggle: View {
                     }
                 }
             }
+            .tint(.blue)
         }
     }
 }

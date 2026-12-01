@@ -92,8 +92,8 @@ struct GestaltView: View {
                     } else {
                         let keptSuffix = store.strVal(forKey: MGKey.regionSysconfig)
                         let keptModel = store.strVal(forKey: MGKey.regModelNumber)
-                        let suffixDisplay = keptSuffix.isEmpty ? L("原厂") : keptSuffix
-                        let modelDisplay = keptModel.isEmpty ? L("原厂") : keptModel
+                        let suffixDisplay = keptSuffix.isEmpty ? L("原机值") : keptSuffix
+                        let modelDisplay = keptModel.isEmpty ? L("原机值") : keptModel
                         HStack {
                             Text("保留销售后缀与型号")
                             Spacer()
@@ -354,15 +354,15 @@ struct GestaltView: View {
             if vaultOutcome.recoveredFromVault {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     Alertinator.shared.alert(
-                        title: L("已自动找回原厂初始备份！"),
-                        body: L("检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的原厂 MobileGestalt 备份（SHA-256 校验通过）。")
+                        title: L("已自动找回初始备份！"),
+                        body: L("检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。")
                     )
                 }
             } else if let dirtyWarn = vaultOutcome.suspectedDirtyWarning {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     Alertinator.shared.alert(
                         title: L("首次备份异常状态提示"),
-                        body: L("\(dirtyWarn)\n\n当前系统状态已被保存为初始备份。若希望获取 100% 纯净原厂基线，可在底栏「设置」里选择「清除并重建缓存」并重启，或在「设置」里导入你之前保存的原厂备份。")
+                        body: L("\(dirtyWarn)\n\n当前系统状态已被保存为初始备份。若希望获取 100% 纯净基线，可在底栏「设置」里选择「清除并重建缓存」并重启，或在「设置」里导入你之前保存的备份。")
                     )
                 }
             }
@@ -406,7 +406,7 @@ struct GestaltView: View {
                     if isCurrentGestaltUnmodifiedComparedToOriginal(currentDict: currentDict, ogDict: ogDict) {
                         Alertinator.shared.alert(
                             title: L("检测到系统版本已更新"),
-                            body: L("原始备份文件来自旧版系统 (\(ogBuild))，而当前系统已更新至 \(curBuild)（当前缓存处于原厂未修改状态）。\n\n建议立即将原始备份同步更新为 \(curBuild) 的原厂文件，以免后续误用旧版备份覆盖。"),
+                            body: L("原始备份文件来自旧版系统 (\(ogBuild))，而当前系统已更新至 \(curBuild)（当前缓存处于未修改状态）。\n\n建议立即将原始备份同步更新为 \(curBuild) 的文件，以免后续误用旧版备份覆盖。"),
                             actionLabel: L("更新原始备份"),
                             action: {
                                 try? mgSaveOriginalBackupWithDigest(mgData)

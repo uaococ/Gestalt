@@ -21,31 +21,26 @@ struct SettingsView: View {
                     HStack(spacing: 10) {
                         Image(systemName: dualVaultReady ? "checkmark.shield.fill" : "shield.lefthalf.filled")
                             .font(.title3)
-                            .foregroundStyle(dualVaultReady ? Color.green : Color.blue)
+                            .foregroundStyle(Color.blue)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(dualVaultReady ? L("双重原厂安全备份已锁定") : L("本地原厂备份已就绪"))
+                            Text(dualVaultReady ? L("双重备份已锁定") : L("本地备份已就绪"))
                                 .font(.subheadline.weight(.semibold))
-                            Text(dualVaultReady ? L("沙盒备份 + 系统金库双冗余 · SHA-256 已校验（卸载重装不丢失）") : L("已启用 SHA-256 完整性校验与防零字节原位回滚"))
+                            Text(dualVaultReady ? L("沙盒备份+App备份") : L("已启用 SHA-256 完整性校验与防零字节原位回滚"))
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
-                        Spacer(minLength: 4)
-                        Button {
-                            promptGestaltFactoryRestore()
-                        } label: {
-                            Text("一键恢复原厂配置")
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.green.opacity(0.16), in: Capsule())
-                                .foregroundStyle(Color.green)
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(!hasWriteAccess && !weOnADebugBuild)
                     }
                     .padding(.vertical, 2)
                 } header: {
-                    HeaderLabel(L("原厂安全备份"), symbol: "shield.checkered")
+                    HeaderLabel(L("安全备份"), symbol: "shield.checkered")
+                }
+
+                Section {
+                    Button("一键恢复配置") {
+                        promptGestaltFactoryRestore()
+                    }
+                    .foregroundStyle(.blue)
+                    .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
 
                 Section {
@@ -92,10 +87,10 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.black)
                     Button("清除并重建缓存") {
-                        Alertinator.shared.alert(title: L("确定要彻底重建原厂 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: L("确认重建"), action: {
+                        Alertinator.shared.alert(title: L("确定要彻底重建 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: L("确认重建"), action: {
                             switch mgExecuteCleanCacheRebuild() {
                             case .success:
-                                Alertinator.shared.alert(title: L("已准备原厂缓存重建！"), body: MGMsg.mgResetComp, showCancel: false, actionLabel: L("退出并手动重启"), action: { exitinator() })
+                                Alertinator.shared.alert(title: L("已准备缓存重建！"), body: MGMsg.mgResetComp, showCancel: false, actionLabel: L("退出并手动重启"), action: { exitinator() })
                             case .failure(let err):
                                 Alertinator.shared.alert(title: L("重建缓存失败！"), body: err.localizedDescription)
                             }
@@ -145,16 +140,16 @@ struct SettingsView: View {
 
     private func promptGestaltFactoryRestore() {
         Alertinator.shared.alert(
-            title: L("确认一键恢复本机原厂参数？"),
+            title: L("确认一键恢复本机参数？"),
             body: MGMsg.revertConfirm,
-            actionLabel: L("确认恢复原厂"),
+            actionLabel: L("确认恢复"),
             action: {
                 switch mgExecuteFactoryRestore(alsoResetConfigAndKeypad: false) {
                 case .restoredSuccessfully(let details):
                     Haptic.shared.play(.soft)
                     GestaltStore.shared.needsGestaltReload = true
                     Alertinator.shared.alert(
-                        title: L("已恢复并校验原厂参数！"),
+                        title: L("已恢复并校验参数！"),
                         body: details,
                         actionLabel: L("立即注销"),
                         action: { mgr.shouldRespring = true }
@@ -163,12 +158,12 @@ struct SettingsView: View {
                     Alertinator.shared.alert(
                         title: title,
                         body: reason,
-                        actionLabel: L("重建系统纯净原厂缓存"),
+                        actionLabel: L("重建系统纯净缓存"),
                         action: {
                             switch mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: false) {
                             case .success:
                                 Alertinator.shared.alert(
-                                    title: L("已准备原厂缓存重建！"),
+                                    title: L("已准备缓存重建！"),
                                     body: MGMsg.mgResetComp,
                                     showCancel: false,
                                     actionLabel: L("退出并手动重启"),

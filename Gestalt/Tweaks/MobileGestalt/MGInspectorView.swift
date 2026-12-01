@@ -123,7 +123,7 @@ struct AppleIntelligenceCheckupCard: View {
             ),
             FactorItem(
                 id: "regmodel",
-                title: isRegionCodeOnlyMode ? L("2. 监管型号（保留原厂 \(keptRegModelDisplay)）") : L("2. 监管型号 (\(targetModel))"),
+                title: isRegionCodeOnlyMode ? L("2. 监管型号（保留 \(keptRegModelDisplay)）") : L("2. 监管型号 (\(targetModel))"),
                 detail: L("配置：\(stagedRegModelDisplay) · 真机实时：\(liveRegModelDisplay)"),
                 isReady: regModelReady,
                 isLiveActive: regModelLiveOK
@@ -154,7 +154,7 @@ struct AppleIntelligenceCheckupCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: allReady ? "sparkles" : "wand.and.stars")
-                    .foregroundStyle(allReady ? Color.green : Color.blue)
+                    .foregroundStyle(Color.blue)
                     .font(.subheadline.weight(.semibold))
                 Text("Apple 智能激活四要素")
                     .font(.subheadline.weight(.semibold))
@@ -165,16 +165,16 @@ struct AppleIntelligenceCheckupCard: View {
                     .padding(.vertical, 3)
                     .background(
                         Capsule()
-                            .fill(allLive ? Color.green.opacity(0.18) : Color.blue.opacity(0.18))
+                            .fill(Color.blue.opacity(0.18))
                     )
-                    .foregroundStyle(allLive ? Color.green : Color.blue)
+                    .foregroundStyle(Color.blue)
             }
 
             VStack(alignment: .leading, spacing: 7) {
                 ForEach(items) { item in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: item.isReady ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                            .foregroundStyle(item.isReady ? Color.green : Color.blue)
+                            .foregroundStyle(Color.blue)
                             .font(.caption)
                             .padding(.top, 2)
                         VStack(alignment: .leading, spacing: 1) {
@@ -410,7 +410,7 @@ struct MGInspectorView: View {
         if stagedNorm != origNorm && hasStagedValue {
             if liveNorm == stagedNorm {
                 badgeText = L("已修改并真机生效")
-                badgeColor = .green
+                badgeColor = .blue
             } else {
                 badgeText = L("⏳ 待应用生效")
                 badgeColor = .blue
@@ -419,7 +419,7 @@ struct MGInspectorView: View {
             badgeText = L("本机原生")
             badgeColor = .blue
         } else {
-            badgeText = L("原厂默认")
+            badgeText = L("出厂默认")
             badgeColor = .secondary
         }
 

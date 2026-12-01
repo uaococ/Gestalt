@@ -171,7 +171,7 @@
         }
       }
     },
-    "%@\n\n你可以选择下方的「重建系统纯净原厂缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 原厂参数。": {
+    "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -183,12 +183,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@\n\n你可以选择下方的「重建系统纯净原厂缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 原厂参数。"
+            "value": "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。"
           }
         }
       }
     },
-    "%@\n\n当前系统状态已被保存为初始备份。若希望获取 100%% 纯净原厂基线，可在右上角菜单选择「清除并重建缓存」并重启，或在「高级设置」导入你之前保存的原厂备份。": {
+    "%@ 当前系统状态已被保存为初始备份。若希望获取 100%% 纯净基线，可在右上角菜单选择「清除并重建缓存」并重启，或在「高级设置」导入你之前保存的备份。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -200,7 +200,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@\n\n当前系统状态已被保存为初始备份。若希望获取 100%% 纯净原厂基线，可在右上角菜单选择「清除并重建缓存」并重启，或在「高级设置」导入你之前保存的原厂备份。"
+            "value": "%@ 当前系统状态已被保存为初始备份。若希望获取 100%% 纯净基线，可在右上角菜单选择「清除并重建缓存」并重启，或在「高级设置」导入你之前保存的备份。"
           }
         }
       }
@@ -511,7 +511,7 @@
         }
       }
     },
-    "2. 监管型号（保留原厂 %@）": {
+    "2. 监管型号（保留 %@）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -523,7 +523,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "2. 监管型号（保留原厂 %@）"
+            "value": "2. 监管型号（保留 %@）"
           }
         }
       }
@@ -1905,7 +1905,7 @@
         }
       }
     },
-    "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回原厂备份 (%@)！": {
+    "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1917,7 +1917,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回原厂备份 (%@)！"
+            "value": "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！"
           }
         }
       }
@@ -4472,7 +4472,7 @@
         }
       }
     },
-    "✅ 本机原厂默认已满足目标状态（无需额外修改，已锁定防误改）": {
+    "✅ 本机默认已满足目标状态（无需额外修改，已锁定防误改）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4484,7 +4484,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "✅ 本机原厂默认已满足目标状态（无需额外修改，已锁定防误改）"
+            "value": "✅ 本机默认已满足目标状态（无需额外修改，已锁定防误改）"
           }
         }
       }
@@ -4540,7 +4540,7 @@
         }
       }
     },
-    "「一键恢复原机出厂参数」将校验并原位还原 MobileGestalt 原厂备份（含跨重装系统金库冗余与 SHA-256 核验），同时自动清除锁屏底部文字、资产铭牌、伪监管残留与拨号键盘缓存。": {
+    "「一键恢复原机出厂参数」将校验并原位还原 MobileGestalt 备份（含跨重装系统金库冗余与 SHA-256 核验），同时自动清除锁屏底部文字、资产铭牌、伪监管残留与拨号键盘缓存。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4552,12 +4552,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "「一键恢复原机出厂参数」将校验并原位还原 MobileGestalt 原厂备份（含跨重装系统金库冗余与 SHA-256 核验），同时自动清除锁屏底部文字、资产铭牌、伪监管残留与拨号键盘缓存。"
+            "value": "「一键恢复原机出厂参数」将校验并原位还原 MobileGestalt 备份（含跨重装系统金库冗余与 SHA-256 核验），同时自动清除锁屏底部文字、资产铭牌、伪监管残留与拨号键盘缓存。"
           }
         }
       }
     },
-    "【地区修改模式细化说明】\n\n1. 完整美版 LL + LL/A（默认）：\n同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。": {
+    "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。 2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4569,7 +4569,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "【地区修改模式细化说明】\n\n1. 完整美版 LL + LL/A（默认）：\n同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与原厂监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。"
+            "value": "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。 2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。"
           }
         }
       }
@@ -4846,7 +4846,7 @@
         }
       }
     },
-    "【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 原厂设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上原厂已自动开启为 true（0x01）。\n\n⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！\n\n常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机原厂基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，点击顶部体检卡片「一键配齐 / 修复」（或关闭此开关）并应用冷重启即可彻底恢复。": {
+    "【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上已自动开启为 true（0x01）。 ⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！ 常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，点击顶部体检卡片「一键配齐 / 修复」（或关闭此开关）并应用冷重启即可彻底恢复。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4858,7 +4858,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 原厂设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上原厂已自动开启为 true（0x01）。\n\n⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！\n\n常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机原厂基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，点击顶部体检卡片「一键配齐 / 修复」（或关闭此开关）并应用冷重启即可彻底恢复。"
+            "value": "【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上已自动开启为 true（0x01）。 ⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！ 常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，点击顶部体检卡片「一键配齐 / 修复」（或关闭此开关）并应用冷重启即可彻底恢复。"
           }
         }
       }
@@ -4897,7 +4897,7 @@
         }
       }
     },
-    "一键恢复原厂": {
+    "一键恢复": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4909,7 +4909,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一键恢复原厂"
+            "value": "一键恢复"
           }
         }
       }
@@ -5254,7 +5254,7 @@
         }
       }
     },
-    "仅显示与原厂备份不同的槽位": {
+    "仅显示与备份不同的槽位": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -5266,7 +5266,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅显示与原厂备份不同的槽位"
+            "value": "仅显示与备份不同的槽位"
           }
         }
       }
@@ -6886,7 +6886,7 @@
         }
       }
     },
-    "即将执行全模块一键恢复原机出厂参数：\n\n1. 恢复并校验本机 MobileGestalt 原厂备份（含 SHA-256 与物理刷盘验证）；\n2. 清除锁屏底部文字、设备资产铭牌及第三方伪监管残留（自动保护真实企业 MDM）；\n3. 清理自定义拨号键盘缓存并复位所有本地偏好状态。": {
+    "即将执行全模块一键恢复原机出厂参数： 1. 恢复并校验本机 MobileGestalt 备份（含 SHA-256 与物理刷盘验证）； 2. 清除锁屏底部文字、设备资产铭牌及第三方伪监管残留（自动保护真实企业 MDM）； 3. 清理自定义拨号键盘缓存并复位所有本地偏好状态。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -6898,12 +6898,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "即将执行全模块一键恢复原机出厂参数：\n\n1. 恢复并校验本机 MobileGestalt 原厂备份（含 SHA-256 与物理刷盘验证）；\n2. 清除锁屏底部文字、设备资产铭牌及第三方伪监管残留（自动保护真实企业 MDM）；\n3. 清理自定义拨号键盘缓存并复位所有本地偏好状态。"
+            "value": "即将执行全模块一键恢复原机出厂参数： 1. 恢复并校验本机 MobileGestalt 备份（含 SHA-256 与物理刷盘验证）； 2. 清除锁屏底部文字、设备资产铭牌及第三方伪监管残留（自动保护真实企业 MDM）； 3. 清理自定义拨号键盘缓存并复位所有本地偏好状态。"
           }
         }
       }
     },
-    "即将执行本机原厂参数恢复：\n\n1. 严格核对原厂备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。": {
+    "即将执行本机参数恢复： 1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号； 2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证； 3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -6915,7 +6915,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "即将执行本机原厂参数恢复：\n\n1. 严格核对原厂备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。"
+            "value": "即将执行本机参数恢复： 1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号； 2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证； 3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。"
           }
         }
       }
@@ -7005,7 +7005,7 @@
         }
       }
     },
-    "原厂": {
+    "原机值": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7017,12 +7017,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原厂"
+            "value": "原机值"
           }
         }
       }
     },
-    "原厂 CacheExtra 备份：%@": {
+    "CacheExtra 备份：%@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7034,12 +7034,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原厂 CacheExtra 备份：%@"
+            "value": "CacheExtra 备份：%@"
           }
         }
       }
     },
-    "原厂设计容量 (DesignCapacity)": {
+    "设计容量 (DesignCapacity)": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7051,12 +7051,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原厂设计容量 (DesignCapacity)"
+            "value": "设计容量 (DesignCapacity)"
           }
         }
       }
     },
-    "原厂默认": {
+    "出厂默认": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7068,12 +7068,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原厂默认"
+            "value": "出厂默认"
           }
         }
       }
     },
-    "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于原厂未修改状态）。\n\n建议立即将原始备份同步更新为 %@ 的原厂文件，以免后续误用旧版备份覆盖。": {
+    "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7085,12 +7085,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于原厂未修改状态）。\n\n建议立即将原始备份同步更新为 %@ 的原厂文件，以免后续误用旧版备份覆盖。"
+            "value": "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。"
           }
         }
       }
     },
-    "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100%% 原厂状态。": {
+    "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7102,12 +7102,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100%% 原厂状态。"
+            "value": "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
           }
         }
       }
     },
-    "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100%% 原厂状态。": {
+    "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7119,7 +7119,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。\n\n点击「重建系统纯净原厂缓存」并重启即可安全恢复 100%% 原厂状态。"
+            "value": "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
           }
         }
       }
@@ -7209,7 +7209,7 @@
         }
       }
     },
-    "双重原厂安全备份已锁定": {
+    "双重备份已锁定": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -7221,7 +7221,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "双重原厂安全备份已锁定"
+            "value": "双重备份已锁定"
           }
         }
       }
@@ -9079,7 +9079,7 @@
         }
       }
     },
-    "对比原厂备份、当前配置与 MGCopyAnswer 真机返回值（纯只读）": {
+    "对比备份、当前配置与 MGCopyAnswer 真机返回值（纯只读）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -9091,7 +9091,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "对比原厂备份、当前配置与 MGCopyAnswer 真机返回值（纯只读）"
+            "value": "对比备份、当前配置与 MGCopyAnswer 真机返回值（纯只读）"
           }
         }
       }
@@ -9827,7 +9827,7 @@
         }
       }
     },
-    "已准备原厂缓存重建！": {
+    "已准备缓存重建！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -9839,7 +9839,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已准备原厂缓存重建！"
+            "value": "已准备缓存重建！"
           }
         }
       }
@@ -10082,7 +10082,7 @@
         }
       }
     },
-    "已恢复并校验原厂参数！": {
+    "已恢复并校验参数！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10094,7 +10094,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已恢复并校验原厂参数！"
+            "value": "已恢复并校验参数！"
           }
         }
       }
@@ -10133,7 +10133,7 @@
         }
       }
     },
-    "已成功校验并导入原厂备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。": {
+    "已成功校验并导入备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10145,7 +10145,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已成功校验并导入原厂备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。"
+            "value": "已成功校验并导入备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。"
           }
         }
       }
@@ -10490,7 +10490,7 @@
         }
       }
     },
-    "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的原厂参数。": {
+    "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10502,7 +10502,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的原厂参数。"
+            "value": "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。"
           }
         }
       }
@@ -10541,7 +10541,7 @@
         }
       }
     },
-    "已自动找回原厂初始备份！": {
+    "已自动找回初始备份！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10553,7 +10553,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已自动找回原厂初始备份！"
+            "value": "已自动找回初始备份！"
           }
         }
       }
@@ -10626,7 +10626,7 @@
         }
       }
     },
-    "已通过 SHA-256 与物理落盘校验恢复本机原厂备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。": {
+    "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10638,7 +10638,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已通过 SHA-256 与物理落盘校验恢复本机原厂备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。"
+            "value": "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。"
           }
         }
       }
@@ -14604,7 +14604,7 @@
         }
       }
     },
-    "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净原厂缓存」在重启时自动重建原厂配置。": {
+    "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -14616,7 +14616,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净原厂缓存」在重启时自动重建原厂配置。"
+            "value": "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。"
           }
         }
       }
@@ -14859,7 +14859,7 @@
         }
       }
     },
-    "本地原厂备份已就绪": {
+    "本地备份已就绪": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -14871,7 +14871,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "本地原厂备份已就绪"
+            "value": "本地备份已就绪"
           }
         }
       }
@@ -15488,7 +15488,7 @@
         }
       }
     },
-    "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。\n\n点击下方「重建系统纯净原厂缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 原厂参数！": {
+    "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -15500,7 +15500,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。\n\n点击下方「重建系统纯净原厂缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 原厂参数！"
+            "value": "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！"
           }
         }
       }
@@ -15539,7 +15539,7 @@
         }
       }
     },
-    "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的原厂 MobileGestalt 备份（SHA-256 校验通过）。": {
+    "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -15551,7 +15551,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的原厂 MobileGestalt 备份（SHA-256 校验通过）。"
+            "value": "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。"
           }
         }
       }
@@ -17800,7 +17800,7 @@
         }
       }
     },
-    "确定要彻底重建原厂 MobileGestalt 缓存吗？": {
+    "确定要彻底重建 MobileGestalt 缓存吗？": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -17812,7 +17812,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "确定要彻底重建原厂 MobileGestalt 缓存吗？"
+            "value": "确定要彻底重建 MobileGestalt 缓存吗？"
           }
         }
       }
@@ -17902,7 +17902,7 @@
         }
       }
     },
-    "确认一键恢复本机原厂参数？": {
+    "确认一键恢复本机参数？": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -17914,7 +17914,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "确认一键恢复本机原厂参数？"
+            "value": "确认一键恢复本机参数？"
           }
         }
       }
@@ -17987,7 +17987,7 @@
         }
       }
     },
-    "确认恢复原厂": {
+    "确认恢复": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -17999,7 +17999,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "确认恢复原厂"
+            "value": "确认恢复"
           }
         }
       }
@@ -19993,7 +19993,7 @@
         }
       }
     },
-    "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净原厂缓存」恢复本机原厂配置。": {
+    "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -20005,7 +20005,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净原厂缓存」恢复本机原厂配置。"
+            "value": "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。"
           }
         }
       }
@@ -21268,7 +21268,7 @@
         }
       }
     },
-    "重建系统纯净原厂缓存": {
+    "重建系统纯净缓存": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -21280,7 +21280,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重建系统纯净原厂缓存"
+            "value": "重建系统纯净缓存"
           }
         }
       }
@@ -21829,7 +21829,7 @@
         }
       }
     },
-    "防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失原厂初始备份。": {
+    "防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失初始备份。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -21841,7 +21841,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失原厂初始备份。"
+            "value": "防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失初始备份。"
           }
         }
       }
