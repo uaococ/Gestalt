@@ -116,7 +116,7 @@ struct AppleIntelligenceCheckupCard: View {
         return [
             FactorItem(
                 id: "region",
-                title: isRegionCodeOnlyMode ? L("1. 区域代码标识 (仅 \(targetCode) 兼容模式)") : L("1. 销售地区标识 (\(targetCode) / \(targetSuffix))"),
+                title: isRegionCodeOnlyMode ? L("1. 地区代码标识 (仅 \(targetCode) 兼容模式)") : L("1. 销售地区标识 (\(targetCode) / \(targetSuffix))"),
                 detail: L("配置：\(regCodeDisplay) / \(sysconfigDisplay) · 真机实时：\(liveRegionDisplay)"),
                 isReady: regionReady,
                 isLiveActive: regionLiveOK
@@ -379,14 +379,14 @@ struct MGInspectorView: View {
            layout.validateSingleBooleanSlot(slotIdx, in: curData) {
             let off = slotIdx * 8
             let curBit = curData[off] == 1
-            stagedValText = curBit ? "true (0x01)" : "false (0x00)"
+            stagedValText = curBit ? "true" : "false"
             hasStagedValue = true
 
             if let ogData, ogData.count == layout.byteCount, layout.validateSingleBooleanSlot(slotIdx, in: ogData) {
                 let ogBit = ogData[off] == 1
-                origValText = ogBit ? "true (0x01)" : "false (0x00)"
+                origValText = ogBit ? "true" : "false"
             } else if let recorded = MGCacheDataCoordinator.shared.originalSlotValue(forKey: key, layout: layout, savedOriginalDict: ogDict) {
-                origValText = recorded ? "true (0x01)" : "false (0x00)"
+                origValText = recorded ? "true" : "false"
             }
         } else {
             // CacheExtra 字典键不显示字典键行（哈希与“字典键”标记均隐藏）

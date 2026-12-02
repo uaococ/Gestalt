@@ -31,13 +31,11 @@ enum MGMsg {
     static func regionUnlockPrompt(region: MGTargetRegion, productType: String) -> String {
         let code = region.regionCode(forProductType: productType)
         let suffix = region.regionSuffix(forProductType: productType)
-        return L("开启后默认把销售地区改为完整\(region.displayName) (\(code) + \(suffix)) 并映射对应\(region.displayName)监管型号 (Axxxx)；你也可在下方子选项切换为「仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。")
+        return L("开启后默认把销售地区改为完整\(region.displayName) (\(code) + \(suffix)) 并映射对应\(region.displayName)监管型号 (Axxxx)；你也可在下方子选项切换为「仅改地区代码 \(code)（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。")
     }
-    static func regionModeInfo(region: MGTargetRegion, productType: String) -> String {
-        let name = region.displayName
-        let code = region.regionCode(forProductType: productType)
-        let suffix = region.regionSuffix(forProductType: productType)
-        return L("【地区修改模式细化说明】\n\n1. 完整\(name) \(code) + \(suffix)（默认）：\n同时将区域代码改为 \(code)、销售地区改为 \(suffix)，并自动填入对应的\(name)监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。\n\n2. 仅改区域代码 \(code)（保留 CH/A 后缀与双卡兼容）：\n仅将区域代码 (RegionCode) 改为 \(code)，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽目标地区型号引发基带卡槽冲突。")
+    /// 地区修改模式说明：固定文本（以美国为例），不随所选目标地区变化
+    static var regionModeInfo: String {
+        L("1. 完整修改 LL + LL/A（默认）：\n同时将地区代码改为LL、销售地区改为LL/A，并自动填入对应美国监管型号，跨地区受限特性（海外版 Apple 智能、快门静音、健康地区特性等）一致性最完整。\n\n2. 仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）：\n仅将地区代码改为 LL，保留原机销售地区与监管型号。既可满足基础 Apple 智能准入，让「设置->关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（18 Pro/ ProMax）因映射无卡槽目标地区型号引发基带卡槽冲突。")
     }
     static var ipadOS: String { L("如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。") }
     static var support: String { L("请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。") }
@@ -45,7 +43,7 @@ enum MGMsg {
     
     // info
     static var liquidGlass: String { L("开启后将使用 iOS 26/27 液态玻璃 (Liquid Glass) 的低性能开销渲染模式，可降低 GPU 负载、减少机身发热并节省电量（注销或重启后生效）。") }
-    static var chinaCacheUnlock: String { L("通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层区域准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。") }
+    static var chinaCacheUnlock: String { L("通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层地区准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。") }
     static var wapiToWifi: String { L("通过本机系统库实时动态解析 wapi 布尔槽位偏移并设为 false，将系统“设置”与控制中心里的“无线局域网”统一显示为国际版的“Wi-Fi”。\n\n⚠️ 重要提示：开启后将会【丢失国行特有的“不允许联网”功能】（即“使用无线局域网与蜂窝网络的 App”中的“关闭”选项）！国际版逻辑仅允许单独关闭“蜂窝数据”，无法禁止单个应用使用 Wi-Fi 联网（如第三方输入法或离线应用将无法彻底断网），同时“启用 WAPI”开关也会隐藏。\n\n如需保留应用“不允许联网”权限控制，请保持此项关闭；若已开启，关闭此开关重新应用并手动重启手机即可原样恢复。") }
     static var intInstall: String { L("此选项将启用部分遗留在正式版 iOS 中的 Apple 内部调试特性。注意：开启后可能会影响部分正常功能（如无法从 App Store 重新安装自带系统应用），且与 Apple 智能互斥。") }
     static var intBuild: String { L("此开关主要用于在“设置”应用中显示内部存储调试信息。在部分设备（尤其是 iPadOS）上可能引发兼容性问题。") }
@@ -443,6 +441,49 @@ final class GestaltStore: ObservableObject {
         return preferredRegionUnlockMode
     }
 
+    /// “修改结果”行显示：完整修改 → 代码·目标后缀·目标监管型号；仅改地区代码 → 代码·原机后缀·原机监管型号（与 applyRegionUnlock 的写入结果一致）
+    var regionModifyResultText: String {
+        let code = targetRegionCode
+        if currentRegionUnlockMode == .fullUS {
+            let stagedModel = strVal(forKey: MGKey.regModelNumber)
+            let model = expectedTargetRegModel
+                ?? (stagedModel.isEmpty ? (originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) : stagedModel)
+                ?? "原机值"
+            return "\(code)·\(targetRegionSuffix)·\(model)"
+        }
+        // 仅改地区代码：后缀与型号恢复为原机值（与 restoreNonUSRegionSysconfig / restoreNonUSRegulatoryModel 一致）
+        let prodType = originalHardwareProductType()
+        let ogSys = originalCacheExtraValue(forKey: MGKey.regionSysconfig) as? String ?? ""
+        let suffix: String
+        if !ogSys.isEmpty {
+            suffix = (ogSys == "LL/A" && isConfirmedChinaHardwareFromCacheData()) ? "CH/A" : ogSys
+        } else if isConfirmedChinaHardwareFromCacheData() {
+            suffix = "CH/A"
+        } else {
+            suffix = strVal(forKey: MGKey.regionSysconfig)
+        }
+        let ogReg = originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String ?? ""
+        let model: String
+        if !ogReg.isEmpty {
+            if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ""),
+               ogReg == usModel,
+               isConfirmedChinaHardwareFromCacheData(),
+               let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                model = cnModel
+            } else {
+                model = ogReg
+            }
+        } else if isConfirmedChinaHardwareFromCacheData(),
+                  let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+            model = cnModel
+        } else {
+            model = strVal(forKey: MGKey.regModelNumber)
+        }
+        let suffixText = suffix.isEmpty ? "原机值" : suffix
+        let modelText = model.isEmpty ? "原机值" : model
+        return "\(code)·\(suffixText)·\(modelText)"
+    }
+
     func isConfirmedChinaHardwareFromCacheData() -> Bool {
         let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
         if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true) {
@@ -587,22 +628,6 @@ final class GestaltStore: ObservableObject {
         applyRegionUnlock(mode: .fullUS, region: .us)
     }
     
-    func mgRegModelBinding() -> Binding<String> {
-        return Binding<String>(
-            get: {
-                return self.cacheExtra[MGKey.regModelNumber] as? String ?? ""
-            },
-            set: { newValue in
-                self.objectWillChange.send()
-                let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                if trimmed.isEmpty {
-                    self.restoreOrRemoveKey(MGKey.regModelNumber)
-                } else {
-                    self.cacheExtra[MGKey.regModelNumber] = trimmed
-                }
-            }
-        )
-    }
 
     // MARK: - Dynamic CacheData Resolution & Strictly Gated Bindings
 

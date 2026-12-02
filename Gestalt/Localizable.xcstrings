@@ -103,7 +103,7 @@
         }
       }
     },
-    "# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（置顶防 GEOSITE,apple,DIRECT 抢行）": {
+    "# 2. Apple Intelligence 地区定位校验、PCC 隐私计算中继与匿名令牌签发（置顶防 GEOSITE,apple,DIRECT 抢行）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -115,12 +115,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（置顶防 GEOSITE,apple,DIRECT 抢行）"
+            "value": "# 2. Apple Intelligence 地区定位校验、PCC 隐私计算中继与匿名令牌签发（置顶防 GEOSITE,apple,DIRECT 抢行）"
           }
         }
       }
     },
-    "# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）": {
+    "# 2. Apple Intelligence 地区定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -132,7 +132,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）"
+            "value": "# 2. Apple Intelligence 地区定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）"
           }
         }
       }
@@ -460,7 +460,7 @@
         }
       }
     },
-    "1. 区域代码标识 (仅 LL 兼容模式)": {
+    "1. 地区代码标识 (仅 LL 兼容模式)": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -472,7 +472,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. 区域代码标识 (仅 LL 兼容模式)"
+            "value": "1. 地区代码标识 (仅 LL 兼容模式)"
           }
         }
       }
@@ -4557,7 +4557,7 @@
         }
       }
     },
-    "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。 2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。": {
+    "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将地区代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨地区受限特性（海外版 Apple 智能、快门静音、健康地区特性等）一致性最完整。 2. 仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将地区代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4569,7 +4569,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将区域代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨区域受限特性（海外版 Apple 智能、快门静音、健康区域特性等）一致性最完整。 2. 仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将区域代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。"
+            "value": "【地区修改模式细化说明】 1. 完整美版 LL + LL/A（默认）： 同时将地区代码改为 LL、系统销售地区改为 LL/A，并自动填入对应的美版监管型号 (Axxxx)，跨地区受限特性（海外版 Apple 智能、快门静音、健康地区特性等）一致性最完整。 2. 仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）： 仅将地区代码 (RegionCode) 改为 LL，完整保留原机的销售地区后缀（如 CH/A）与监管型号。既可满足基础 Apple 智能准入、让「设置 -> 关于本机」型号末尾继续显示 CH/A，也能避免国行双实体卡槽 + eSIM 机型（如 18 Pro / Pro Max）因映射无卡槽美版型号引发基带卡槽冲突。"
           }
         }
       }
@@ -5237,7 +5237,7 @@
         }
       }
     },
-    "仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）": {
+    "仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -5249,7 +5249,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）"
+            "value": "仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）"
           }
         }
       }
@@ -11204,7 +11204,7 @@
         }
       }
     },
-    "开启后默认把销售地区改为完整美版 (LL + LL/A) 并映射对应美版监管型号 (Axxxx)；你也可在下方子选项切换为「仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。": {
+    "开启后默认把销售地区改为完整美版 (LL + LL/A) 并映射对应美版监管型号 (Axxxx)；你也可在下方子选项切换为「仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -11216,7 +11216,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开启后默认把销售地区改为完整美版 (LL + LL/A) 并映射对应美版监管型号 (Axxxx)；你也可在下方子选项切换为「仅改区域代码 LL（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。"
+            "value": "开启后默认把销售地区改为完整美版 (LL + LL/A) 并映射对应美版监管型号 (Axxxx)；你也可在下方子选项切换为「仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）」。请遵守当地法律法规并自行承担使用风险。"
           }
         }
       }
@@ -17069,7 +17069,7 @@
         }
       }
     },
-    "由 Gestalt 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、区域定位校验与视觉智能置顶分流至 %@。": {
+    "由 Gestalt 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、地区定位校验与视觉智能置顶分流至 %@。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -17081,7 +17081,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "由 Gestalt 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、区域定位校验与视觉智能置顶分流至 %@。"
+            "value": "由 Gestalt 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、地区定位校验与视觉智能置顶分流至 %@。"
           }
         }
       }
@@ -21013,7 +21013,7 @@
         }
       }
     },
-    "通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层区域准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。": {
+    "通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层地区准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -21025,7 +21025,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层区域准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。"
+            "value": "通过从本机内存加载的系统库 (libMobileGestalt.dylib) 实时动态解析二进制 CacheData 槽位偏移，将国行底层限制标记 green-tea 设为 false、not-green-tea 设为 true。\n\n• 可在所有国行设备上解锁 FaceTime 音频（语音通话）与 AI 底层地区准入；\n• 在自带物理 eSIM 芯片的国行机型（如 iPhone Air、iPhone 18 系列等内置 eUICC 芯片机型）上，可解除系统层针对境外 eSIM 的地理围栏拦截（注：常规纯双实体卡槽国行主板物理空焊 eUICC 芯片，无法通过纯软件写入虚拟卡）。\n\n⚠️ 注意：在 iOS 26/27 中，国行特有的单应用三态联网菜单（“关闭 / 无线局域网 / 无线局域网与蜂窝数据”）同样受 green-tea 标记控制。即使保持下方“无线局域网改 Wi-Fi”关闭，开启本项解除国行底层限制后，系统网络权限也会切换为国际版“蜂窝数据”独立开关模式（关闭本项并重启即可随时原样恢复）。\n\n安全策略：仅当本机 CacheUUID、总长度、有效位及填充字节 100% 匹配通过时才允许修改；应用后请手动重启手机生效。"
           }
         }
       }

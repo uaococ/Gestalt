@@ -66,7 +66,7 @@ struct GestaltView: View {
                     HStack(spacing: 10) {
                         Text("修改模式")
                         Button {
-                            Alertinator.shared.alert(title: L("地区修改模式说明"), body: MGMsg.regionModeInfo(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
+                            Alertinator.shared.alert(title: L("地区修改模式说明（以美国为例）"), body: MGMsg.regionModeInfo)
                         } label: {
                             Image(systemName: "info.circle")
                                 .frame(width: 24, height: 22)
@@ -74,33 +74,18 @@ struct GestaltView: View {
                         .buttonStyle(.plain)
                         Spacer()
                         Picker("", selection: store.mgRegionUnlockModeBinding()) {
-                            Text("完整 \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
-                            Text("仅改代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
+                            Text("完整修改 \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
+                            Text("仅改地区代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
                         }
                         .labelsHidden()
                         .layoutPriority(1)
                     }
-                    if store.currentRegionUnlockMode == .fullUS {
-                        HStack {
-                            Text("监管型号")
-                            Spacer()
-                            TextField("如 \(store.expectedTargetRegModel ?? "A3473")", text: store.mgRegModelBinding())
-                                .multilineTextAlignment(.trailing)
-                                .textInputAutocapitalization(.characters)
-                                .autocorrectionDisabled()
-                        }
-                    } else {
-                        let keptSuffix = store.strVal(forKey: MGKey.regionSysconfig)
-                        let keptModel = store.strVal(forKey: MGKey.regModelNumber)
-                        let suffixDisplay = keptSuffix.isEmpty ? L("原机值") : keptSuffix
-                        let modelDisplay = keptModel.isEmpty ? L("原机值") : keptModel
-                        HStack {
-                            Text("保留销售后缀与型号")
-                            Spacer()
-                            Text("\(suffixDisplay) · \(modelDisplay)")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
+                    HStack {
+                        Text("修改结果")
+                        Spacer()
+                        Text(store.regionModifyResultText)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                 }
 

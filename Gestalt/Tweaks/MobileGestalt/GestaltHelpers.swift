@@ -80,7 +80,7 @@ func mgFormatValue(_ val: Any?) -> String {
     guard let val else { return L("（不存在 / 已移除）") }
     if let num = val as? NSNumber {
         if CFGetTypeID(num) == CFBooleanGetTypeID() {
-            return num.boolValue ? "true (Bool)" : "false (Bool)"
+            return num.boolValue ? "true" : "false"
         }
         if CFNumberIsFloatType(num) {
             return "\(num.doubleValue) (Float)"
@@ -794,7 +794,7 @@ func mgQueryLiveFormatted(forKey key: String) -> String {
     }
     let typeID = CFGetTypeID(val)
     if typeID == CFBooleanGetTypeID() {
-        return CFBooleanGetValue((val as! CFBoolean)) ? "true (Bool)" : "false (Bool)"
+        return CFBooleanGetValue((val as! CFBoolean)) ? "true" : "false"
     }
     if let num = val as? NSNumber {
         if CFNumberIsFloatType(num) {
