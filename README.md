@@ -3,7 +3,7 @@
   <img src="./PreviewIcon.png?v=2" alt="App Icon" width="150">
   <br>
   <h1>Gestalt</h1>
-  <p>精简版 iOS / iPadOS MobileGestalt 配置工具</p>
+  <p>iOS / iPadOS MobileGestalt 配置工具</p>
   <p>支持 iOS / iPadOS 27.0 – 27.2.1 / 27.3 beta 1</p>
 </div>
 
@@ -14,13 +14,12 @@
 
 ## 简介
 
-**Gestalt** 精简自 [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN)（源自 [jailbreakdotparty/Erosion](https://github.com/jailbreakdotparty/Erosion)），只保留 MobileGestalt 相关功能：真机生效核验、国行地区限制解除、地区与功能准入，以及安全备份。
+**Gestalt** 是 iOS / iPadOS 的 MobileGestalt 配置工具，单页操作：
 
-- **真机生效核验**：主页实时读取本机 `MobileGestalt` 生效值，与备份、当前配置三源同屏对比；显示本机型号、型号名称与系统版本。
-- **国行底层限制解除**：解除国行底层限制、「无线局域网」显示为「Wi-Fi」。
-- **地区与功能准入**：Apple 智能激活四要素、更改地区（目标地区：美国 / 日本 / 台湾 / 香港 / 新加坡 / 英国 / 德国）、修改模式、监管型号。
-- **写入安全**：原位覆盖写入（`pwrite` + `F_FULLFSYNC`），保留系统文件 Inode 与属主；应用前逐项预览变更，写后全量读回校验，不一致自动回滚。
-- **双备份 + 一键恢复**：沙盒与系统金库双重 `SHA-256` 备份，卸载重装不丢，可一键还原原机出厂参数。
+- **更改地区**：目标地区美国 / 日本 / 台湾 / 香港 / 新加坡 / 英国 / 德国，可只改地区代码，也可同时改销售地区与监管型号。
+- **国行底层**：解除国行 eSIM 限制、「无线局域网」显示为「Wi-Fi」。
+- **写入安全**：点「应用」先弹确认框列出本次更改，确认后原位写入（`pwrite` + `F_FULLFSYNC`）并读回校验，注销设备后生效；若注销后未生效，请手动重启一次手机。
+- **双备份 + 一键恢复**：沙盒与系统金库双重 `SHA-256` 备份，卸载重装不丢，可一键恢复原始配置。
 
 ## 系统兼容性
 
@@ -32,14 +31,16 @@
 
 ## 安装
 
-1. 在本仓库 **Actions → Build IPA → Run workflow** 构建，下载未签名 IPA（`Gestalt_v1.0.0.ipa`）。
-2. 使用 SideStore / AltStore / LiveContainer / Feather 等工具自签安装；升级时直接覆盖安装。
+1. 在本仓库 **Releases** 下载未签名 IPA（`Gestalt_v1.0.0.ipa`），或在 **Actions → Build IPA → Run workflow** 自行构建。
+2. 使用 SideStore / AltStore / LiveContainer 等工具自签安装；升级时直接覆盖安装。
+
+订阅源（AltStore / SideStore / LiveContainer）：`https://raw.githubusercontent.com/ucuw/Gestalt/main/apps.json`
 
 ## 使用
 
-1. 打开 **Gestalt**，在主页确认本机型号与系统版本，以及各模块的真机生效状态。
-2. 在 **Gestalt** 页按需修改开关，点击右上角「应用」，在变更对比预览中核对后确认写入；涉及地区或底层缓存修改时，写入后请手动重启一次设备。
-3. 需要恢复时，在「设置 → 安全备份」一键还原原机出厂参数，重启后生效。
+1. 打开 **Gestalt**，按需修改开关，点击右上角「应用」。
+2. 在确认框中核对本次更改内容，点「确认注销」写入并注销设备。
+3. 需要恢复时，点「一键恢复原始配置」，注销后生效。
 
 ## 版本
 
