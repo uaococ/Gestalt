@@ -1327,19 +1327,19 @@
         }
       }
     },
-    "MGCopyAnswer 真机值": {
+    "MGCopyAnswer 值": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MGCopyAnswer Live Value"
+            "value": "MGCopyAnswer Value"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "MGCopyAnswer 真机值"
+            "value": "MGCopyAnswer 值"
           }
         }
       }
@@ -17630,19 +17630,19 @@
         }
       }
     },
-    "真机已生效": {
+    "已生效": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Active on Device"
+            "value": "Active"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "真机已生效"
+            "value": "已生效"
           }
         }
       }

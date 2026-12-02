@@ -156,10 +156,10 @@ struct AppleIntelligenceCheckupCard: View {
                 Image(systemName: allReady ? "sparkles" : "wand.and.stars")
                     .foregroundStyle(Color.blue)
                     .font(.subheadline.weight(.semibold))
-                Text("Apple 智能激活四要素")
+                Text("Apple 智能四要素")
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                Text(allLive ? L("真机已生效") : (allReady ? L("已配齐待应用") : L("已配齐 \(readyCount)/\(items.count)")))
+                Text(allLive ? L("已生效") : (allReady ? L("已配齐待应用") : L("已配齐 \(readyCount)/\(items.count)")))
                     .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -340,7 +340,7 @@ struct MGInspectorView: View {
                 }
                 Divider().frame(height: 22)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("MGCopyAnswer 真机值")
+                    Text("MGCopyAnswer 值")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                     Text(info.liveText)
@@ -406,12 +406,12 @@ struct MGInspectorView: View {
         let badgeText: String
         let badgeColor: Color
         if hasStagedValue && stagedNorm != liveNorm {
-            // 当前配置与真机值不一致：有待应用的更改（新修改，或恢复出厂值）
+            // 当前配置与值不一致：有待应用的更改（新修改，或恢复出厂值）
             badgeText = L("待应用")
             badgeColor = .blue
         } else if stagedNorm != origNorm && hasStagedValue {
-            // 当前配置与真机一致，且与原机不同：已修改并真机生效
-            badgeText = L("已修改并真机生效")
+            // 当前配置与真机一致，且与原机不同：已修改并生效
+            badgeText = L("已修改并生效")
             badgeColor = .blue
         } else if liveNorm == "true" {
             badgeText = L("本机原生支持")

@@ -63,8 +63,10 @@ struct GestaltView: View {
                             Text(region.displayName).tag(region)
                         }
                     }
-                    HStack(spacing: 10) {
+                    HStack(spacing: 4) {
                         Text("修改模式")
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                         Button {
                             Alertinator.shared.alert(title: L("地区修改模式说明（以美国为例）"), body: MGMsg.regionModeInfo)
                         } label: {
@@ -78,7 +80,6 @@ struct GestaltView: View {
                             Text("仅改地区代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
                         }
                         .labelsHidden()
-                        .layoutPriority(1)
                     }
                     HStack {
                         Text("修改结果")
@@ -103,7 +104,7 @@ struct GestaltView: View {
                     .disabled(!greenTeaReady)
 
                     PlainToggle(
-                        L("“无线局域网”显示为“Wi-Fi”"),
+                        L("无线局域网显示为Wi-Fi"),
                         infoType: .infoBlack,
                         infoTitle: L("无线局域网改 Wi-Fi 重要提示"),
                         infoMessage: MGMsg.wapiToWifi,

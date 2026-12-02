@@ -92,7 +92,46 @@ func machineName() -> String {
 /// Marketing model name (e.g. "iPhone Air") for the current device; falls back to the machine identifier when unmapped.
 func marketingModelName() -> String {
     switch machineName() {
+    // iPhone 12
+    case "iPhone13,1": return "iPhone 12 mini"
+    case "iPhone13,2": return "iPhone 12"
+    case "iPhone13,3": return "iPhone 12 Pro"
+    case "iPhone13,4": return "iPhone 12 Pro Max"
+    // iPhone SE
+    case "iPhone12,8": return "iPhone SE (2nd generation)"
+    case "iPhone14,6": return "iPhone SE (3rd generation)"
+    // iPhone 13
+    case "iPhone14,2": return "iPhone 13 Pro"
+    case "iPhone14,3": return "iPhone 13 Pro Max"
+    case "iPhone14,4": return "iPhone 13 mini"
+    case "iPhone14,5": return "iPhone 13"
+    // iPhone 14
+    case "iPhone14,7": return "iPhone 14"
+    case "iPhone14,8": return "iPhone 14 Plus"
+    case "iPhone15,2": return "iPhone 14 Pro"
+    case "iPhone15,3": return "iPhone 14 Pro Max"
+    // iPhone 15
+    case "iPhone15,4": return "iPhone 15"
+    case "iPhone15,5": return "iPhone 15 Plus"
+    case "iPhone16,1": return "iPhone 15 Pro"
+    case "iPhone16,2": return "iPhone 15 Pro Max"
+    // iPhone 16
+    case "iPhone17,1": return "iPhone 16 Pro"
+    case "iPhone17,2": return "iPhone 16 Pro Max"
+    case "iPhone17,3": return "iPhone 16"
+    case "iPhone17,4": return "iPhone 16 Plus"
+    case "iPhone17,5": return "iPhone 16e"
+    // iPhone 17
+    case "iPhone18,1": return "iPhone 17 Pro"
+    case "iPhone18,2": return "iPhone 17 Pro Max"
+    case "iPhone18,3": return "iPhone 17"
     case "iPhone18,4": return "iPhone Air"
+    case "iPhone18,5": return "iPhone 17e"
+    // iPhone 18 (19,1/19,5, 19,2/19,6, 19,3/19,7, 19,4/19,8 are regional hardware variants of the same models)
+    case "iPhone19,1", "iPhone19,5": return "iPhone 18"
+    case "iPhone19,2", "iPhone19,6": return "iPhone 18 Pro"
+    case "iPhone19,3", "iPhone19,7": return "iPhone 18 Pro Max"
+    case "iPhone19,4", "iPhone19,8": return "iPhone Duo"
     default: return machineName()
     }
 }
