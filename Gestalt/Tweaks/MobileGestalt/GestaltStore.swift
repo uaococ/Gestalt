@@ -20,19 +20,11 @@ enum MGURL {
 
 enum MGMsg {
     // warnings
-    static func regionUnlockPrompt(region: MGTargetRegion, productType: String) -> String {
-        let code = region.regionCode(forProductType: productType)
-        let suffix = region.regionSuffix(forProductType: productType)
-        return L("「更改地区」只改地区代码 (\(code))；「更改销售地区和监管代码」改销售地区 (\(suffix)) 与对应\(region.displayName)监管型号 (Axxxx)。两个开关可以单独开，也可以一起开；关掉就恢复备份里的原值。请遵守当地法律法规并自行承担使用风险。")
-    }
-    static var ipadOS: String { L("如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。") }
-    static var support: String { L("请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。") }
     static var mgReset: String { L("重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。") }
     
     // info
     static var advAppleIntell: String { L("【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上已自动开启为 true（0x01）。\n\n⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！\n\n常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，关闭此开关并应用冷重启即可彻底恢复。") }
     static var expSiriHubInfo: String { L("【防呆护栏警告】真机实测表明：DeviceSupportsSiriHub (waGD2UTpntjbDXD1r3oALQ) 属于带屏家居中枢硬件 (HomeAccessory / HomePad) 专属路由标记。\n\n⚠️ 在 iPhone / iPad 上开启会导致 assistantd 请求不存在的 SiriHub 模型资产，使 Apple 智能无限卡死在“正在添加 Siri 支持内容，更新完成前，Siri 将无法使用”！\n\n安全护栏已默认锁定禁止在 iPhone / iPad 上新开启此项；如果你在旧版本曾开启过此开关，可直接关闭此项并手动重启手机即可恢复正常。") }
-    static var spoofAI: String { L("对于不支持 Apple 智能的旧机型，仅开启开关无法下载端侧 AI 模型，还需伪装为支持的机型；但伪装机型可能导致面容 ID 失效。取消机型伪装后，请勿再次进入“设置 -> Apple 智能与 Siri”页面。") }
     static var mgResetComp: String { L("已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。") }
     static var revertComp: String { L("已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。") }
     static var revertConfirm: String { L("即将执行本机参数恢复：\n\n1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。") }
@@ -242,7 +234,7 @@ final class GestaltStore: ObservableObject {
         return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
     }
 
-    /// “更改结果”行显示：按两个开关的暂存结果拼 代码·后缀·监管型号
+    /// “更改结果展示”行显示：按两个开关的暂存结果拼 代码·后缀·监管型号
     var regionModifyResultText: String {
         let prodType = originalHardwareProductType()
         // 地区代码：暂存值优先，否则按原机值（含国行 CH 修正）
@@ -366,7 +358,7 @@ final class GestaltStore: ObservableObject {
         )
     }
 
-    /// “更改销售地区和监管代码”开关：只负责销售地区 + 监管型号。开 = 改成目标销售地区与监管型号；关 = 恢复备份的销售地区与监管型号。
+    /// “更改销售地区”开关：只负责销售地区 + 监管型号。开 = 改成目标销售地区与监管型号；关 = 恢复备份的销售地区与监管型号。
     func mgSalesRegionAndRegModelBinding() -> Binding<Bool> {
         return Binding<Bool>(
             get: { self.isSalesRegionAndRegModelStaged },

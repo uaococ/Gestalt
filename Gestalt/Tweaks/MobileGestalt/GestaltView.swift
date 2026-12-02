@@ -14,8 +14,6 @@ struct GestaltView: View {
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
     @AppStorage("mgWriteAtomically") private var mgWriteAtomically = true
-    @AppStorage("autoRespring") var autoRespring = false
-    @AppStorage("hasShownSheet") private var hasShownSheet = false
     @Environment(\.dismiss) private var dismiss
     
     @State private var mgSubtype = 0
@@ -27,11 +25,7 @@ struct GestaltView: View {
     @AppStorage("mgCustKeyArray") var customKeys: [MGCustomKey] = []
     @State private var mgProductType = ""
     
-    @State private var showInfoSheet = false
-    @State private var pendingPreviewAfterInfoSheet = false
-    @State private var idiotButtonTimerComplete = false
     @State private var mgBaselineDict: NSDictionary = [:]
-    @State private var diffPreviewPayload: MGDiffPreviewPayload? = nil
     @State private var hasLoadedInitialData = false
     @State private var hasPromptedBuildMismatch = false
     @State private var hasWriteAccess = false
@@ -44,12 +38,6 @@ struct GestaltView: View {
         return !mgComputeDiff(from: mgBaselineDict, to: candidate).isEmpty
     }
 
-    private struct MGDiffPreviewPayload: Identifiable {
-        let id = UUID()
-        let diffs: [MGDiffItem]
-        let candidate: NSMutableDictionary
-    }
-    
     var body: some View {
         List {
                 if isWorseQueryPatchedOS() {
@@ -120,9 +108,9 @@ struct GestaltView: View {
                         }
                     }
                     PlainToggle(L("更改地区"), isOn: store.mgRegionCodeBinding())
-                    PlainToggle(L("更改销售地区和监管代码"), isOn: store.mgSalesRegionAndRegModelBinding())
+                    PlainToggle(L("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
-                        Text("更改结果")
+                        Text("更改结果展示")
                         Spacer()
                         Text(store.regionModifyResultText)
                             .font(.subheadline)
@@ -194,113 +182,9 @@ struct GestaltView: View {
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("应用", role: .adaptiveConfirm) {
-                            if !hasShownSheet {
-                                Alertinator.shared.runWhenPresentationIdle {
-                                    showInfoSheet = true
-                                }
-                            } else {
-                                prepareApplyPreview()
-                            }
+                            applyChangesDirectly()
                         }
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
-                    }
-                }
-            }
-            .sheet(isPresented: $showInfoSheet, onDismiss: {
-                if pendingPreviewAfterInfoSheet {
-                    pendingPreviewAfterInfoSheet = false
-                    prepareApplyPreview(isFromSheet: true)
-                }
-            }) {
-                NavigationStack {
-                    VStack {
-                        InfoSheet(title: L("使用前必读")) {
-                            InfoSheetCell(title: L("重要风险提示！"), symbol: "exclamationmark.triangle.fill", context: MGMsg.support)
-                                .modifier(SectionPlatter())
-                            InfoSheetCell(title: L("Apple 智能与机型伪装"), symbol: "apple.intelligence", context: MGMsg.spoofAI)
-                            InfoSheetCell(title: L("iPadOS 界面模式"), symbol: "ipad", context: MGMsg.ipadOS)
-                            InfoSheetCell(title: L("解除地区限制（国行解锁）"), symbol: "map", context: MGMsg.regionUnlockPrompt(region: store.preferredTargetRegion, productType: originalHardwareProductType()))
-                        } button: {
-                            Button(idiotButtonTimerComplete ? L("我已知晓，查看变更预览") : L("请阅读上方提示（4 秒）...")) {
-                                hasShownSheet = true
-                                idiotButtonTimerComplete = false
-                                pendingPreviewAfterInfoSheet = true
-                                showInfoSheet = false
-                            }
-                            .buttonStyle(ConfirmButtonStyle())
-                            .padding(.horizontal, 30)
-                            .padding(.bottom, device.userInterfaceIdiom == .pad ? 25 : 0)
-                            .disabled(!idiotButtonTimerComplete)
-                        }
-                    }
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
-                            idiotButtonTimerComplete = true
-                        }
-                    }
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button("取消") {
-                                pendingPreviewAfterInfoSheet = false
-                                showInfoSheet = false
-                                idiotButtonTimerComplete = false
-                            }
-                        }
-                    }
-                }
-            }
-            .sheet(item: $diffPreviewPayload) { payload in
-                NavigationStack {
-                    List {
-                        Section {
-                            ForEach(payload.diffs) { item in
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(item.label)
-                                        .font(.subheadline.weight(.semibold))
-                                    Text(item.keyPath)
-                                        .font(.system(.caption2, design: .monospaced))
-                                        .foregroundStyle(.secondary)
-                                    HStack(alignment: .top, spacing: 6) {
-                                        Text("修改前：")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                        Text(item.beforeText)
-                                            .font(.system(.caption, design: .monospaced))
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    HStack(alignment: .top, spacing: 6) {
-                                        Text("修改后：")
-                                            .font(.caption.weight(.medium))
-                                            .foregroundStyle(Color.accentColor)
-                                        Text(item.afterText)
-                                            .font(.system(.caption, design: .monospaced).weight(.semibold))
-                                            .foregroundStyle(.primary)
-                                    }
-                                }
-                                .padding(.vertical, 4)
-                            }
-                        } header: {
-                            Text("共 \(payload.diffs.count) 项键值变更")
-                        } footer: {
-                            Text("点击“确认写入”后将自动备份当前缓存、执行原位写入并进行完整读回校验；若校验异常将自动回滚原文件。")
-                        }
-                    }
-                    .navigationTitle("变更对比预览")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button("取消") {
-                                diffPreviewPayload = nil
-                            }
-                        }
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button("确认写入") {
-                                let candidate = payload.candidate
-                                diffPreviewPayload = nil
-                                mgCommit(candidate)
-                            }
-                            .fontWeight(.semibold)
-                        }
                     }
                 }
             }
@@ -557,7 +441,7 @@ struct GestaltView: View {
         return candidate
     }
     
-    private func prepareApplyPreview(isFromSheet: Bool = false) {
+    private func applyChangesDirectly() {
         do {
             let candidate = try buildCandidateDict()
             if case .failure(let cacheErr) = MGCacheDataCoordinator.shared.validateTransition(from: mgBaselineDict, to: candidate) {
@@ -568,15 +452,9 @@ struct GestaltView: View {
                 Alertinator.shared.alert(title: L("没有待应用的更改"), body: L("当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。"), showCancel: true)
                 return
             }
-            let payload = MGDiffPreviewPayload(diffs: diffs, candidate: candidate)
-            if diffPreviewPayload != nil {
-                diffPreviewPayload = nil
-            }
-            Alertinator.shared.runWhenPresentationIdle {
-                diffPreviewPayload = payload
-            }
+            mgCommit(candidate)
         } catch {
-            Alertinator.shared.alert(title: L("无法生成变更预览"), body: "\(error.localizedDescription)")
+            Alertinator.shared.alert(title: L("无法应用更改"), body: "\(error.localizedDescription)")
         }
     }
 
@@ -633,23 +511,19 @@ struct GestaltView: View {
                 print("[*] successfully overwrote and verified mobilegestalt!")
                 Haptic.shared.play(.soft)
                 store.mgCurrentDict = mgLoadData()
-                if autoRespring && !cacheDataChanged {
-                    mgr.shouldRespring = true
-                } else {
-                    let needsRebootHint = store.isEnabled([MGKey.appIntell]) || store.hasRegionChanges
-                    var extraHint = ""
-                    if cacheDataChanged {
-                        extraHint = L("\n\n⚠️ 本次修改了底层二进制缓存（国行底层限制 / Wi-Fi 显示 / 影像与健康硬件槽位），仅注销无法完全刷新系统守护进程，请务必【手动重启一次手机】使其生效！")
-                    } else if needsRebootHint {
-                        extraHint = L("\n\n若修改了地区限制或 Apple 智能，注销后建议手动重启一次设备以使 eligibilityd 完全刷新。")
-                    }
-                    Alertinator.shared.alert(
-                        title: L("写入并读回校验成功！"),
-                        body: AppMsg.applied + extraHint,
-                        actionLabel: L("立即注销"),
-                        action: { mgr.shouldRespring = true }
-                    )
+                let needsRebootHint = store.isEnabled([MGKey.appIntell]) || store.hasRegionChanges
+                var extraHint = ""
+                if cacheDataChanged {
+                    extraHint = L("\n\n⚠️ 本次修改了底层二进制缓存（国行底层限制 / Wi-Fi 显示 / 影像与健康硬件槽位），仅注销无法完全刷新系统守护进程，请务必【手动重启一次手机】使其生效！")
+                } else if needsRebootHint {
+                    extraHint = L("\n\n若修改了地区限制或 Apple 智能，注销后建议手动重启一次设备以使 eligibilityd 完全刷新。")
                 }
+                Alertinator.shared.alert(
+                    title: L("是否确认注销设备？"),
+                    body: L("已成功写入并通过读回校验。") + extraHint,
+                    actionLabel: L("确认注销"),
+                    action: { mgr.shouldRespring = true }
+                )
             } else {
                 throw res.1
             }

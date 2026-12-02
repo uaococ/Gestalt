@@ -358,23 +358,6 @@
         }
       }
     },
-    "Apple 智能与机型伪装": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence & Model Spoofing"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 智能与机型伪装"
-          }
-        }
-      }
-    },
     "Apple 智能底层槽位 (GenerativeModelSystems)": {
       "extractionState": "manual",
       "localizations": {
@@ -1973,23 +1956,6 @@
         }
       }
     },
-    "iPadOS 界面模式": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS UI Mode"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS 界面模式"
-          }
-        }
-      }
-    },
     "not-green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）": {
       "extractionState": "manual",
       "localizations": {
@@ -2296,23 +2262,6 @@
         }
       }
     },
-    "使用前必读": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read Before Use"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用前必读"
-          }
-        }
-      }
-    },
     "保存": {
       "extractionState": "manual",
       "localizations": {
@@ -2360,40 +2309,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "修改前后 CacheData 校验未通过，已拒绝写入。"
-          }
-        }
-      }
-    },
-    "修改前：": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before:"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修改前："
-          }
-        }
-      }
-    },
-    "修改后：": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After:"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修改后："
           }
         }
       }
@@ -2598,23 +2513,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "内部版本标识"
-          }
-        }
-      }
-    },
-    "写入并读回校验成功！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write and read-back verification succeeded!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "写入并读回校验成功！"
           }
         }
       }
@@ -2955,23 +2853,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
-          }
-        }
-      }
-    },
-    "变更对比预览": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change Diff Preview"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "变更对比预览"
           }
         }
       }
@@ -3350,23 +3231,6 @@
         }
       }
     },
-    "如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Do NOT enable this if you use an alphanumeric Lock Screen passcode! Once enabled, NEVER turn off \"Show Dock in Stage Manager\", or your device will soft-brick (bootloop). Enabling the iPadOS UI may also cause layout glitches and app incompatibility."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果你当前设置了字母数字混合锁屏密码，请切勿开启此项！开启后也切勿关闭“在台前调度中显示程序坞”，否则会导致设备软砖（白苹果循环）。启用 iPadOS 界面后可能出现界面错位、部分应用不兼容等问题。"
-          }
-        }
-      }
-    },
     "字符串 (String)": {
       "extractionState": "manual",
       "localizations": {
@@ -3448,23 +3312,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "密码"
-          }
-        }
-      }
-    },
-    "对于不支持 Apple 智能的旧机型，仅开启开关无法下载端侧 AI 模型，还需伪装为支持的机型；但伪装机型可能导致面容 ID 失效。取消机型伪装后，请勿再次进入“设置 -> Apple 智能与 Siri”页面。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On older models unsupported by Apple Intelligence, enabling the toggle alone will not download on-device AI models—you must also spoof a supported model, which may break Face ID. After removing model spoofing, do NOT open \"Settings -> Apple Intelligence & Siri\" again."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "对于不支持 Apple 智能的旧机型，仅开启开关无法下载端侧 AI 模型，还需伪装为支持的机型；但伪装机型可能导致面容 ID 失效。取消机型伪装后，请勿再次进入“设置 -> Apple 智能与 Siri”页面。"
           }
         }
       }
@@ -4132,23 +3979,6 @@
         }
       }
     },
-    "我已知晓，查看变更预览": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I Understand, Preview Changes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我已知晓，查看变更预览"
-          }
-        }
-      }
-    },
     "我的世界 (Minecraft)": {
       "extractionState": "manual",
       "localizations": {
@@ -4591,23 +4421,6 @@
         }
       }
     },
-    "无法生成变更预览": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unable to Generate Change Preview"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法生成变更预览"
-          }
-        }
-      }
-    },
     "无法解析 MobileGestalt 字典数据": {
       "extractionState": "manual",
       "localizations": {
@@ -4944,23 +4757,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "查找"
-          }
-        }
-      }
-    },
-    "查看": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "View"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查看"
           }
         }
       }
@@ -5373,23 +5169,6 @@
         }
       }
     },
-    "点击“确认写入”后将自动备份当前缓存、执行原位写入并进行完整读回校验；若校验异常将自动回滚原文件。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapping \"Confirm Write\" will automatically back up the current cache, perform an in-place write, and run a full read-back verification; if verification fails, the original file will be rolled back automatically."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点击“确认写入”后将自动备份当前缓存、执行原位写入并进行完整读回校验；若校验异常将自动回滚原文件。"
-          }
-        }
-      }
-    },
     "照片": {
       "extractionState": "manual",
       "localizations": {
@@ -5760,23 +5539,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "确认一键恢复本机参数？"
-          }
-        }
-      }
-    },
-    "确认写入": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confirm Write"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "确认写入"
           }
         }
       }
@@ -6291,23 +6053,6 @@
         }
       }
     },
-    "解除地区限制（国行解锁）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock Region Restrictions (Mainland China (CH/A))"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解除地区限制（国行解锁）"
-          }
-        }
-      }
-    },
     "警告！": {
       "extractionState": "manual",
       "localizations": {
@@ -6457,57 +6202,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "语音备忘录"
-          }
-        }
-      }
-    },
-    "请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please back up important data beforehand! Do not open support issues on the upstream repository if a tweak does not work as expected. Many features are also gated by device hardware and Apple server-side policies - apply all tweaks at your own risk."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请提前备份重要数据！如果某项修改未按预期生效，请勿向官方仓库提交支持请求。许多功能同时受限于设备硬件与 Apple 服务器策略，所有修改均需自行承担风险。"
-          }
-        }
-      }
-    },
-    "请注销设备以使修改生效。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please respring your device for changes to take effect."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请注销设备以使修改生效。"
-          }
-        }
-      }
-    },
-    "请阅读上方提示（4 秒）...": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please read the notice above (4s)..."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请阅读上方提示（4 秒）..."
           }
         }
       }
@@ -6814,23 +6508,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。"
-          }
-        }
-      }
-    },
-    "重要风险提示！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Important Risk Warning!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重要风险提示！"
           }
         }
       }
