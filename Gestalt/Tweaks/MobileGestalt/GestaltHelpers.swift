@@ -825,22 +825,40 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
         "A3715": "A3472", "A3714": "A3472", "A3713": "A3472", // iPhone 18 Pro -> US A3472
         "A3721": "A3447", "A3720": "A3447", "A3719": "A3447", // iPhone Duo -> US A3447
         // iPhone 17 / Air / 17e Series
-        "A3520": "A3258", "A3519": "A3258",                   // iPhone 17 -> US A3258
-        "A3523": "A3256", "A3522": "A3256",                   // iPhone 17 Pro -> US A3256
-        "A3526": "A3257", "A3525": "A3257",                   // iPhone 17 Pro Max -> US A3257
-        "A3518": "A3260", "A3517": "A3260",                   // iPhone Air -> US A3260
+        "A3521": "A3258", "A3520": "A3258", "A3519": "A3258",                   // iPhone 17 -> US A3258
+        "A3524": "A3256", "A3523": "A3256", "A3522": "A3256",                   // iPhone 17 Pro -> US A3256
+        "A3527": "A3257", "A3526": "A3257", "A3525": "A3257",                   // iPhone 17 Pro Max -> US A3257
+        "A3518": "A3260", "A3517": "A3260", "A3516": "A3260",                   // iPhone Air -> US A3260
         "A3635": "A3575", "A3634": "A3575",                   // iPhone 17e -> US A3575
         // iPhone 16 / 16e Series
-        "A3288": "A3081", "A3287": "A3081",                   // iPhone 16 -> US A3081
-        "A3291": "A3082", "A3290": "A3082",                   // iPhone 16 Plus -> US A3082
-        "A3294": "A3083", "A3293": "A3083",                   // iPhone 16 Pro -> US A3083
-        "A3297": "A3084", "A3296": "A3084",                   // iPhone 16 Pro Max -> US A3084
-        "A3410": "A3212", "A3409": "A3212",                   // iPhone 16e -> US A3212
+        "A3288": "A3081", "A3287": "A3081", "A3286": "A3081",                   // iPhone 16 -> US A3081
+        "A3291": "A3082", "A3290": "A3082", "A3289": "A3082",                   // iPhone 16 Plus -> US A3082
+        "A3294": "A3083", "A3293": "A3083", "A3292": "A3083",                   // iPhone 16 Pro -> US A3083
+        "A3297": "A3084", "A3296": "A3084", "A3295": "A3084",                   // iPhone 16 Pro Max -> US A3084
+        "A3410": "A3212", "A3409": "A3212", "A3408": "A3212",                   // iPhone 16e -> US A3212
         // iPhone 15 Series
-        "A3092": "A2846", "A3090": "A2846",                   // iPhone 15 -> US A2846
-        "A3096": "A2847", "A3094": "A2847",                   // iPhone 15 Plus -> US A2847
-        "A3104": "A2848", "A3102": "A2848",                   // iPhone 15 Pro -> US A2848
-        "A3108": "A2849", "A3106": "A2849"                    // iPhone 15 Pro Max -> US A2849
+        "A3092": "A2846", "A3090": "A2846", "A3089": "A2846",                   // iPhone 15 -> US A2846
+        "A3096": "A2847", "A3094": "A2847", "A3093": "A2847",                   // iPhone 15 Plus -> US A2847
+        "A3104": "A2848", "A3102": "A2848", "A3101": "A2848",                   // iPhone 15 Pro -> US A2848
+        "A3108": "A2849", "A3106": "A2849", "A3105": "A2849",                   // iPhone 15 Pro Max -> US A2849
+        // iPhone 14 Series
+        "A2884": "A2649", "A2881": "A2649", "A2883": "A2649", "A2882": "A2649", // iPhone 14 -> US A2649
+        "A2888": "A2632", "A2885": "A2632", "A2887": "A2632", "A2886": "A2632", // iPhone 14 Plus -> US A2632
+        "A2892": "A2650", "A2889": "A2650", "A2891": "A2650", "A2890": "A2650", // iPhone 14 Pro -> US A2650
+        "A2896": "A2651", "A2893": "A2651", "A2895": "A2651", "A2894": "A2651", // iPhone 14 Pro Max -> US A2651
+        // iPhone 13 Series
+        "A2634": "A2482", "A2631": "A2482", "A2635": "A2482", "A2633": "A2482", // iPhone 13 -> US A2482
+        "A2629": "A2481", "A2626": "A2481", "A2630": "A2481", "A2628": "A2481", // iPhone 13 mini -> US A2481
+        "A2639": "A2483", "A2636": "A2483", "A2640": "A2483", "A2638": "A2483", // iPhone 13 Pro -> US A2483
+        "A2644": "A2484", "A2641": "A2484", "A2645": "A2484", "A2643": "A2484", // iPhone 13 Pro Max -> US A2484
+        // iPhone 12 Series
+        "A2404": "A2172", "A2402": "A2172", "A2403": "A2172",                   // iPhone 12 -> US A2172
+        "A2400": "A2176", "A2398": "A2176", "A2399": "A2176",                   // iPhone 12 mini -> US A2176
+        "A2408": "A2341", "A2406": "A2341", "A2407": "A2341",                   // iPhone 12 Pro -> US A2341
+        "A2412": "A2342", "A2410": "A2342", "A2411": "A2342",                   // iPhone 12 Pro Max -> US A2342
+        // iPhone SE
+        "A2298": "A2275", "A2296": "A2275",                                     // iPhone SE (2nd generation) -> US A2275
+        "A2785": "A2595", "A2782": "A2595", "A2784": "A2595", "A2783": "A2595"  // iPhone SE (3rd generation) -> US A2595
     ]
     
     if let mapped = regModelMap[originalRegModel] {
@@ -848,6 +866,18 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
     }
     
     let productTypeMap: [String: String] = [
+        // iPhone 12 / SE Series
+        "iPhone12,8": "A2275",
+        "iPhone13,1": "A2176",
+        "iPhone13,2": "A2172",
+        "iPhone13,3": "A2341",
+        "iPhone13,4": "A2342",
+        // iPhone 13 / SE Series
+        "iPhone14,2": "A2483",
+        "iPhone14,3": "A2484",
+        "iPhone14,4": "A2481",
+        "iPhone14,5": "A2482",
+        "iPhone14,6": "A2595",
         // iPhone 14 Series
         "iPhone14,7": "A2649",
         "iPhone14,8": "A2632",
@@ -956,6 +986,20 @@ private struct MGRegionModelGroup {
 }
 
 private let mgRegionModelGroups: [MGRegionModelGroup] = [
+    // iPhone 12 Series
+    MGRegionModelGroup(productTypes: ["iPhone13,1"], numbers: ["us": "A2176", "jp": "A2398", "tw": "A2399", "hk": "A2400", "sg": "A2399", "uk": "A2399", "de": "A2399"]),
+    MGRegionModelGroup(productTypes: ["iPhone13,2"], numbers: ["us": "A2172", "jp": "A2402", "tw": "A2403", "hk": "A2404", "sg": "A2403", "uk": "A2403", "de": "A2403"]),
+    MGRegionModelGroup(productTypes: ["iPhone13,3"], numbers: ["us": "A2341", "jp": "A2406", "tw": "A2407", "hk": "A2408", "sg": "A2407", "uk": "A2407", "de": "A2407"]),
+    MGRegionModelGroup(productTypes: ["iPhone13,4"], numbers: ["us": "A2342", "jp": "A2410", "tw": "A2411", "hk": "A2412", "sg": "A2411", "uk": "A2411", "de": "A2411"]),
+    // iPhone SE (2nd generation): only three variants — Japan / Taiwan / Hong Kong / Singapore / UK / Germany all use the "other" number
+    MGRegionModelGroup(productTypes: ["iPhone12,8"], numbers: ["us": "A2275", "jp": "A2296", "tw": "A2296", "hk": "A2296", "sg": "A2296", "uk": "A2296", "de": "A2296"]),
+    // iPhone 13 Series
+    MGRegionModelGroup(productTypes: ["iPhone14,4"], numbers: ["us": "A2481", "jp": "A2626", "tw": "A2628", "hk": "A2629", "sg": "A2628", "uk": "A2628", "de": "A2628"]),
+    MGRegionModelGroup(productTypes: ["iPhone14,5"], numbers: ["us": "A2482", "jp": "A2631", "tw": "A2633", "hk": "A2634", "sg": "A2633", "uk": "A2633", "de": "A2633"]),
+    MGRegionModelGroup(productTypes: ["iPhone14,2"], numbers: ["us": "A2483", "jp": "A2636", "tw": "A2638", "hk": "A2639", "sg": "A2638", "uk": "A2638", "de": "A2638"]),
+    MGRegionModelGroup(productTypes: ["iPhone14,3"], numbers: ["us": "A2484", "jp": "A2641", "tw": "A2643", "hk": "A2644", "sg": "A2643", "uk": "A2643", "de": "A2643"]),
+    // iPhone SE (3rd generation): Japan has its own number; Hong Kong uses the "other" number (Apple lists China only for A2785)
+    MGRegionModelGroup(productTypes: ["iPhone14,6"], numbers: ["us": "A2595", "jp": "A2782", "tw": "A2783", "hk": "A2783", "sg": "A2783", "uk": "A2783", "de": "A2783"]),
     // iPhone 14 Series
     MGRegionModelGroup(productTypes: ["iPhone14,7"], numbers: ["us": "A2649", "jp": "A2881", "tw": "A2882", "hk": "A2884", "sg": "A2882", "uk": "A2882", "de": "A2882"]),
     MGRegionModelGroup(productTypes: ["iPhone14,8"], numbers: ["us": "A2632", "jp": "A2885", "tw": "A2886", "hk": "A2888", "sg": "A2886", "uk": "A2886", "de": "A2886"]),
@@ -1006,6 +1050,23 @@ func regionalRegulatoryModelNumber(region: MGTargetRegion, productType: String, 
 /// when OriginalGestalt.plist was previously polluted with a US regulatory model by an external tool.
 func chinaRegulatoryModelNumber(productType: String) -> String? {
     let chinaMap: [String: String] = [
+        // iPhone 12 / SE Series
+        "iPhone12,8": "A2298",
+        "iPhone13,1": "A2400",
+        "iPhone13,2": "A2404",
+        "iPhone13,3": "A2408",
+        "iPhone13,4": "A2412",
+        // iPhone 13 / SE Series
+        "iPhone14,2": "A2639",
+        "iPhone14,3": "A2644",
+        "iPhone14,4": "A2629",
+        "iPhone14,5": "A2634",
+        "iPhone14,6": "A2785",
+        // iPhone 14 Series
+        "iPhone14,7": "A2884",
+        "iPhone14,8": "A2888",
+        "iPhone15,2": "A2892",
+        "iPhone15,3": "A2896",
         // iPhone 15 Series
         "iPhone15,4": "A3092",
         "iPhone15,5": "A3096",
@@ -1018,9 +1079,11 @@ func chinaRegulatoryModelNumber(productType: String) -> String? {
         "iPhone17,4": "A3291",
         "iPhone17,5": "A3410",
         // iPhone 17 / Air / 17e Series
-        "iPhone18,1": "A3523",
-        "iPhone18,2": "A3526",
-        "iPhone18,3": "A3520",
+        // NOTE: iPhone 17 / 17 Pro / 17 Pro Max China numbers are A3521 / A3524 / A3527 per Apple's page;
+        // A3520 / A3523 / A3526 are the "other countries and regions" numbers, not China.
+        "iPhone18,1": "A3524",
+        "iPhone18,2": "A3527",
+        "iPhone18,3": "A3521",
         "iPhone18,4": "A3518",
         "iPhone18,5": "A3635",
         // iPhone 18 / Duo Series
