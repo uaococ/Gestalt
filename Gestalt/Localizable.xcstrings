@@ -2228,23 +2228,6 @@
         }
       }
     },
-    "一键恢复": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One-Tap Factory Restore"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一键恢复"
-          }
-        }
-      }
-    },
     "个人实时翻译 (Personal Translator)": {
       "extractionState": "manual",
       "localizations": {

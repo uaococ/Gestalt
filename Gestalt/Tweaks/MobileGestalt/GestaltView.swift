@@ -165,19 +165,28 @@ struct GestaltView: View {
                         })
                     }
                     .foregroundStyle(.black)
-                }
-
-                Section {
-                    Button("一键恢复") {
+                    Button("一键恢复原始配置") {
                         promptGestaltFactoryRestore()
                     }
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(.black)
                     .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
             }
+            .listSectionSpacing(10)
             .navigationTitle("Gestalt")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Text("已双重安全备份")
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(
+                            Capsule()
+                                .fill(Color.blue.opacity(0.18))
+                        )
+                        .foregroundStyle(Color.blue)
+                }
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("应用", role: .adaptiveConfirm) {
