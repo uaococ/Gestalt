@@ -51,25 +51,7 @@ struct GestaltView: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("Gestalt")
-                    .font(.largeTitle)
-                    .bold()
-                Text("已双重安全备份")
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(
-                        Capsule()
-                            .fill(Color.blue.opacity(0.18))
-                    )
-                    .foregroundStyle(Color.blue)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 6)
-            .padding(.bottom, 2)
-            List {
+        List {
                 if isWorseQueryPatchedOS() {
                     Section {
                         CompactAlert(
@@ -183,8 +165,22 @@ struct GestaltView: View {
                         })
                     }
                     .foregroundStyle(.black)
-                    Button("一键恢复原始配置") {
+                    Button {
                         promptGestaltFactoryRestore()
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text("一键恢复原始配置")
+                            Text("已双重安全备份")
+                                .font(.caption2.weight(.semibold))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(
+                                    Capsule()
+                                        .fill(Color.blue.opacity(0.18))
+                                )
+                                .foregroundStyle(Color.blue)
+                            Spacer()
+                        }
                     }
                     .foregroundStyle(.black)
                     .disabled(!hasWriteAccess && !weOnADebugBuild)
@@ -192,6 +188,8 @@ struct GestaltView: View {
             }
             .listSectionSpacing(16)
             .environment(\.defaultMinListRowHeight, 40)
+            .navigationTitle("Gestalt")
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -336,7 +334,6 @@ struct GestaltView: View {
                     store.mgCurrentDict = mgLoadData()
                 }
             }
-        }
     }
 
     @ViewBuilder
