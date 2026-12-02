@@ -32,10 +32,18 @@ public class Alertinator {
     public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "确定", action: @escaping () -> Void) {
         Task { @MainActor in
             let alert = UIAlertController(title: title.loc, message: body.loc, preferredStyle: .alert)
-            alert.addAction(.init(title: actionLabel.loc, style: .default) { _ in
+            let confirmAction = UIAlertAction(title: actionLabel.loc, style: .default) { _ in
                 action()
                 self.scheduleNextDrain()
-            })
+            }
+            if actionLabel.hasPrefix("确认") {
+                let blue = UIColor(named: "AccentColor") ?? .systemBlue
+                confirmAction.setValue(
+                    NSAttributedString(string: actionLabel.loc, attributes: [.foregroundColor: blue]),
+                    forKey: "attributedTitle"
+                )
+            }
+            alert.addAction(confirmAction)
             if showCancel {
                 alert.addAction(.init(title: L("取消"), style: .cancel) { _ in
                     self.scheduleNextDrain()

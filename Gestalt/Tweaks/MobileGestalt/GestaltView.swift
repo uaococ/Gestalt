@@ -452,7 +452,7 @@ struct GestaltView: View {
                 Alertinator.shared.alert(title: L("没有待应用的更改"), body: L("当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。"), showCancel: true)
                 return
             }
-            mgCommit(candidate)
+            mgCommit(candidate, diffs: diffs)
         } catch {
             Alertinator.shared.alert(title: L("无法应用更改"), body: "\(error.localizedDescription)")
         }
@@ -501,7 +501,7 @@ struct GestaltView: View {
         )
     }
 
-    private func mgCommit(_ mgDictToApply: NSMutableDictionary) {
+    private func mgCommit(_ mgDictToApply: NSMutableDictionary, diffs: [MGDiffItem]) {
         do {
             let cacheDataChanged = (mgBaselineDict["CacheData"] as? Data) != (mgDictToApply["CacheData"] as? Data)
             let data = try PropertyListSerialization.data(fromPropertyList: mgDictToApply, format: .binary, options: 0)
@@ -518,9 +518,13 @@ struct GestaltView: View {
                 } else if needsRebootHint {
                     extraHint = L("\n\n若修改了地区限制或 Apple 智能，注销后建议手动重启一次设备以使 eligibilityd 完全刷新。")
                 }
+                var previewLines = [L("已成功写入并通过读回校验，本次更改内容：")]
+                for (index, item) in diffs.enumerated() {
+                    previewLines.append("\(index + 1). \(item.label)：\(item.beforeText) → \(item.afterText)")
+                }
                 Alertinator.shared.alert(
-                    title: L("是否确认注销设备？"),
-                    body: L("已成功写入并通过读回校验。") + extraHint,
+                    title: L("确认注销设备后更改生效"),
+                    body: previewLines.joined(separator: "\n") + extraHint,
                     actionLabel: L("确认注销"),
                     action: { mgr.shouldRespring = true }
                 )
