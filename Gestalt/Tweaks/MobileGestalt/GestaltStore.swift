@@ -340,9 +340,6 @@ final class GestaltStore: ObservableObject {
         }
         return true
     }
-    /// 任一地区开关已开启（“应用”后是否提示重启用）
-    var hasRegionChanges: Bool { isRegionCodeStaged || isSalesRegionAndRegModelStaged }
-
     /// “更改地区”开关：只负责地区代码。开 = 改成目标地区代码；关 = 恢复备份的地区代码。
     func mgRegionCodeBinding() -> Binding<Bool> {
         return Binding<Bool>(

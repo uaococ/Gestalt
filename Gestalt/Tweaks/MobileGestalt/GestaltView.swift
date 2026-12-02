@@ -441,6 +441,35 @@ struct GestaltView: View {
         return candidate
     }
     
+    // 变更预览按 Tina 定的固定顺序排：地区代码 → 销售地区 → 监管型号 → green-tea → not-green-tea → wapi；
+    // 不在表里的改动排在最后（保持原顺序），序号从 1 开始重排。
+    private func orderedDiffItems(_ diffs: [MGDiffItem]) -> [MGDiffItem] {
+        func rank(of item: MGDiffItem) -> Int {
+            switch item.keyPath {
+            case MGKey.regionCode: return 0
+            case MGKey.regionSysconfig: return 1
+            case MGKey.regionInfo: return 2
+            case MGKey.regModelNumber: return 3
+            default: break
+            }
+            switch item.id {
+            case "CacheData.green-tea": return 4
+            case "CacheData.not-green-tea": return 5
+            case "CacheData.wapi": return 6
+            default: return 7
+            }
+        }
+        return diffs.sorted { rank(of: $0) < rank(of: $1) }
+    }
+
+    // "false (0x00 · 已解除)" → "false"；"1.5 (Float)" → "1.5"
+    private func plainDiffValue(_ text: String) -> String {
+        if let range = text.range(of: " (") {
+            return String(text[..<range.lowerBound])
+        }
+        return text
+    }
+
     private func showApplyConfirmation() {
         do {
             let candidate = try buildCandidateDict()
@@ -452,21 +481,16 @@ struct GestaltView: View {
                 Alertinator.shared.alert(title: L("没有待应用的更改"), body: L("当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。"), showCancel: true)
                 return
             }
-            var previewLines = [L("本次更改内容：")]
-            for (index, item) in diffs.enumerated() {
-                previewLines.append("\(index + 1). \(item.label)：\(item.beforeText) → \(item.afterText)")
+            var lines = [L("本次更改内容：")]
+            for (index, item) in orderedDiffItems(diffs).enumerated() {
+                lines.append("\(index + 1). \(item.label)：")
+                lines.append("    \(plainDiffValue(item.beforeText)) → \(plainDiffValue(item.afterText))")
             }
-            let cacheDataChanged = (mgBaselineDict["CacheData"] as? Data) != (candidate["CacheData"] as? Data)
-            let needsRebootHint = store.isEnabled([MGKey.appIntell]) || store.hasRegionChanges
-            var extraHint = ""
-            if cacheDataChanged {
-                extraHint = L("\n\n⚠️ 本次修改了底层二进制缓存（国行底层限制 / Wi-Fi 显示 / 影像与健康硬件槽位），仅注销无法完全刷新系统守护进程，请务必【手动重启一次手机】使其生效！")
-            } else if needsRebootHint {
-                extraHint = L("\n\n若修改了地区限制或 Apple 智能，注销后建议手动重启一次设备以使 eligibilityd 完全刷新。")
-            }
+            lines.append("")
+            lines.append(L("如果注销后没有生效，请手动重启一次手机！"))
             Alertinator.shared.alert(
                 title: L("确认注销设备后更改生效"),
-                body: previewLines.joined(separator: "\n") + extraHint,
+                body: lines.joined(separator: "\n"),
                 actionLabel: L("确认注销"),
                 action: { mgCommit(candidate) }
             )
