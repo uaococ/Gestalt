@@ -708,15 +708,12 @@ final class GestaltStore: ObservableObject {
                     case .success:
                         self.objectWillChange.send()
                         self.mgCurrentDict["CacheData"] = data
-                        if enabled {
-                            Alertinator.shared.alert(title: L("无线局域网改 Wi-Fi 重要提示"), body: MGMsg.wapiToWifi)
-                        }
                     }
                 }
             }
         )
     }
-    
+
     // MARK: particular non-binded modifications
     // Disabled permanently by anti-bootloop security audit (SEC-M3-01): blind regex CacheData slicing causes soft-bricks.
     func mgSetiPadOS(enable: Bool) -> Bool {
