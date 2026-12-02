@@ -7,14 +7,6 @@ import Foundation
 import Combine
 import SwiftUI
 
-public enum AppLanguageMode: String, CaseIterable, Identifiable, Sendable {
-    case system = "system"
-    case zhHans = "zh-Hans"
-    case en = "en"
-
-    nonisolated public var id: String { rawValue }
-}
-
 private final class LocalizationBundleState: @unchecked Sendable {
     nonisolated static let shared = LocalizationBundleState()
     private let lock = NSLock()
@@ -72,27 +64,9 @@ public final class LocalizationManager: ObservableObject {
     public static let shared = LocalizationManager()
     nonisolated public static let defaultsKey = "appLanguageMode"
 
-    @Published public var languageModeRaw: String {
-        didSet {
-            guard oldValue != languageModeRaw else { return }
-            UserDefaults.standard.set(languageModeRaw, forKey: Self.defaultsKey)
-            switch languageModeRaw {
-            case "en":
-                UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
-            case "zh-Hans":
-                UserDefaults.standard.set(["zh-Hans"], forKey: "AppleLanguages")
-            default:
-                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-            }
-            LocalizationBundleState.shared.reloadFromDefaults()
-            refreshID = UUID()
-        }
-    }
-
     @Published public private(set) var refreshID = UUID()
 
     private init() {
-        self.languageModeRaw = UserDefaults.standard.string(forKey: Self.defaultsKey) ?? "zh-Hans"
         LocalizationBundleState.shared.reloadFromDefaults()
     }
 
@@ -106,10 +80,6 @@ public final class LocalizationManager: ObservableObject {
 
     nonisolated public static var effectiveLocale: Locale {
         Locale(identifier: effectiveLanguageCode)
-    }
-
-    nonisolated public static var activeBundle: Bundle {
-        LocalizationBundleState.shared.snapshot.bundle
     }
 
     public var effectiveLocale: Locale {

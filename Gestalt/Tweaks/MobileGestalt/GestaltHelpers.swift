@@ -104,15 +104,9 @@ func mgKeyDisplayName(_ key: String) -> String {
         MGKey.regionSysconfig: L("销售地区 (RegionInfoFromSysconfig)"),
         MGKey.regModelNumber: L("监管型号 (RegulatoryModelNumber)"),
         MGKey.appIntell: L("Apple智能"),
-        MGKey.photosCleanUp: L("相册“消除”功能 (Photos Clean Up)"),
-        MGKey.handwritingSynth: L("备忘录手写体合成 (Handwriting Synthesis)"),
         MGKey.audioIntell: L("iOS 27 音频智能 (Audio Intelligence)"),
         MGKey.personalTranslator: L("个人实时翻译 (Personal Translator)"),
-        MGKey.audioMix: L("相册与相机混音 (Audio Mix)"),
         MGKey.spatialAudioRec: L("空间音频录制 (spatial-audio-recording)"),
-        MGKey.spatialFaceTimeAudio: L("FaceTime 空间音频 (spatial-facetime-audio)"),
-        MGKey.responsiveShutter: L("按下快门瞬间抓拍 (ResponsiveShutter)"),
-        MGKey.hypertensionNotif: L("健康高血压趋势评估 (HypertensionNotifications)"),
         MGCacheDataLayout.greenTeaKey: L("国行设备标记 (green-tea)"),
         MGCacheDataLayout.notGreenTeaKey: L("非国行标记 (not-green-tea)"),
         MGCacheDataLayout.wapiKey: L("无线局域网显示标记 (wapi)"),
@@ -138,34 +132,19 @@ func mgKeyDisplayName(_ key: String) -> String {
         MGKey.tapToWake: L("轻点唤醒"),
         MGKey.stageMgr: L("台前调度"),
         MGKey.shutterRelaxation: L("[测试] 地区相机快门音豁免"),
-        MGKey.shutterKeyboardMutePreserve: L("[测试] 键盘静音保留强制快门音"),
-        MGKey.shutterLegacyMutePreserve: L("[测试] 旧机型保留强制快门音"),
         MGKey.concurrentHPLPMics: L("[测试] 高低功耗双麦并发拾音"),
         MGKey.photosLocalLight: L("[测试] 相册局部光效重绘"),
-        MGKey.toneMapping: L("[测试] 动态色调映射"),
-        MGKey.hdrDeferredProcessing: L("[测试] HDR 深度延迟渲染"),
         MGKey.spatialOverCapture: L("[测试] 超取景框空间捕获"),
         MGKey.stereoAudioRec: L("[测试] 立体声视频拾音"),
-        MGKey.p3VideoRec: L("[测试] P3 广色域视频录制"),
-        MGKey.touchSensitiveCamControl: L("[测试] 电容触敏相机控制"),
-        MGKey.hardwareDetents: L("[测试] 物理触感档位阻尼"),
-        MGKey.cameraHaptics: L("[测试] 相机微幅触觉反馈"),
         MGKey.legacyBatteryInfo: L("[测试] 旧机型电池循环与日期显示"),
-        MGKey.legacyDynamicEndOfCharge: L("[测试] 旧机型智能充电截止"),
         MGKey.highLuminanceAOD: L("[测试] 户外高亮全天候显示"),
-        MGKey.aodFlipbook: L("[测试] AOD 低功耗翻页帧缓冲"),
         MGKey.carPlay2: L("[测试] CarPlay Ultra 新一代车载"),
         MGKey.touchDelivery120Hz: L("[测试] 120Hz 触控采样投递"),
         MGKey.hearingAidEQ: L("[测试] 临床助听器音频均衡"),
-        MGKey.hearingAidLE: L("[测试] 助听器低功耗音频"),
-        MGKey.hearingAidPowerRed: L("[测试] 助听器降功耗模式"),
         MGKey.breathingDisturbances: L("[测试] 睡眠呼吸暂停风险检测"),
         MGKey.usBloodOxygen: L("[测试] 美版血氧软件限制开关"),
         MGKey.workoutUltra: L("[测试] 户外极限运动模式"),
-        MGKey.timeInDaylight: L("[测试] 日光照射时长监测"),
         MGKey.siriHub: L("[测试] 端侧 Siri Hub 意图路由"),
-        MGKey.onDeviceSiri: L("[测试] 离线端侧 Siri 能力"),
-        MGKey.modelPruning: L("[测试] 端侧指令模型动态剪枝"),
         "uKc7FPnEO++lVhHWHFlGbQ": L("iPad 设备模式"),
         "mG0AnH/Vy1veoqoLRAIgTA": L("多任务浮动应用"),
         "UCG5MkVahJxG1YULbbd5Bg": L("多任务侧拉覆盖"),
@@ -727,10 +706,6 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
     }
 }
 
-func mgWrite(_ data: Data) -> Bool {
-    return mgWriteDetailed(data).0
-}
-
 func currentOriginalMachineName() -> String {
     if let saved = UserDefaults.standard.string(forKey: "ogMachineName"), !saved.isEmpty {
         return saved
@@ -1183,56 +1158,12 @@ func chinaRegulatoryModelNumber(productType: String) -> String? {
 
 // device info getters
 // HD - hardware device
-func isDynamIslandHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone15,2", "iPhone15,3", "iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isAODHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone15,2", "iPhone15,3", "iPhone16,1", "iPhone16,2", "iPhone17,1", "iPhone17,2", "iPhone18,1", "iPhone18,2", "iPhone18,3", "iPhone18,4"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isChargeLimitHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad15,7", "iPad15,8", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4", "iPad19,1", "iPad19,2"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isBootChimeHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone14,7", "iPhone14,8", "iPhone15,2", "iPhone15,3", "iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,1", "iPhone18,2", "iPhone18,3", "iPhone18,4", "iPhone18,5"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isHomeButtonHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices: [String] = ["iPhone12,8", "iPhone14,6"]
-    return hdDevices.contains(m)
-}
 
 // fun...
 func isAppleIntellHD() -> Bool {
     let m = currentOriginalMachineName()
     let hdDevices = ["iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad13,16", "iPad13,17", "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7", "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11", "iPad14,3", "iPad14,4", "iPad14,5", "iPad14,6", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4", "iPad19,1", "iPad19,2"]
     return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isAudioIntellFirmwareSupported() -> Bool {
-    if case .success(let layout) = MGCacheDataLayout.resolveFromLoadedLibrary(),
-       layout.slotIndex(forKey: MGKey.audioIntell) != nil {
-        return true
-    }
-    return mgQueryLiveRaw(forKey: MGKey.audioIntell) != nil
-}
-
-func isAdvAppleIntellFirmwareSupported() -> Bool {
-    if case .success(let layout) = MGCacheDataLayout.resolveFromLoadedLibrary() {
-        return MGKey.advAppIntellKeys.contains { layout.slotIndex(forKey: $0) != nil }
-    }
-    return MGKey.advAppIntellKeys.contains { mgQueryLiveRaw(forKey: $0) != nil }
 }
 
 func isNativeAudioIntellHD() -> Bool {
@@ -1298,30 +1229,6 @@ func isAdvAISlotNativeTrue(_ key: String, layout: MGCacheDataLayout, savedOrig: 
 
 /// Returns true only on models equipped with the 4-microphone spatial audio array (iPhone 16 series and newer 4-mic hardware).
 /// Pre-iPhone 16 3-mic models (e.g. iPhone 15 Pro) expose a broken "录音室 (Studio)" option in Voice Memos if forced on.
-func isSpatialAudioRecHD() -> Bool {
-    if case .success(let layout) = MGCacheDataCoordinator.shared.libraryLayout(),
-       let slotIdx = layout.slotIndex(forKey: MGKey.spatialAudioRec) {
-        if let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL) {
-            if let val = MGCacheDataCoordinator.shared.originalSlotValue(forKey: MGKey.spatialAudioRec, layout: layout, savedOriginalDict: ogDict) {
-                return val
-            }
-            if let ogData = ogDict["CacheData"] as? Data,
-               ogData.count == layout.byteCount,
-               layout.validateSingleBooleanSlot(slotIdx, in: ogData) {
-                return ogData[slotIdx * 8] == 1
-            }
-        }
-        if let recorded = MGCacheDataCoordinator.shared.originalSlotValue(forKey: MGKey.spatialAudioRec, layout: layout, savedOriginalDict: nil) {
-            return recorded
-        }
-    }
-    let m = currentOriginalMachineName()
-    let fourMicPhones = [
-        "iPhone17,1", "iPhone17,2", "iPhone17,3", "iPhone17,4", "iPhone17,5",
-        "iPhone18,1", "iPhone18,2", "iPhone18,3", "iPhone18,5"
-    ]
-    return fourMicPhones.contains(m) || m.hasPrefix("iPhone19,")
-}
 
 func isLiveAdvAIConflictActive() -> Bool {
     if isAdvAppleIntellHD() {
@@ -1370,55 +1277,7 @@ func isAdvAppleIntellHD() -> Bool {
     return false
 }
 
-func isCrashDectHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone14,7", "iPhone14,8", "iPhone15,2", "iPhone15,3", "iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isPWMHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isCamControlHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isActionButtonHD() -> Bool {
-    let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5"]
-    return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
 /// Returns `true` on models that natively expose Battery Cycle Count & Manufacture Date in Settings since iOS/iPadOS 17.4+.
-func isNativeBatteryCycleInfoHD() -> Bool {
-    let m = currentOriginalMachineName()
-    if m == "iPhone15,4" || m == "iPhone15,5" {
-        return true
-    }
-    if m.hasPrefix("iPhone"),
-       let majorStr = m.dropFirst("iPhone".count).split(separator: ",").first,
-       let major = Int(majorStr), major >= 16 {
-        return true
-    }
-    let modernIPads: Set<String> = [
-        "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11",
-        "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad15,7", "iPad15,8"
-    ]
-    if modernIPads.contains(m) {
-        return true
-    }
-    if m.hasPrefix("iPad"),
-       let majorStr = m.dropFirst("iPad".count).split(separator: ",").first,
-       let major = Int(majorStr), major >= 16 {
-        return true
-    }
-    return false
-}
 
 // MARK: - System Config Reset (moved from ConfigView.swift, view deleted)
 

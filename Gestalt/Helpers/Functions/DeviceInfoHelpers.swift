@@ -36,9 +36,6 @@ func isWorseQueryPatchedOS() -> Bool {
 }
 
 /// Returns `true` specifically on iOS 27.3 beta 1 (`24C503*`), where `worse_query` remains unpatched.
-func isIOS27_3Beta1() -> Bool {
-    return vrs.majorVersion == 27 && vrs.minorVersion == 3 && !isWorseQueryPatchedOS()
-}
 
 /// Evaluates whether the supplied OS version and build string correspond to a build where `worse_query` is patched.
 func isPatchedWorseQueryOS(version: OperatingSystemVersion, build: String) -> Bool {
@@ -167,10 +164,6 @@ func buildNumber() -> String {
         return buildNum
     }
     return L("未知")
-}
-
-func isPad() -> Bool {
-    return UIDevice.current.userInterfaceIdiom == .pad
 }
 
 func isRunningInLiveContainer() -> Bool {

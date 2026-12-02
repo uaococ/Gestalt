@@ -121,29 +121,18 @@ class FSHandlers {
         return ""
     }
     
-    func openInFilesApp(_ fileURL: URL) {
-        guard var components = URLComponents(url: fileURL, resolvingAgainstBaseURL: false) else { return }
-        components.scheme = "shareddocuments"
-        guard let filesAppURL = components.url else { return }
-        UIApplication.shared.open(filesAppURL)
-    }
 }
 
 // MARK: - Filesystem Roots (moved from FMRootView.swift, view deleted)
 
 enum FSPaths {
     static let appContainers = "/var/mobile/Containers/Data/Application"
-    static var appBundles = "/var/containers/Bundle/Application"
 }
 
 enum FSURL {
     static let appContainers = URL(fileURLWithPath: FSPaths.appContainers)
     static var sysGroup = URL(fileURLWithPath: "/var/containers/Shared/SystemGroup")
     static var configProfiles = FSURL.sysGroup.appendingPathComponent("systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles")
-    static var internalDaemons = URL(fileURLWithPath: "/var/mobile/Containers/Data/InternalDaemon")
-    static var appPlugins = URL(fileURLWithPath: "/var/mobile/Containers/Data/PluginKitPlugin")
-    static var appGroup = URL(fileURLWithPath: "/var/mobile/Containers/Shared/AppGroup")
-    static var systemData = URL(fileURLWithPath: "/var/containers/Data/System")
 }
 
 // MARK: - Container Bundle ID Lookup (moved from InfoHelpers.swift, file deleted)

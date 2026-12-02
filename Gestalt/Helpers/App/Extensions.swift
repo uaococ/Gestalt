@@ -9,11 +9,6 @@ import SwiftUI
 
 // FileManager++
 extension FileManager {
-    func createDirIfNeeded(at url: URL) throws {
-        if !self.fileExists(atPath: url.path) {
-            try self.createDirectory(at: url, withIntermediateDirectories: true)
-        }
-    }
 }
 
 // Arrays+AppStorage
@@ -56,14 +51,5 @@ extension ButtonRole {
 }
 
 // yuck
-func isSolariumUI() -> Bool {
-    if #available(iOS 19.0, *) {
-        return true
-    }
-    return false
-}
 
 // LSApplicationSuprise!!! Yayyyyy!!!!!
-func openApp(withBID bid: String) {
-    LSApplicationWorkspace().openApplication(withBundleID: bid)
-}

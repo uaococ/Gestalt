@@ -9,19 +9,6 @@
 
 import Foundation
 
-struct MGSlotDescriptorInfo: Identifiable, Equatable, Sendable {
-    var id: String { "\(slotIndex):\(obfuscatedKey)" }
-    let obfuscatedKey: String
-    let slotIndex: Int       // -1 for non-cached queries, 0..<slotCount for CacheData slots
-    let queryType: UInt32    // 11 = Boolean
-    var valueOffset: Int? { slotIndex >= 0 ? slotIndex * 8 : nil }
-
-    func validityOffset(slotCount: Int) -> Int? {
-        guard slotIndex >= 0 else { return nil }
-        return slotCount * 8 + slotIndex
-    }
-}
-
 struct MGCacheDataLayout: Codable, Equatable, Sendable {
     static let greenTeaKey = "iyfxmLogGVIaH7aEgqwcIA"      // green-tea
     static let notGreenTeaKey = "4snMZS8LJkSctKypt2m+xA"   // not-green-tea
@@ -384,86 +371,6 @@ struct MGCacheDataLayout: Codable, Equatable, Sendable {
         )
     }
 
-    static func scanDescriptorsFromLoadedLibrary() -> [MGSlotDescriptorInfo] {
-        #if os(iOS) && !targetEnvironment(simulator)
-        guard let image = MGCopyLoadedMobileGestaltImage(),
-              let strings = image["strings"] as? Data,
-              let addressNum = image["stringAddress"] as? NSNumber,
-              let constants = image["constants"] as? [Data] else {
-            return []
-        }
-        let stringAddress = addressNum.uint64Value
-        var hashByAddress: [UInt64: String] = [:]
-        strings.withUnsafeBytes { rawBuf in
-            guard let base = rawBuf.bindMemory(to: UInt8.self).baseAddress else { return }
-            let count = rawBuf.count
-            var tokenStart = 0
-            for idx in 0..<count where base[idx] == 0 {
-                let len = idx - tokenStart
-                if len == 22 {
-                    var valid = true
-                    for k in tokenStart..<idx {
-                        let b = base[k]
-                        if !((65...90).contains(b) || (97...122).contains(b) || (48...57).contains(b) || b == 43 || b == 47) {
-                            valid = false
-                            break
-                        }
-                    }
-                    if valid {
-                        let slice = UnsafeBufferPointer(start: base.advanced(by: tokenStart), count: 22)
-                        hashByAddress[stringAddress + UInt64(tokenStart)] = String(decoding: slice, as: UTF8.self)
-                    }
-                }
-                tokenStart = idx + 1
-            }
-        }
-
-        // Determine the primary descriptor table alignment from green-tea
-        var expectedSecID: Int? = nil
-        var expectedMod: Int? = nil
-        for (secID, secData) in constants.enumerated() where secData.count >= 64 {
-            secData.withUnsafeBytes { raw in
-                for off in stride(from: 0, through: secData.count - 64, by: 8) {
-                    let rawPtr = UInt64(littleEndian: raw.loadUnaligned(fromByteOffset: off, as: UInt64.self))
-                    let canonicalPtr = rawPtr & 0x0000_7FFF_FFFF_FFFF
-                    if hashByAddress[canonicalPtr] == greenTeaKey {
-                        let slotIdx = Int(Int16(littleEndian: raw.loadUnaligned(fromByteOffset: off + 0x3A, as: Int16.self)))
-                        let queryType = UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: off + 0x3C, as: UInt32.self))
-                        if slotIdx >= 0 && queryType == 11 {
-                            expectedSecID = secID
-                            expectedMod = off % 64
-                            break
-                        }
-                    }
-                }
-            }
-            if expectedSecID != nil { break }
-        }
-
-        var results: [MGSlotDescriptorInfo] = []
-        var seenKeys = Set<String>()
-        for (secID, secData) in constants.enumerated() where secData.count >= 64 {
-            if let expSec = expectedSecID, expSec != secID { continue }
-            secData.withUnsafeBytes { raw in
-                for off in stride(from: 0, through: secData.count - 64, by: 8) {
-                    if let expMod = expectedMod, (off % 64) != expMod { continue }
-                    let rawPtr = UInt64(littleEndian: raw.loadUnaligned(fromByteOffset: off, as: UInt64.self))
-                    let canonicalPtr = rawPtr & 0x0000_7FFF_FFFF_FFFF
-                    guard let key = hashByAddress[canonicalPtr], !seenKeys.contains(key) else { continue }
-                    let slotIdx = Int(Int16(littleEndian: raw.loadUnaligned(fromByteOffset: off + 0x3A, as: Int16.self)))
-                    let queryType = UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: off + 0x3C, as: UInt32.self))
-                    guard (-1..<16384).contains(slotIdx), (1...11).contains(queryType) else { continue }
-                    seenKeys.insert(key)
-                    results.append(MGSlotDescriptorInfo(obfuscatedKey: key, slotIndex: slotIdx, queryType: queryType))
-                }
-            }
-        }
-        return results
-        #else
-        return []
-        #endif
-    }
-
     // MARK: - Strict Plist & Byte-Level Verification
 
     func validatePlist(_ dict: NSDictionary, checkWapiSlot: Bool = false) -> Result<Data, MGCacheResolutionError> {
@@ -603,26 +510,8 @@ final class MGCacheDataCoordinator {
     private let defaultsKey = "mgRecordedOriginalCacheFlagsByUUID_v1"
     private let lock = NSLock()
     private var cachedVerifiedLayout: MGCacheDataLayout?
-    private var cachedAllDescriptors: [MGSlotDescriptorInfo]?
 
     private init() {}
-
-    func allDescriptors() -> [MGSlotDescriptorInfo] {
-        lock.lock()
-        if let existing = cachedAllDescriptors {
-            lock.unlock()
-            return existing
-        }
-        lock.unlock()
-
-        let scanned = MGCacheDataLayout.scanDescriptorsFromLoadedLibrary()
-        if !scanned.isEmpty {
-            lock.lock()
-            cachedAllDescriptors = scanned
-            lock.unlock()
-        }
-        return scanned
-    }
 
     func libraryLayout() -> Result<MGCacheDataLayout, MGCacheResolutionError> {
         lock.lock()
@@ -1035,39 +924,4 @@ final class MGCacheDataCoordinator {
         return details
     }
 
-    func diagnosticReport(for dict: NSDictionary) -> String {
-        switch resolveValidated(for: dict) {
-        case .failure(let err):
-            return L("状态：❌ 动态解析未通过（已拒绝并锁定修改）\n原因：\(err.localizedDescription)")
-        case .success((let layout, let data)):
-            let gtVal = data[layout.greenTeaOffset] == 1
-            let ngtVal = data[layout.notGreenTeaOffset] == 1
-            var lines: [String] = [
-                L("状态：✅ 已精确匹配本机系统库与缓存文件"),
-                L("CacheUUID：\(layout.uuid)"),
-                L("总槽位数：\(layout.slotCount) 个（共 \(layout.byteCount) 字节）"),
-                String(format: "green-tea：槽位 %d，偏移 0x%X（有效位 0x%X），当前值 = %@".loc,
-                       layout.greenTeaIndex, layout.greenTeaOffset, layout.validityOffset(for: layout.greenTeaIndex), gtVal ? "true" : "false"),
-                String(format: "not-green-tea：槽位 %d，偏移 0x%X（有效位 0x%X），当前值 = %@".loc,
-                       layout.notGreenTeaIndex, layout.notGreenTeaOffset, layout.validityOffset(for: layout.notGreenTeaIndex), ngtVal ? "true" : "false")
-            ]
-            if let wIdx = layout.wapiIndex, layout.validateSingleBooleanSlot(wIdx, in: data) {
-                let wOff = wIdx * 8
-                let wVal = data[wOff] == 1
-                lines.append(String(format: "wapi (WLAN/Wi-Fi)：槽位 %d，偏移 0x%X（有效位 0x%X），当前值 = %@".loc,
-                                    wIdx, wOff, layout.validityOffset(for: wIdx), wVal ? L("true (无线局域网)") : "false (Wi-Fi)"))
-            } else {
-                lines.append(L("wapi (WLAN/Wi-Fi)：当前系统未解析出有效槽位（已单独禁用）"))
-            }
-            for fKey in MGCacheDataLayout.mediaHealthSlotKeys.sorted() {
-                if let fSlot = layout.featureSlotIndices[fKey], layout.validateSingleBooleanSlot(fSlot, in: data) {
-                    let meta = Self.featureSlotMeta(forKey: fKey)
-                    let fVal = data[fSlot * 8] == 1
-                    lines.append(String(format: "%@：槽位 %d，偏移 0x%X，当前值 = %@".loc,
-                                        meta.label, fSlot, fSlot * 8, fVal ? "true" : "false"))
-                }
-            }
-            return lines.joined(separator: "\n")
-        }
-    }
 }

@@ -32,27 +32,3 @@ struct ConfirmButtonStyle: ButtonStyle {
         }
     }
 }
-
-struct ActionButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-    
-    func makeBody(configuration: Configuration) -> some View {
-        if #available(iOS 19.0, *) {
-            configuration.label
-                .buttonStyle(.plain)
-                .foregroundStyle(isEnabled ? Color(.label) : .gray)
-                .fontWeight(.medium)
-                .padding()
-                .contentShape(.capsule)
-                .glassEffect(.regular.interactive(), in: .capsule)
-        } else {
-            configuration.label
-                .buttonStyle(.plain)
-                .foregroundStyle(isEnabled ? Color(.label) : .gray)
-                .fontWeight(.medium)
-                .padding()
-                .contentShape(.capsule)
-                .background(isEnabled ? Color.accentColor : Color(.systemGray), in: .capsule)
-        }
-    }
-}

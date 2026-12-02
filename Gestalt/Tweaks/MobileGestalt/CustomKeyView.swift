@@ -60,11 +60,4 @@ struct MGCustomKey: Identifiable, Codable, Equatable {
         }
     }
     
-    var displayValue: String {
-        switch valueType {
-        case .int: return "\(value)"
-        case .string: return "\"\(stringValue)\""
-        case .bool: return boolValue ? "true" : "false"
-        }
-    }
 }
