@@ -51,7 +51,25 @@ struct GestaltView: View {
     }
     
     var body: some View {
-        List {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text("Gestalt")
+                    .font(.largeTitle)
+                    .bold()
+                Text("已双重安全备份")
+                    .font(.caption2.weight(.semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(
+                        Capsule()
+                            .fill(Color.blue.opacity(0.18))
+                    )
+                    .foregroundStyle(Color.blue)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 6)
+            .padding(.bottom, 2)
+            List {
                 if isWorseQueryPatchedOS() {
                     Section {
                         CompactAlert(
@@ -172,21 +190,9 @@ struct GestaltView: View {
                     .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
             }
-            .listSectionSpacing(10)
-            .navigationTitle("Gestalt")
-            .navigationBarTitleDisplayMode(.large)
+            .listSectionSpacing(16)
+            .environment(\.defaultMinListRowHeight, 40)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Text("已双重安全备份")
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(
-                            Capsule()
-                                .fill(Color.blue.opacity(0.18))
-                        )
-                        .foregroundStyle(Color.blue)
-                }
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("应用", role: .adaptiveConfirm) {
@@ -330,6 +336,7 @@ struct GestaltView: View {
                     store.mgCurrentDict = mgLoadData()
                 }
             }
+        }
     }
 
     @ViewBuilder
