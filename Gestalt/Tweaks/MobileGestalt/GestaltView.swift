@@ -491,7 +491,7 @@ struct GestaltView: View {
             }
             var lines = [L("本次更改内容：")]
             for (index, item) in orderedDiffItems(diffs).enumerated() {
-                lines.append("\(index + 1). \(shortPreviewLabel(item.label))：")
+                lines.append("\(index + 1). \(shortPreviewLabel(item.label))")
                 lines.append("    \(plainDiffValue(item.beforeText)) → \(plainDiffValue(item.afterText))")
             }
             lines.append("")
