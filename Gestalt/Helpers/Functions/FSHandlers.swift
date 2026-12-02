@@ -146,29 +146,6 @@ enum FSURL {
     static var systemData = URL(fileURLWithPath: "/var/containers/Data/System")
 }
 
-// MARK: - Temp File (moved from FileHelpers.swift, file deleted)
-
-func makeTemp(_ fileURL: URL) -> URL? {
-    do {
-        let neededAccess = fileURL.startAccessingSecurityScopedResource()
-        defer {
-            if neededAccess {
-                fileURL.stopAccessingSecurityScopedResource()
-            }
-        }
-
-        let tempURL = URL.temporaryDirectory.appendingPathComponent("\(fileURL.lastPathComponent)")
-        if fm.fileExists(atPath: tempURL.path) {
-            try fm.removeItem(at: tempURL)
-        }
-        try fm.copyItem(at: fileURL, to: tempURL)
-        return tempURL
-    } catch {
-        print("(fm) failed to make temp: \(error.localizedDescription)")
-    }
-    return nil
-}
-
 // MARK: - Container Bundle ID Lookup (moved from InfoHelpers.swift, file deleted)
 
 private let xattrBIDCacheLock = NSLock()

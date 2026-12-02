@@ -60,12 +60,6 @@ struct SettingsView: View {
 
 
                 Section {
-                    Button("导出当前 MobileGestalt") {
-                        if let tempURL = makeTemp(MGURL.fsGestaltURL) {
-                            presentShareSheet(with: tempURL)
-                        }
-                    }
-                    .foregroundStyle(.black)
                     Button("导出原始备份 (OriginalGestalt)") {
                         presentShareSheet(with: MGURL.savedGestaltURL)
                     }
@@ -74,12 +68,6 @@ struct SettingsView: View {
                         showBackupImporter = true
                     }
                     .foregroundStyle(.black)
-                    if fm.fileExists(atPath: MGURL.preApplyGestaltURL.path) {
-                        Button("导出上次写入前快照 (PreApply)") {
-                            presentShareSheet(with: MGURL.preApplyGestaltURL)
-                        }
-                        .foregroundStyle(.black)
-                    }
                     Button("重新生成原始备份") {
                         Alertinator.shared.alert(title: L("警告！"), body: MGMsg.mgResetSavWarn, actionLabel: L("确认覆盖"), action: {
                             try? fm.removeItem(at: MGURL.savedGestaltURL)

@@ -694,9 +694,6 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
         }
     }
 
-    // Save pre-apply snapshot before touching system file (excluded from iCloud/Finder device migration)
-    try? originalBytes.write(to: MGURL.preApplyGestaltURL, options: .atomic)
-    mgExcludeFromCloudBackup(MGURL.preApplyGestaltURL)
 
     // Unconditionally enforce safe in-place write (pwrite + tail truncate + F_FULLFSYNC) to preserve Inode & POSIX attributes
     let res = writeFileAtomically(data, to: MGURL.fsGestaltURL)

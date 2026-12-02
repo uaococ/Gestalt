@@ -218,8 +218,6 @@ struct MGInspectorView: View {
             CuratedProbeItem(title: L("无线局域网显示标记 (wapi)"), key: MGCacheDataLayout.wapiKey, category: L("国行解锁与地区准入")),
             // Apple Intelligence & iOS 27 AI
             CuratedProbeItem(title: L("Apple智能 (GenerativeModelSystems)"), key: MGKey.appIntell, category: L("Apple 智能与 iOS 27 AI")),
-            CuratedProbeItem(title: L("相册“消除”功能 (Photos Clean Up)"), key: MGKey.photosCleanUp, category: L("Apple 智能与 iOS 27 AI")),
-            CuratedProbeItem(title: L("个人实时翻译 (Personal Translator)"), key: MGKey.personalTranslator, category: L("Apple 智能与 iOS 27 AI")),
             // [测试特性] Experimental Slots
             CuratedProbeItem(title: L("[测试] 地区相机快门音豁免"), key: MGKey.shutterRelaxation, category: L("测试特性 (CacheData 实验项)")),
             CuratedProbeItem(title: L("[测试] 高低功耗双麦并发拾音"), key: MGKey.concurrentHPLPMics, category: L("测试特性 (CacheData 实验项)")),
@@ -276,7 +274,7 @@ struct MGInspectorView: View {
             }
         }
 
-        let categories = [L("国行解锁与地区准入"), L("Apple 智能与 iOS 27 AI")]
+        let categories = [L("Apple 智能与 iOS 27 AI"), L("国行解锁与地区准入")]
         Section {
             ForEach(categories, id: \.self) { cat in
                 ForEach(curatedItems.filter { $0.category == cat }) { item in
@@ -416,7 +414,7 @@ struct MGInspectorView: View {
             badgeText = L("已修改并真机生效")
             badgeColor = .blue
         } else if liveNorm == "true" {
-            badgeText = L("本机原生")
+            badgeText = L("本机原生支持")
             badgeColor = .blue
         } else {
             badgeText = L("出厂默认")
