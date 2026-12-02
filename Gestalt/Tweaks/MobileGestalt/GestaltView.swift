@@ -466,7 +466,7 @@ struct GestaltView: View {
     // 只在预览里把两个英文名缩短，其它地方的完整键名不动。
     private func shortPreviewLabel(_ label: String) -> String {
         label
-            .replacingOccurrences(of: " (RegionInfoFromSysconfig)", with: " (Sysconfig)")
+            .replacingOccurrences(of: " (RegionInfoFromSysconfig)", with: " (RegionInfo)")
             .replacingOccurrences(of: " (RegulatoryModelNumber)", with: " (RegulatoryModel)")
     }
 
