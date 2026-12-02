@@ -871,7 +871,14 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
         "A3271": "A3269",                                     // iPad Air 13-inch (M3) -> US A3269
         "A2996": "A2995",                                     // iPad mini (A17 Pro) -> US A2995
         "A3006": "A2837",                                     // iPad Pro 11-inch (M4) -> US A2837
-        "A3007": "A2926"                                      // iPad Pro 13-inch (M4) -> US A2926
+        "A3007": "A2926",                                     // iPad Pro 13-inch (M4) -> US A2926
+        // iPad 2025-2026 models (no mmWave variant; US number is the standard cellular number)
+        "A3356": "A3355",                                     // iPad (A16) -> US A3355
+        "A3463": "A3460",                                     // iPad Air 11-inch (M4) -> US A3460
+        "A3464": "A3462",                                     // iPad Air 13-inch (M4) -> US A3462
+        "A3359": "A3358",                                     // iPad Pro 11-inch (M5) -> US A3358
+        "A3362": "A3361",                                     // iPad Pro 13-inch (M5) -> US A3361
+        "A3597": "A3596"                                      // iPad mini (A20 Pro) -> US A3596
     ]
     
     if let mapped = regModelMap[originalRegModel] {
@@ -934,7 +941,14 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
         "iPad15,5": "A3268", "iPad15,6": "A3269",
         "iPad16,1": "A2993", "iPad16,2": "A2995",
         "iPad16,3": "A2836", "iPad16,4": "A2837",
-        "iPad16,5": "A2925", "iPad16,6": "A2926"
+        "iPad16,5": "A2925", "iPad16,6": "A2926",
+        // 2025-2026 models (iPad A16, iPad Air M4, iPad Pro M5, iPad mini A20 Pro)
+        "iPad15,7": "A3354", "iPad15,8": "A3355",
+        "iPad16,8": "A3459", "iPad16,9": "A3460",
+        "iPad16,10": "A3461", "iPad16,11": "A3462",
+        "iPad17,1": "A3357", "iPad17,2": "A3358",
+        "iPad17,3": "A3360", "iPad17,4": "A3361",
+        "iPad19,1": "A3595", "iPad19,2": "A3596"
     ]
     
     return productTypeMap[productType]
@@ -1067,6 +1081,19 @@ private let mgRegionModelGroups: [MGRegionModelGroup] = [
     MGRegionModelGroup(productTypes: ["iPad16,4"], numbers: ["us": "A2837", "jp": "A2837", "tw": "A2837", "hk": "A2837", "sg": "A2837", "uk": "A2837", "de": "A2837"]),
     MGRegionModelGroup(productTypes: ["iPad16,5"], numbers: ["us": "A2925", "jp": "A2925", "tw": "A2925", "hk": "A2925", "sg": "A2925", "uk": "A2925", "de": "A2925"]),
     MGRegionModelGroup(productTypes: ["iPad16,6"], numbers: ["us": "A2926", "jp": "A2926", "tw": "A2926", "hk": "A2926", "sg": "A2926", "uk": "A2926", "de": "A2926"]),
+    // iPad 2025-2026 models (iPad A16, iPad Air M4, iPad Pro M5, iPad mini A20 Pro)
+    MGRegionModelGroup(productTypes: ["iPad15,7"], numbers: ["us": "A3354", "jp": "A3354", "tw": "A3354", "hk": "A3354", "sg": "A3354", "uk": "A3354", "de": "A3354"]),
+    MGRegionModelGroup(productTypes: ["iPad15,8"], numbers: ["us": "A3355", "jp": "A3355", "tw": "A3355", "hk": "A3355", "sg": "A3355", "uk": "A3355", "de": "A3355"]),
+    MGRegionModelGroup(productTypes: ["iPad16,8"], numbers: ["us": "A3459", "jp": "A3459", "tw": "A3459", "hk": "A3459", "sg": "A3459", "uk": "A3459", "de": "A3459"]),
+    MGRegionModelGroup(productTypes: ["iPad16,9"], numbers: ["us": "A3460", "jp": "A3460", "tw": "A3460", "hk": "A3460", "sg": "A3460", "uk": "A3460", "de": "A3460"]),
+    MGRegionModelGroup(productTypes: ["iPad16,10"], numbers: ["us": "A3461", "jp": "A3461", "tw": "A3461", "hk": "A3461", "sg": "A3461", "uk": "A3461", "de": "A3461"]),
+    MGRegionModelGroup(productTypes: ["iPad16,11"], numbers: ["us": "A3462", "jp": "A3462", "tw": "A3462", "hk": "A3462", "sg": "A3462", "uk": "A3462", "de": "A3462"]),
+    MGRegionModelGroup(productTypes: ["iPad17,1"], numbers: ["us": "A3357", "jp": "A3357", "tw": "A3357", "hk": "A3357", "sg": "A3357", "uk": "A3357", "de": "A3357"]),
+    MGRegionModelGroup(productTypes: ["iPad17,2"], numbers: ["us": "A3358", "jp": "A3358", "tw": "A3358", "hk": "A3358", "sg": "A3358", "uk": "A3358", "de": "A3358"]),
+    MGRegionModelGroup(productTypes: ["iPad17,3"], numbers: ["us": "A3360", "jp": "A3360", "tw": "A3360", "hk": "A3360", "sg": "A3360", "uk": "A3360", "de": "A3360"]),
+    MGRegionModelGroup(productTypes: ["iPad17,4"], numbers: ["us": "A3361", "jp": "A3361", "tw": "A3361", "hk": "A3361", "sg": "A3361", "uk": "A3361", "de": "A3361"]),
+    MGRegionModelGroup(productTypes: ["iPad19,1"], numbers: ["us": "A3595", "jp": "A3595", "tw": "A3595", "hk": "A3595", "sg": "A3595", "uk": "A3595", "de": "A3595"]),
+    MGRegionModelGroup(productTypes: ["iPad19,2"], numbers: ["us": "A3596", "jp": "A3596", "tw": "A3596", "hk": "A3596", "sg": "A3596", "uk": "A3596", "de": "A3596"]),
 ]
 
 /// RegulatoryModelNumber for the given target region, looked up by ProductType first,
@@ -1142,7 +1169,14 @@ func chinaRegulatoryModelNumber(productType: String) -> String? {
         "iPad15,6": "A3271",
         "iPad16,2": "A2996",
         "iPad16,4": "A3006",
-        "iPad16,6": "A3007"
+        "iPad16,6": "A3007",
+        // iPad 2025-2026 models (cellular only)
+        "iPad15,8": "A3356",
+        "iPad16,9": "A3463",
+        "iPad16,11": "A3464",
+        "iPad17,2": "A3359",
+        "iPad17,4": "A3362",
+        "iPad19,2": "A3597"
     ]
     return chinaMap[productType]
 }
@@ -1163,7 +1197,7 @@ func isAODHD() -> Bool {
 
 func isChargeLimitHD() -> Bool {
     let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad15,7", "iPad15,8", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4"]
+    let hdDevices = ["iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad15,7", "iPad15,8", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4", "iPad19,1", "iPad19,2"]
     return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
 }
 
@@ -1182,7 +1216,7 @@ func isHomeButtonHD() -> Bool {
 // fun...
 func isAppleIntellHD() -> Bool {
     let m = currentOriginalMachineName()
-    let hdDevices = ["iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad13,16", "iPad13,17", "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7", "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11", "iPad14,3", "iPad14,4", "iPad14,5", "iPad14,6", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4"]
+    let hdDevices = ["iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad13,16", "iPad13,17", "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7", "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11", "iPad14,3", "iPad14,4", "iPad14,5", "iPad14,6", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4", "iPad19,1", "iPad19,2"]
     return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
 }
 

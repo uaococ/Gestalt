@@ -132,6 +132,29 @@ func marketingModelName() -> String {
     case "iPhone19,2", "iPhone19,6": return "iPhone 18 Pro"
     case "iPhone19,3", "iPhone19,7": return "iPhone 18 Pro Max"
     case "iPhone19,4", "iPhone19,8": return "iPhone Duo"
+    // iPad Pro (11-inch / 12.9-inch, 3rd-6th generation)
+    case "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7": return "iPad Pro 11-inch (3rd generation)"
+    case "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11": return "iPad Pro 12.9-inch (5th generation)"
+    case "iPad14,3", "iPad14,4": return "iPad Pro 11-inch (4th generation)"
+    case "iPad14,5", "iPad14,6": return "iPad Pro 12.9-inch (6th generation)"
+    // iPad Air
+    case "iPad13,16", "iPad13,17": return "iPad Air (5th generation)"
+    case "iPad14,8", "iPad14,9": return "iPad Air 11-inch (M2)"
+    case "iPad14,10", "iPad14,11": return "iPad Air 13-inch (M2)"
+    case "iPad15,3", "iPad15,4": return "iPad Air 11-inch (M3)"
+    case "iPad15,5", "iPad15,6": return "iPad Air 13-inch (M3)"
+    case "iPad16,8", "iPad16,9": return "iPad Air 11-inch (M4)"
+    case "iPad16,10", "iPad16,11": return "iPad Air 13-inch (M4)"
+    // iPad mini
+    case "iPad16,1", "iPad16,2": return "iPad mini (A17 Pro)"
+    case "iPad19,1", "iPad19,2": return "iPad mini (A20 Pro)"
+    // iPad Pro (M4 / M5)
+    case "iPad16,3", "iPad16,4": return "iPad Pro 11-inch (M4)"
+    case "iPad16,5", "iPad16,6": return "iPad Pro 13-inch (M4)"
+    case "iPad17,1", "iPad17,2": return "iPad Pro 11-inch (M5)"
+    case "iPad17,3", "iPad17,4": return "iPad Pro 13-inch (M5)"
+    // iPad (A16)
+    case "iPad15,7", "iPad15,8": return "iPad (A16)"
     default: return machineName()
     }
 }
