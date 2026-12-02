@@ -858,7 +858,20 @@ func usRegulatoryModelNumber(productType: String, originalRegModel: String = "")
         "A2412": "A2342", "A2410": "A2342", "A2411": "A2342",                   // iPhone 12 Pro Max -> US A2342
         // iPhone SE
         "A2298": "A2275", "A2296": "A2275",                                     // iPhone SE (2nd generation) -> US A2275
-        "A2785": "A2595", "A2782": "A2595", "A2784": "A2595", "A2783": "A2595"  // iPhone SE (3rd generation) -> US A2595
+        "A2785": "A2595", "A2782": "A2595", "A2784": "A2595", "A2783": "A2595", // iPhone SE (3rd generation) -> US A2595
+        // iPad (A-number -> US number; mmWave is the US cellular number where it exists)
+        "A2460": "A2301", "A2459": "A2301",                   // iPad Pro 11-inch (3rd generation) -> US A2301
+        "A2462": "A2379", "A2461": "A2379",                   // iPad Pro 12.9-inch (5th generation) -> US A2379
+        "A2591": "A2589",                                     // iPad Air (5th generation) -> US A2589
+        "A2762": "A2435", "A2761": "A2435",                   // iPad Pro 11-inch (4th generation) -> US A2435
+        "A2766": "A2764", "A2437": "A2764",                   // iPad Pro 12.9-inch (6th generation) -> US A2764
+        "A2900": "A2899",                                     // iPad Air 13-inch (M2) -> US A2899
+        "A2904": "A2903",                                     // iPad Air 11-inch (M2) -> US A2903
+        "A3270": "A3267",                                     // iPad Air 11-inch (M3) -> US A3267
+        "A3271": "A3269",                                     // iPad Air 13-inch (M3) -> US A3269
+        "A2996": "A2995",                                     // iPad mini (A17 Pro) -> US A2995
+        "A3006": "A2837",                                     // iPad Pro 11-inch (M4) -> US A2837
+        "A3007": "A2926"                                      // iPad Pro 13-inch (M4) -> US A2926
     ]
     
     if let mapped = regModelMap[originalRegModel] {
@@ -976,7 +989,7 @@ enum MGTargetRegion: String, CaseIterable, Identifiable {
     }
 }
 
-/// One iPhone model with its RegulatoryModelNumber (Axxxx) per region.
+/// One iPhone / iPad model with its RegulatoryModelNumber (Axxxx) per region.
 /// Source: Apple Support "Identify your iPhone model" (support.apple.com/en-us/108044).
 /// Taiwan / Singapore / UK / Germany usually share one number ("other countries and regions").
 private struct MGRegionModelGroup {
@@ -1027,12 +1040,39 @@ private let mgRegionModelGroups: [MGRegionModelGroup] = [
     MGRegionModelGroup(productTypes: ["iPhone19,2", "iPhone19,6"], numbers: ["us": "A3472", "jp": "A3713", "tw": "A3714", "hk": "A3714", "sg": "A3714", "uk": "A3714", "de": "A3714"]),
     MGRegionModelGroup(productTypes: ["iPhone19,3", "iPhone19,7"], numbers: ["us": "A3473", "jp": "A3716", "tw": "A3717", "hk": "A3717", "sg": "A3717", "uk": "A3717", "de": "A3717"]),
     MGRegionModelGroup(productTypes: ["iPhone19,4", "iPhone19,8"], numbers: ["us": "A3447", "jp": "A3719", "tw": "A3720", "hk": "A3720", "sg": "A3720", "uk": "A3720", "de": "A3720"]),
+    // iPad: Wi-Fi models have a single number for all regions; cellular models use the
+    // standard cellular number for jp/tw/hk/sg/uk/de (the China variant is China mainland
+    // only) and the mmWave number for the US where one exists.
+    MGRegionModelGroup(productTypes: ["iPad13,4"], numbers: ["us": "A2377", "jp": "A2377", "tw": "A2377", "hk": "A2377", "sg": "A2377", "uk": "A2377", "de": "A2377"]),
+    MGRegionModelGroup(productTypes: ["iPad13,5", "iPad13,6", "iPad13,7"], numbers: ["us": "A2301", "jp": "A2459", "tw": "A2459", "hk": "A2459", "sg": "A2459", "uk": "A2459", "de": "A2459"]),
+    MGRegionModelGroup(productTypes: ["iPad13,8"], numbers: ["us": "A2378", "jp": "A2378", "tw": "A2378", "hk": "A2378", "sg": "A2378", "uk": "A2378", "de": "A2378"]),
+    MGRegionModelGroup(productTypes: ["iPad13,9", "iPad13,10", "iPad13,11"], numbers: ["us": "A2379", "jp": "A2461", "tw": "A2461", "hk": "A2461", "sg": "A2461", "uk": "A2461", "de": "A2461"]),
+    MGRegionModelGroup(productTypes: ["iPad13,16"], numbers: ["us": "A2588", "jp": "A2588", "tw": "A2588", "hk": "A2588", "sg": "A2588", "uk": "A2588", "de": "A2588"]),
+    MGRegionModelGroup(productTypes: ["iPad13,17"], numbers: ["us": "A2589", "jp": "A2589", "tw": "A2589", "hk": "A2589", "sg": "A2589", "uk": "A2589", "de": "A2589"]),
+    MGRegionModelGroup(productTypes: ["iPad14,3"], numbers: ["us": "A2759", "jp": "A2759", "tw": "A2759", "hk": "A2759", "sg": "A2759", "uk": "A2759", "de": "A2759"]),
+    MGRegionModelGroup(productTypes: ["iPad14,4"], numbers: ["us": "A2435", "jp": "A2761", "tw": "A2761", "hk": "A2761", "sg": "A2761", "uk": "A2761", "de": "A2761"]),
+    MGRegionModelGroup(productTypes: ["iPad14,5"], numbers: ["us": "A2436", "jp": "A2436", "tw": "A2436", "hk": "A2436", "sg": "A2436", "uk": "A2436", "de": "A2436"]),
+    MGRegionModelGroup(productTypes: ["iPad14,6"], numbers: ["us": "A2764", "jp": "A2437", "tw": "A2437", "hk": "A2437", "sg": "A2437", "uk": "A2437", "de": "A2437"]),
+    MGRegionModelGroup(productTypes: ["iPad14,8"], numbers: ["us": "A2902", "jp": "A2902", "tw": "A2902", "hk": "A2902", "sg": "A2902", "uk": "A2902", "de": "A2902"]),
+    MGRegionModelGroup(productTypes: ["iPad14,9"], numbers: ["us": "A2903", "jp": "A2903", "tw": "A2903", "hk": "A2903", "sg": "A2903", "uk": "A2903", "de": "A2903"]),
+    MGRegionModelGroup(productTypes: ["iPad14,10"], numbers: ["us": "A2898", "jp": "A2898", "tw": "A2898", "hk": "A2898", "sg": "A2898", "uk": "A2898", "de": "A2898"]),
+    MGRegionModelGroup(productTypes: ["iPad14,11"], numbers: ["us": "A2899", "jp": "A2899", "tw": "A2899", "hk": "A2899", "sg": "A2899", "uk": "A2899", "de": "A2899"]),
+    MGRegionModelGroup(productTypes: ["iPad15,3"], numbers: ["us": "A3266", "jp": "A3266", "tw": "A3266", "hk": "A3266", "sg": "A3266", "uk": "A3266", "de": "A3266"]),
+    MGRegionModelGroup(productTypes: ["iPad15,4"], numbers: ["us": "A3267", "jp": "A3267", "tw": "A3267", "hk": "A3267", "sg": "A3267", "uk": "A3267", "de": "A3267"]),
+    MGRegionModelGroup(productTypes: ["iPad15,5"], numbers: ["us": "A3268", "jp": "A3268", "tw": "A3268", "hk": "A3268", "sg": "A3268", "uk": "A3268", "de": "A3268"]),
+    MGRegionModelGroup(productTypes: ["iPad15,6"], numbers: ["us": "A3269", "jp": "A3269", "tw": "A3269", "hk": "A3269", "sg": "A3269", "uk": "A3269", "de": "A3269"]),
+    MGRegionModelGroup(productTypes: ["iPad16,1"], numbers: ["us": "A2993", "jp": "A2993", "tw": "A2993", "hk": "A2993", "sg": "A2993", "uk": "A2993", "de": "A2993"]),
+    MGRegionModelGroup(productTypes: ["iPad16,2"], numbers: ["us": "A2995", "jp": "A2995", "tw": "A2995", "hk": "A2995", "sg": "A2995", "uk": "A2995", "de": "A2995"]),
+    MGRegionModelGroup(productTypes: ["iPad16,3"], numbers: ["us": "A2836", "jp": "A2836", "tw": "A2836", "hk": "A2836", "sg": "A2836", "uk": "A2836", "de": "A2836"]),
+    MGRegionModelGroup(productTypes: ["iPad16,4"], numbers: ["us": "A2837", "jp": "A2837", "tw": "A2837", "hk": "A2837", "sg": "A2837", "uk": "A2837", "de": "A2837"]),
+    MGRegionModelGroup(productTypes: ["iPad16,5"], numbers: ["us": "A2925", "jp": "A2925", "tw": "A2925", "hk": "A2925", "sg": "A2925", "uk": "A2925", "de": "A2925"]),
+    MGRegionModelGroup(productTypes: ["iPad16,6"], numbers: ["us": "A2926", "jp": "A2926", "tw": "A2926", "hk": "A2926", "sg": "A2926", "uk": "A2926", "de": "A2926"]),
 ]
 
 /// RegulatoryModelNumber for the given target region, looked up by ProductType first,
 /// then by the device's original (factory) regulatory model number.
 /// US keeps the original usRegulatoryModelNumber (which also covers iPads);
-/// other regions return nil when the model has no mapping (e.g. iPad, base iPhone 18),
+/// other regions return nil when the model has no mapping (e.g. base iPhone 18),
 /// in which case the caller leaves the factory regulatory model untouched.
 func regionalRegulatoryModelNumber(region: MGTargetRegion, productType: String, originalRegModel: String = "") -> String? {
     if region == .us {
@@ -1089,7 +1129,20 @@ func chinaRegulatoryModelNumber(productType: String) -> String? {
         // iPhone 18 / Duo Series
         "iPhone19,2": "A3715", "iPhone19,6": "A3715",
         "iPhone19,3": "A3718", "iPhone19,7": "A3718",
-        "iPhone19,4": "A3721", "iPhone19,8": "A3721"
+        "iPhone19,4": "A3721", "iPhone19,8": "A3721",
+        // iPad (cellular models only; Wi-Fi models have no China variant)
+        "iPad13,5": "A2460", "iPad13,6": "A2460", "iPad13,7": "A2460",
+        "iPad13,9": "A2462", "iPad13,10": "A2462", "iPad13,11": "A2462",
+        "iPad13,17": "A2591",
+        "iPad14,4": "A2762",
+        "iPad14,6": "A2766",
+        "iPad14,9": "A2904",
+        "iPad14,11": "A2900",
+        "iPad15,4": "A3270",
+        "iPad15,6": "A3271",
+        "iPad16,2": "A2996",
+        "iPad16,4": "A3006",
+        "iPad16,6": "A3007"
     ]
     return chinaMap[productType]
 }
