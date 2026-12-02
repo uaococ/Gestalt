@@ -44,8 +44,6 @@ struct SettingsView: View {
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
                     }
                     .padding(.vertical, 2)
-                } header: {
-                    HeaderLabel(L("安全备份"), symbol: "shield.checkered")
                 }
 
                 Section {
@@ -53,8 +51,6 @@ struct SettingsView: View {
                         mgr.shouldRespring = true
                     }
                     .foregroundStyle(.black)
-                } header: {
-                    HeaderLabel("快捷操作", symbol: "gearshape")
                 }
 
 
@@ -91,14 +87,12 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.black)
                     .disabled(!hasWriteAccess && !weOnADebugBuild)
-                } header: {
-                    HeaderLabel(L("数据备份与导出"), symbol: "loupe")
                 }
 
 
 
             }
-            .navigationTitle("备份与恢复")
+            .navigationTitle("Gestalt")
             .fileImporter(
                 isPresented: $showBackupImporter,
                 allowedContentTypes: [.propertyList],
