@@ -462,6 +462,14 @@ struct GestaltView: View {
         return diffs.sorted { rank(of: $0) < rank(of: $1) }
     }
 
+    // 弹框一行放不下 "销售地区 (RegionInfoFromSysconfig)" 和 "监管型号 (RegulatoryModelNumber)"，
+    // 只在预览里把两个英文名缩短，其它地方的完整键名不动。
+    private func shortPreviewLabel(_ label: String) -> String {
+        label
+            .replacingOccurrences(of: " (RegionInfoFromSysconfig)", with: " (Sysconfig)")
+            .replacingOccurrences(of: " (RegulatoryModelNumber)", with: " (RegulatoryModel)")
+    }
+
     // "false (0x00 · 已解除)" → "false"；"1.5 (Float)" → "1.5"
     private func plainDiffValue(_ text: String) -> String {
         if let range = text.range(of: " (") {
@@ -483,7 +491,7 @@ struct GestaltView: View {
             }
             var lines = [L("本次更改内容：")]
             for (index, item) in orderedDiffItems(diffs).enumerated() {
-                lines.append("\(index + 1). \(item.label)：")
+                lines.append("\(index + 1). \(shortPreviewLabel(item.label))：")
                 lines.append("    \(plainDiffValue(item.beforeText)) → \(plainDiffValue(item.afterText))")
             }
             lines.append("")
