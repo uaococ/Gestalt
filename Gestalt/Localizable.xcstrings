@@ -205,57 +205,6 @@
         }
       }
     },
-    "2. 监管型号（保留 %@）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. Regulatory Model (Keep Factory %@)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. 监管型号（保留 %@）"
-          }
-        }
-      }
-    },
-    "3. 国行门控与互斥锁检查": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. CN (CH/A) Gates & Conflict Check"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. 国行门控与互斥锁检查"
-          }
-        }
-      }
-    },
-    "4. 端侧 AI 准入与子能力": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4. On-Device AI Eligibility & Sub-Capabilities"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4. 端侧 AI 准入与子能力"
-          }
-        }
-      }
-    },
     "80% 充电上限": {
       "extractionState": "manual",
       "localizations": {
@@ -286,23 +235,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "80% 充电上限底层槽位 (80ChargeLimit)"
-          }
-        }
-      }
-    },
-    "<Array: %lld 项>": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "<Array: %lld items>"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "<Array: %lld 项>"
           }
         }
       }
@@ -426,23 +358,6 @@
         }
       }
     },
-    "Apple 智能与 iOS 27 AI": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence & iOS 27 AI"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 智能与 iOS 27 AI"
-          }
-        }
-      }
-    },
     "Apple 智能与机型伪装": {
       "extractionState": "manual",
       "localizations": {
@@ -545,23 +460,6 @@
         }
       }
     },
-    "CacheExtra 字典键": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CacheExtra Dictionary Key"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CacheExtra 字典键"
-          }
-        }
-      }
-    },
     "FaceTime 空间音频": {
       "extractionState": "manual",
       "localizations": {
@@ -626,40 +524,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "FaceTime 通话"
-          }
-        }
-      }
-    },
-    "MGCopyAnswer 值": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MGCopyAnswer Value"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MGCopyAnswer 值"
-          }
-        }
-      }
-    },
-    "MobileGestalt 修改": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MobileGestalt Tweaks"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MobileGestalt 修改"
           }
         }
       }
@@ -1446,23 +1310,6 @@
         }
       }
     },
-    "[测试] 旧机型显示电池循环与日期": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Beta] Show Battery Cycle Count & Dates on Legacy Devices"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[测试] 旧机型显示电池循环与日期"
-          }
-        }
-      }
-    },
     "[测试] 旧机型智能充电截止": {
       "extractionState": "manual",
       "localizations": {
@@ -1595,23 +1442,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "[测试] 电容触敏相机控制槽位 (TouchSensitiveCameraControl)"
-          }
-        }
-      }
-    },
-    "[测试] 相册局部光影重绘": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Beta] Photos Local Light Relighting"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[测试] 相册局部光影重绘"
           }
         }
       }
@@ -2058,23 +1888,6 @@
         }
       }
     },
-    "green-tea=false · 无内部调试、SiriHub 与消除冲突": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "green-tea=false · No InternalInstall, SiriHub, or Clean Up conflicts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "green-tea=false · 无内部调试、SiriHub 与消除冲突"
-          }
-        }
-      }
-    },
     "green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）": {
       "extractionState": "manual",
       "localizations": {
@@ -2173,23 +1986,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS 界面模式"
-          }
-        }
-      }
-    },
-    "nil (未返回 / 默认关闭)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nil (Not returned / Disabled by default)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nil (未返回 / 默认关闭)"
           }
         }
       }
@@ -2432,23 +2228,6 @@
         }
       }
     },
-    "⚠️ 检测到已开启 InternalInstall 内部模式（与 AI 互斥）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⚠️ InternalInstall mode detected (conflicts with Apple Intelligence)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⚠️ 检测到已开启 InternalInstall 内部模式（与 AI 互斥）"
-          }
-        }
-      }
-    },
     "一键恢复": {
       "extractionState": "manual",
       "localizations": {
@@ -2530,23 +2309,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "京东"
-          }
-        }
-      }
-    },
-    "仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LL Region Code Only (Keep CH/A Suffix & Dual-SIM Compatibility)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅改地区代码 LL（保留 CH/A 后缀与双卡兼容）"
           }
         }
       }
@@ -2649,23 +2411,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "修改后："
-          }
-        }
-      }
-    },
-    "修改模式": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modification Mode"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修改模式"
           }
         }
       }
@@ -2819,40 +2564,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "全天候显示鲜艳度槽位 (AODVibrancy)"
-          }
-        }
-      }
-    },
-    "全部": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部"
-          }
-        }
-      }
-    },
-    "关于": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于"
           }
         }
       }
@@ -3146,23 +2857,6 @@
         }
       }
     },
-    "出厂默认": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Factory Default"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "出厂默认"
-          }
-        }
-      }
-    },
     "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。": {
       "extractionState": "manual",
       "localizations": {
@@ -3231,23 +2925,6 @@
         }
       }
     },
-    "原机备份": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Factory Backup"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原机备份"
-          }
-        }
-      }
-    },
     "原神": {
       "extractionState": "manual",
       "localizations": {
@@ -3278,23 +2955,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "原神 (国际服)"
-          }
-        }
-      }
-    },
-    "双重备份已锁定": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dual Factory Safety Backups Locked"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "双重备份已锁定"
           }
         }
       }
@@ -3452,40 +3112,6 @@
         }
       }
     },
-    "国行 green-tea 限制槽位未解除（建议开启下方底层解除）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mainland China (CH/A) green-tea restriction slot still active (enable Unlock Mainland Hardware Flags below)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "国行 green-tea 限制槽位未解除（建议开启下方底层解除）"
-          }
-        }
-      }
-    },
-    "国行解锁与地区准入": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mainland Unlock & Region Eligibility"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "国行解锁与地区准入"
-          }
-        }
-      }
-    },
     "图乐园": {
       "extractionState": "manual",
       "localizations": {
@@ -3550,23 +3176,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "地区代码 (RegionCode)"
-          }
-        }
-      }
-    },
-    "地区修改模式说明": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About Region Modification Modes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地区修改模式说明"
           }
         }
       }
@@ -3877,74 +3486,6 @@
         }
       }
     },
-    "导入原始备份失败！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Failed to import Factory Backup!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入原始备份失败！"
-          }
-        }
-      }
-    },
-    "导入原始备份成功！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Factory Backup imported!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入原始备份成功！"
-          }
-        }
-      }
-    },
-    "导入外部原始备份 (.plist)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import External Factory Backup (.plist)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入外部原始备份 (.plist)"
-          }
-        }
-      }
-    },
-    "导出原始备份 (OriginalGestalt)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export Factory Backup (OriginalGestalt)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出原始备份 (OriginalGestalt)"
-          }
-        }
-      }
-    },
     "小": {
       "extractionState": "manual",
       "localizations": {
@@ -4064,40 +3605,6 @@
         }
       }
     },
-    "已同步锁定": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Synced & Locked"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已同步锁定"
-          }
-        }
-      }
-    },
-    "已启用 SHA-256 完整性校验与防零字节原位回滚": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SHA-256 Integrity Check & Zero-Byte In-Place Rollback Enabled"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已启用 SHA-256 完整性校验与防零字节原位回滚"
-          }
-        }
-      }
-    },
     "已安全拦截不匹配的 CacheUUID 还原": {
       "extractionState": "manual",
       "localizations": {
@@ -4149,23 +3656,6 @@
         }
       }
     },
-    "已开启旧机型 AI 总开关与消除/手写子能力（需配合机型伪装）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Legacy AI master toggle and Clean Up / Smart Script sub-features enabled (requires model spoofing)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已开启旧机型 AI 总开关与消除/手写子能力（需配合机型伪装）"
-          }
-        }
-      }
-    },
     "已恢复并校验参数！": {
       "extractionState": "manual",
       "localizations": {
@@ -4179,23 +3669,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已恢复并校验参数！"
-          }
-        }
-      }
-    },
-    "已成功校验并导入备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Successfully verified and imported Factory Backup (iOS: %@, Model: %@, SHA-256: %@...), and locked it into the safety vault."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已成功校验并导入备份（版本：%@，机型：%@，SHA-256：%@...），同时已同步锁定至系统安全金库。"
           }
         }
       }
@@ -4315,23 +3788,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "布尔值 (Bool)"
-          }
-        }
-      }
-    },
-    "平铺": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "平铺"
           }
         }
       }
@@ -4506,40 +3962,6 @@
         }
       }
     },
-    "当前无法正常加载配置文件，请返回上一页并检查日志。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unable to load the configuration file properly. Please go back and check the logs."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前无法正常加载配置文件，请返回上一页并检查日志。"
-          }
-        }
-      }
-    },
-    "当前版本": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current Version"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前版本"
-          }
-        }
-      }
-    },
     "当前状态：未命中 CSStore2（已自动回退至 pathleak 遍历）": {
       "extractionState": "manual",
       "localizations": {
@@ -4604,23 +4026,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "当前运行环境不是 iOS 实机，已禁用二进制 CacheData 修改。"
-          }
-        }
-      }
-    },
-    "当前配置": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current Configuration"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前配置"
           }
         }
       }
@@ -4863,23 +4268,6 @@
         }
       }
     },
-    "拒绝导入：该备份机型 (%@) 与本机真实硬件 (%@) 不一致！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import refused: Backup model (%@) does not match this device's hardware (%@)!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拒绝导入：该备份机型 (%@) 与本机真实硬件 (%@) 不一致！"
-          }
-        }
-      }
-    },
     "拒绝导入：该备份的 CacheData 字节长度 (%lld) 与当前系统 (%lld) 不一致！": {
       "extractionState": "manual",
       "localizations": {
@@ -4893,23 +4281,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "拒绝导入：该备份的 CacheData 字节长度 (%lld) 与当前系统 (%lld) 不一致！"
-          }
-        }
-      }
-    },
-    "拒绝导入：该备份的 CacheUUID 与当前系统不匹配！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import refused: Backup CacheUUID does not match current system!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拒绝导入：该备份的 CacheUUID 与当前系统不匹配！"
           }
         }
       }
@@ -5012,23 +4383,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "提示"
-          }
-        }
-      }
-    },
-    "提示说明": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提示说明"
           }
         }
       }
@@ -5356,23 +4710,6 @@
         }
       }
     },
-    "无线局域网改 Wi-Fi 重要提示": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Important Note on Changing WLAN (Mainland Wi-Fi Label) to Wi-Fi"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无线局域网改 Wi-Fi 重要提示"
-          }
-        }
-      }
-    },
     "无线局域网显示标记 (wapi)": {
       "extractionState": "manual",
       "localizations": {
@@ -5437,23 +4774,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "日期"
-          }
-        }
-      }
-    },
-    "旧机型未开启 AI 开关（需开启并配合机型伪装）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI Toggle Off on Legacy Device (Enable with Model Spoofing)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "旧机型未开启 AI 开关（需开启并配合机型伪装）"
           }
         }
       }
@@ -5590,74 +4910,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "未能在系统库中找到唯一的 CacheUUID 标识，已拒绝修改。"
-          }
-        }
-      }
-    },
-    "未设置": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not Set"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未设置"
-          }
-        }
-      }
-    },
-    "本地备份已就绪": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local Factory Backup Ready"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本地备份已就绪"
-          }
-        }
-      }
-    },
-    "本机 (%@) 原生支持全部 AI 与 iOS 27 进阶能力": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This device (%@) natively supports all AI and iOS 27 advanced capabilities"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本机 (%@) 原生支持全部 AI 与 iOS 27 进阶能力"
-          }
-        }
-      }
-    },
-    "本机 (%@) 硬件原生支持 Apple 智能（含照片消除、通话录音与转写）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This device (%@) natively supports Apple Intelligence in hardware (including Photos Clean Up, Call Recording & Transcription)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本机 (%@) 硬件原生支持 Apple 智能（含照片消除、通话录音与转写）"
           }
         }
       }
@@ -5968,23 +5220,6 @@
         }
       }
     },
-    "注销设备 (Respring)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Respring Device"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "注销设备 (Respring)"
-          }
-        }
-      }
-    },
     "泰拉瑞亚": {
       "extractionState": "manual",
       "localizations": {
@@ -5998,23 +5233,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "泰拉瑞亚"
-          }
-        }
-      }
-    },
-    "测试特性 (CacheData 实验项)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beta Features (Experimental CacheData Slots)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试特性 (CacheData 实验项)"
           }
         }
       }
@@ -6461,23 +5679,6 @@
         }
       }
     },
-    "已生效": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已生效"
-          }
-        }
-      }
-    },
     "知乎": {
       "extractionState": "manual",
       "localizations": {
@@ -6818,23 +6019,6 @@
         }
       }
     },
-    "继续": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续"
-          }
-        }
-      }
-    },
     "缓存数据校验未通过，已拒绝修改！": {
       "extractionState": "manual",
       "localizations": {
@@ -7086,23 +6270,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "获取 MobileGestalt 目录写入权限失败，请完全退出并重新打开本应用后再试。"
-          }
-        }
-      }
-    },
-    "菜单": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "菜单"
           }
         }
       }
@@ -7549,23 +6716,6 @@
         }
       }
     },
-    "选择文件失败": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Failed to select file"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择文件失败"
-          }
-        }
-      }
-    },
     "通讯录": {
       "extractionState": "manual",
       "localizations": {
@@ -7596,40 +6746,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "邮件"
-          }
-        }
-      }
-    },
-    "配置：%@ / %@ · 真机实时：%@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Config: %@ / %@ · Live Device: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配置：%@ / %@ · 真机实时：%@"
-          }
-        }
-      }
-    },
-    "配置：%@ · 真机实时：%@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Config: %@ · Live Device: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配置：%@ · 真机实时：%@"
           }
         }
       }

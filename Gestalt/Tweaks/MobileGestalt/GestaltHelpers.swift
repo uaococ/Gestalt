@@ -401,64 +401,6 @@ func mgEnsureOriginalBackupWithVault(liveData: Data) throws -> (recoveredFromVau
     return (false, dirtyReason)
 }
 
-func mgImportExternalOriginalBackup(from externalURL: URL) -> Result<String, Error> {
-    let scoped = externalURL.startAccessingSecurityScopedResource()
-    defer {
-        if scoped { externalURL.stopAccessingSecurityScopedResource() }
-    }
-    do {
-        let data = try Data(contentsOf: externalURL)
-        let preCheck = mgValidatePlistData(data)
-        guard preCheck.0,
-              let importedDict = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? NSDictionary else {
-            throw NSError(domain: "Gestalt.MGImport", code: 1, userInfo: [NSLocalizedDescriptionKey: preCheck.1])
-        }
-
-        let impExtra = importedDict["CacheExtra"] as? NSDictionary
-        let impProd = impExtra?[MGKey.prodType] as? String ?? ""
-        let kernelHW = machineName()
-        if !impProd.isEmpty && !kernelHW.isEmpty && impProd != kernelHW {
-            throw NSError(domain: "Gestalt.MGImport", code: 2, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份机型 (\(impProd)) 与本机真实硬件 (\(kernelHW)) 不一致！")])
-        }
-
-        let vaultDir = MGURL.fsGestaltURL.deletingLastPathComponent()
-        if !FileManager.default.isReadableFile(atPath: vaultDir.path) {
-            _ = wq.grantAccess(path: vaultDir.path)
-        }
-        if let liveDict = NSDictionary(contentsOf: MGURL.fsGestaltURL) {
-            let impBuild = importedDict["CacheVersion"] as? String ?? ""
-            let liveBuild = liveDict["CacheVersion"] as? String ?? ""
-            if !impBuild.isEmpty && !liveBuild.isEmpty && impBuild != liveBuild {
-                throw NSError(domain: "Gestalt.MGImport", code: 3, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份系统版本 (\(impBuild)) 与当前系统 (\(liveBuild)) 不一致！")])
-            }
-            let impUUID = importedDict["CacheUUID"] as? String ?? ""
-            let liveUUID = liveDict["CacheUUID"] as? String ?? ""
-            if !impUUID.isEmpty && !liveUUID.isEmpty && impUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
-                throw NSError(domain: "Gestalt.MGImport", code: 4, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheUUID 与当前系统不匹配！")])
-            }
-            let impLen = (importedDict["CacheData"] as? Data)?.count ?? 0
-            let liveLen = (liveDict["CacheData"] as? Data)?.count ?? 0
-            if impLen > 0 && liveLen > 0 && impLen != liveLen {
-                throw NSError(domain: "Gestalt.MGImport", code: 5, userInfo: [NSLocalizedDescriptionKey: L("拒绝导入：该备份的 CacheData 字节长度 (\(impLen)) 与当前系统 (\(liveLen)) 不一致！")])
-            }
-        }
-
-        if FileManager.default.fileExists(atPath: MGURL.savedGestaltURL.path) {
-            let archiveURL = URL.documentsDirectory.appendingPathComponent("ArchivedOriginalGestalt_\(Int(Date().timeIntervalSince1970)).plist")
-            try? FileManager.default.copyItem(at: MGURL.savedGestaltURL, to: archiveURL)
-            mgExcludeFromCloudBackup(archiveURL)
-        }
-
-        try mgSaveOriginalBackupWithDigest(data)
-        MGCacheDataCoordinator.shared.clearRecordedBaselines()
-        let buildStr = (importedDict["CacheVersion"] as? String) ?? L("当前版本")
-        let shaPrefix = String(mgComputeSHA256Hex(data).prefix(12))
-        return .success(L("已成功校验并导入备份（版本：\(buildStr)，机型：\(impProd)，SHA-256：\(shaPrefix)...），同时已同步锁定至系统安全金库。"))
-    } catch {
-        return .failure(error)
-    }
-}
-
 func mgResetLocalTweakPreferences() {
     let ud = UserDefaults.standard
     if let raw = ud.string(forKey: "mgCustKeyArray"),
@@ -470,7 +412,6 @@ func mgResetLocalTweakPreferences() {
     }
     ud.set("", forKey: "mgDeviceName")
     ud.set(false, forKey: "mgOverrideGates")
-    ud.removeObject(forKey: MGRegionUnlockMode.defaultsKey)
     MGCacheDataCoordinator.shared.clearRecordedBaselines()
 }
 
@@ -756,40 +697,6 @@ func mgQueryLiveBool(forKey key: String) -> Bool? {
         return num.boolValue
     }
     return nil
-}
-
-func mgQueryLiveString(forKey key: String) -> String? {
-    guard let val = mgQueryLiveRaw(forKey: key) else { return nil }
-    return val as? String
-}
-
-func mgQueryLiveFormatted(forKey key: String) -> String {
-    guard let val = mgQueryLiveRaw(forKey: key) else {
-        return L("nil (未返回 / 默认关闭)")
-    }
-    let typeID = CFGetTypeID(val)
-    if typeID == CFBooleanGetTypeID() {
-        return CFBooleanGetValue((val as! CFBoolean)) ? "true" : "false"
-    }
-    if let num = val as? NSNumber {
-        if CFNumberIsFloatType(num) {
-            return "\(num.doubleValue) (Float)"
-        }
-        return "\(num.stringValue) (Int)"
-    }
-    if let str = val as? String {
-        return str.isEmpty ? "\"\"" : str
-    }
-    if let data = val as? Data {
-        return L("<Data: \(data.count) 字节>")
-    }
-    if let arr = val as? NSArray {
-        return L("<Array: \(arr.count) 项>")
-    }
-    if let dict = val as? NSDictionary {
-        return L("<Dict: \(dict.count) 项>")
-    }
-    return String(describing: val)
 }
 
 /// Maps Mainland China / International models & ProductTypes to US (LL/A) RegulatoryModelNumber (97JDvERpVwO+GHtthIh7hA)
@@ -1229,34 +1136,6 @@ func isAdvAISlotNativeTrue(_ key: String, layout: MGCacheDataLayout, savedOrig: 
 
 /// Returns true only on models equipped with the 4-microphone spatial audio array (iPhone 16 series and newer 4-mic hardware).
 /// Pre-iPhone 16 3-mic models (e.g. iPhone 15 Pro) expose a broken "录音室 (Studio)" option in Voice Memos if forced on.
-
-func isLiveAdvAIConflictActive() -> Bool {
-    if isAdvAppleIntellHD() {
-        return false
-    }
-    if case .success(let layout) = MGCacheDataCoordinator.shared.libraryLayout() {
-        if layout.slotIndex(forKey: MGKey.personalTranslator) != nil,
-           let livePT = mgQueryLiveBool(forKey: MGKey.personalTranslator),
-           livePT != isNativePersonalTranslatorHD() {
-            return true
-        }
-        if layout.slotIndex(forKey: MGKey.audioIntell) != nil,
-           let liveAI = mgQueryLiveBool(forKey: MGKey.audioIntell),
-           liveAI != isNativeAudioIntellHD() {
-            return true
-        }
-        return false
-    }
-    let nativePersonalTranslator = isNativePersonalTranslatorHD()
-    let nativeAudioIntell = isNativeAudioIntellHD()
-    if let livePT = mgQueryLiveBool(forKey: MGKey.personalTranslator), livePT != nativePersonalTranslator {
-        return true
-    }
-    if let liveAI = mgQueryLiveBool(forKey: MGKey.audioIntell), liveAI != nativeAudioIntell {
-        return true
-    }
-    return false
-}
 
 func isAdvAppleIntellHD() -> Bool {
     let m = currentOriginalMachineName()

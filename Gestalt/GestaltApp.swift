@@ -19,7 +19,6 @@ var sema = DispatchSemaphore(value: 0)
 struct GestaltApp: App {
     @StateObject private var mgr = GestaltManager.shared
     @StateObject private var langMgr = LocalizationManager.shared
-    @State private var currentTab = 0
     @State private var didBootstrapLogs = false
     
     init() {
@@ -49,22 +48,8 @@ struct GestaltApp: App {
     
     var body: some Scene {
         WindowGroup {
-            TabView(selection: $currentTab) {
-                ContentView()
-                    .tabItem {
-                        Image(systemName: "house")
-                    }
-                    .tag(0)
-                TweaksView()
-                    .tabItem {
-                        Image(systemName: "wrench.and.screwdriver")
-                    }
-                    .tag(1)
-                SettingsView()
-                    .tabItem {
-                        Image(systemName: "gear")
-                    }
-                    .tag(2)
+            NavigationStack {
+                GestaltView()
             }
             .id(langMgr.refreshID)
             .environment(\.locale, langMgr.effectiveLocale)

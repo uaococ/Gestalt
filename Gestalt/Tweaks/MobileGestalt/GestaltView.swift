@@ -52,37 +52,77 @@ struct GestaltView: View {
     
     var body: some View {
         List {
-                Section {
-                    AppleIntelligenceCheckupCard(store: store, hasWriteAccess: hasWriteAccess)
+                if isWorseQueryPatchedOS() {
+                    Section {
+                        CompactAlert(
+                            title: LocalizationManager.isEnglish
+                                ? "worse_query Patched on This iOS Build"
+                                : "当前系统版本已封堵 worse_query 漏洞",
+                            symbol: "exclamationmark.octagon.fill",
+                            text: LocalizationManager.isEnglish
+                                ? "Apple patched worse_query in iOS 27.3 beta 2+ (and 26.7.3+). System/MobileGestalt writes are unavailable on this OS build. Highest supported version is iOS 27.3 beta 1, and iOS 27.2.1 is recommended."
+                                : "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
+                            color: .red
+                        )
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                    }
+                }
+
+                if isRunningInLiveContainer() {
+                    Section {
+                        CompactAlert(
+                            title: LocalizationManager.isEnglish
+                                ? "Running Inside LiveContainer"
+                                : "检测到当前运行在 LiveContainer 内",
+                            symbol: "shippingbox.circle.fill",
+                            text: LocalizationManager.isEnglish
+                                ? "Currently running inside LiveContainer: if container authorization fails, please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
+                                : "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
+                            color: .blue
+                        )
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                    }
                 }
 
                 Section {
-                    PlainToggle(L("更改地区"), isOn: store.mgRegionRestrictionsBinding())
+                    HStack {
+                        Text("本机型号")
+                            .font(.body)
+                        Spacer()
+                        Text(machineName())
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Text("型号名称")
+                            .font(.body)
+                        Spacer()
+                        Text(marketingModelName())
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Text("系统版本")
+                            .font(.body)
+                        Spacer()
+                        Text("iOS \(UIDevice.current.systemVersion)")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Section {
                     Picker("目标地区", selection: store.mgTargetRegionBinding()) {
                         ForEach(MGTargetRegion.allCases) { region in
                             Text(region.displayName).tag(region)
                         }
                     }
-                    HStack(spacing: 4) {
-                        Text("修改模式")
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                        Button {
-                            Alertinator.shared.alert(title: L("地区修改模式说明（以美国为例）"), body: MGMsg.regionModeInfo)
-                        } label: {
-                            Image(systemName: "info.circle")
-                                .frame(width: 24, height: 22)
-                        }
-                        .buttonStyle(.plain)
-                        Spacer()
-                        Picker("", selection: store.mgRegionUnlockModeBinding()) {
-                            Text("完整修改 \(store.targetRegionCode) + \(store.targetRegionSuffix)").tag(MGRegionUnlockMode.fullUS)
-                            Text("仅改地区代码 \(store.targetRegionCode)").tag(MGRegionUnlockMode.regionCodeOnly)
-                        }
-                        .labelsHidden()
-                    }
+                    PlainToggle(L("更改地区"), isOn: store.mgRegionCodeBinding())
+                    PlainToggle(L("更改销售地区和监管代码"), isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
-                        Text("修改结果")
+                        Text("更改结果")
                         Spacer()
                         Text(store.regionModifyResultText)
                             .font(.subheadline)
@@ -94,23 +134,45 @@ struct GestaltView: View {
                     let greenTeaReady = store.canModifyGreenTeaCache()
                     let wapiReady = store.canModifyWapiCache()
 
-                    PlainToggle(
-                        L("解除国行地区限制"),
-                        infoType: .infoBlack,
-                        infoTitle: L("解除国行地区限制说明"),
-                        infoMessage: MGMsg.chinaCacheUnlock,
-                        isOn: store.mgChinaRestrictionCacheBinding()
-                    )
-                    .disabled(!greenTeaReady)
+                    PlainToggle(L("解除国行eSIM限制"), isOn: store.mgChinaRestrictionCacheBinding())
+                        .disabled(!greenTeaReady)
 
-                    PlainToggle(
-                        L("无线局域网显示为Wi-Fi"),
-                        infoType: .infoBlack,
-                        infoTitle: L("无线局域网改 Wi-Fi 重要提示"),
-                        infoMessage: MGMsg.wapiToWifi,
-                        isOn: store.mgWapiWifiBinding()
-                    )
-                    .disabled(!wapiReady)
+                    PlainToggle(L("无线局域网显示为Wi-Fi"), isOn: store.mgWapiWifiBinding())
+                        .disabled(!wapiReady)
+                }
+
+                Section {
+                    Button("清除并重建缓存") {
+                        Alertinator.shared.alert(title: L("确定要彻底重建 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: L("确认重建"), action: {
+                            switch mgExecuteCleanCacheRebuild() {
+                            case .success:
+                                Alertinator.shared.alert(title: L("已准备缓存重建！"), body: MGMsg.mgResetComp, showCancel: false, actionLabel: L("退出并手动重启"), action: { exitinator() })
+                            case .failure(let err):
+                                Alertinator.shared.alert(title: L("重建缓存失败！"), body: err.localizedDescription)
+                            }
+                        })
+                    }
+                    .foregroundStyle(.black)
+                    .disabled(!hasWriteAccess && !weOnADebugBuild)
+                    Button("重新生成原始备份") {
+                        Alertinator.shared.alert(title: L("警告！"), body: MGMsg.mgResetSavWarn, actionLabel: L("确认覆盖"), action: {
+                            try? fm.removeItem(at: MGURL.savedGestaltURL)
+                            try? fm.removeItem(at: MGURL.savedGestaltSHA256URL)
+                            try? fm.removeItem(at: MGURL.systemVaultGestaltURL)
+                            try? fm.removeItem(at: MGURL.systemVaultSHA256URL)
+                            MGCacheDataCoordinator.shared.clearRecordedBaselines()
+                            GestaltStore.shared.needsGestaltReload = true
+                        })
+                    }
+                    .foregroundStyle(.black)
+                }
+
+                Section {
+                    Button("一键恢复") {
+                        promptGestaltFactoryRestore()
+                    }
+                    .foregroundStyle(.blue)
+                    .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
             }
             .navigationTitle("Gestalt")
@@ -348,7 +410,7 @@ struct GestaltView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     Alertinator.shared.alert(
                         title: L("首次备份异常状态提示"),
-                        body: L("\(dirtyWarn)\n\n当前系统状态已被保存为初始备份。若希望获取 100% 纯净基线，可在底栏「设置」里选择「清除并重建缓存」并重启，或在「设置」里导入你之前保存的备份。")
+                        body: L("\(dirtyWarn)\n\n当前系统状态已被保存为初始备份。若希望获取 100% 纯净基线，可在本页下方选择「清除并重建缓存」并重启。")
                     )
                 }
             }
@@ -409,7 +471,7 @@ struct GestaltView: View {
         } catch {
             print("(mg) failed to get mobilegestalt: \(error.localizedDescription)")
             Haptic.shared.play(.heavy)
-            Alertinator.shared.alert(title: L("读取 MobileGestalt 失败！"), body: L("当前无法正常加载配置文件，请返回上一页并检查日志。"), showCancel: false, actionLabel: L("返回"), action: { dismiss() })
+            Alertinator.shared.alert(title: L("读取 MobileGestalt 失败！"), body: L("当前无法正常加载配置文件，请检查日志。"), showCancel: false, actionLabel: L("返回"), action: { dismiss() })
         }
         
         return [:]
@@ -505,6 +567,49 @@ struct GestaltView: View {
         }
     }
 
+    private func promptGestaltFactoryRestore() {
+        Alertinator.shared.alert(
+            title: L("确认一键恢复本机参数？"),
+            body: MGMsg.revertConfirm,
+            actionLabel: L("确认恢复"),
+            action: {
+                switch mgExecuteFactoryRestore(alsoResetConfigAndKeypad: false) {
+                case .restoredSuccessfully(let details):
+                    Haptic.shared.play(.soft)
+                    GestaltStore.shared.needsGestaltReload = true
+                    Alertinator.shared.alert(
+                        title: L("已恢复并校验参数！"),
+                        body: details,
+                        actionLabel: L("立即注销"),
+                        action: { mgr.shouldRespring = true }
+                    )
+                case .blockedNeedsCleanRebuild(let title, let reason):
+                    Alertinator.shared.alert(
+                        title: title,
+                        body: reason,
+                        actionLabel: L("重建系统纯净缓存"),
+                        action: {
+                            switch mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: false) {
+                            case .success:
+                                Alertinator.shared.alert(
+                                    title: L("已准备缓存重建！"),
+                                    body: MGMsg.mgResetComp,
+                                    showCancel: false,
+                                    actionLabel: L("退出并手动重启"),
+                                    action: { exitinator() }
+                                )
+                            case .failure(let err):
+                                Alertinator.shared.alert(title: L("重建缓存失败！"), body: err.localizedDescription)
+                            }
+                        }
+                    )
+                case .failed(let reason):
+                    Alertinator.shared.alert(title: L("还原 MobileGestalt 失败！"), body: reason)
+                }
+            }
+        )
+    }
+
     private func mgCommit(_ mgDictToApply: NSMutableDictionary) {
         do {
             let cacheDataChanged = (mgBaselineDict["CacheData"] as? Data) != (mgDictToApply["CacheData"] as? Data)
@@ -518,7 +623,7 @@ struct GestaltView: View {
                 if autoRespring && !cacheDataChanged {
                     mgr.shouldRespring = true
                 } else {
-                    let needsRebootHint = store.isEnabled([MGKey.appIntell]) || store.mgRegionRestrictionsBinding().wrappedValue
+                    let needsRebootHint = store.isEnabled([MGKey.appIntell]) || store.hasRegionChanges
                     var extraHint = ""
                     if cacheDataChanged {
                         extraHint = L("\n\n⚠️ 本次修改了底层二进制缓存（国行底层限制 / Wi-Fi 显示 / 影像与健康硬件槽位），仅注销无法完全刷新系统守护进程，请务必【手动重启一次手机】使其生效！")
@@ -544,5 +649,5 @@ struct GestaltView: View {
 }
 
 #Preview {
-    ContentView()
+    GestaltView()
 }

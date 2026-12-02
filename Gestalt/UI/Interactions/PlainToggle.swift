@@ -7,28 +7,18 @@
 
 import SwiftUI
 
-enum ToggleInfoType: Codable {
-    case none, info, warning, infoBlack
-}
-
 struct PlainToggle: View {
     var text: String
     var subtitle: String
     var icon: String
-    var infoType: ToggleInfoType
-    var infoTitle: String
-    var infoMessage: String
     var minVrs: Double
     var maxVrs: Double
     @Binding var isOn: Bool
     
-    public init(_ text: String, subtitle: String = "", icon: String = "", infoType: ToggleInfoType = .none, infoTitle: String = "提示说明", infoMessage: String = "", minVrs: Double = 0.0, maxVrs: Double = 100.0, isOn: Binding<Bool>) {
+    public init(_ text: String, subtitle: String = "", icon: String = "", minVrs: Double = 0.0, maxVrs: Double = 100.0, isOn: Binding<Bool>) {
         self.text = text
         self.subtitle = subtitle
         self.icon = icon
-        self.infoType = infoType
-        self.infoTitle = infoTitle
-        self.infoMessage = infoMessage
         self._isOn = isOn
         self.minVrs = minVrs
         self.maxVrs = maxVrs
@@ -47,20 +37,10 @@ struct PlainToggle: View {
                         if !subtitle.isEmpty {
                             Text(subtitle.loc)
                                 .font(.caption)
-                                .foregroundStyle(infoType == .warning ? Color.blue : Color.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if infoType != .none {
-                        Button(action: {
-                            Alertinator.shared.alert(title: infoTitle, body: infoMessage)
-                        }) {
-                            Image(systemName: infoType == .warning ? "exclamationmark.triangle" : "info.circle")
-                                .foregroundStyle(infoType == .warning ? Color.blue : (infoType == .infoBlack ? Color.black : Color.accentColor))
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.trailing, 6)
-                    }
                 }
             }
             .tint(.blue)
