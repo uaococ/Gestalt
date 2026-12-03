@@ -101,15 +101,22 @@ struct GestaltView: View {
                 }
 
                 Section {
-                    Picker("目标地区", selection: store.mgTargetRegionBinding()) {
-                        ForEach(MGTargetRegion.allCases) { region in
-                            Text(region.displayName).tag(region)
-                        }
-                    }
-                    PlainToggle(L("更改地区"), isOn: store.mgRegionCodeBinding())
-                    PlainToggle(L("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
-                        Text("更改结果展示")
+                        Text("选择目标地区")
+                        Spacer()
+                        Picker(selection: store.mgTargetRegionBinding(), label: Text(store.preferredTargetRegion.displayName)) {
+                            ForEach(MGTargetRegion.allCases) { region in
+                                Text(region.displayName).tag(region)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .labelsHidden()
+                        .fixedSize()
+                    }
+                    PlainToggle(L("更改地区代码"), isOn: store.mgRegionCodeBinding())
+                    PlainToggle(L("更改销售地区代码"), isOn: store.mgSalesRegionAndRegModelBinding())
+                    HStack {
+                        Text("当前地区代码展示")
                         Spacer()
                         Text(store.regionModifyResultText)
                             .font(.subheadline)
@@ -121,7 +128,7 @@ struct GestaltView: View {
                     let greenTeaReady = store.canModifyGreenTeaCache()
                     let wapiReady = store.canModifyWapiCache()
 
-                    PlainToggle(L("解除国行eSIM限制"), isOn: store.mgChinaRestrictionCacheBinding())
+                    PlainToggle(L("解除国行设备eSIM限制"), isOn: store.mgChinaRestrictionCacheBinding())
                         .disabled(!greenTeaReady)
 
                     PlainToggle(L("无线局域网显示为Wi-Fi"), isOn: store.mgWapiWifiBinding())

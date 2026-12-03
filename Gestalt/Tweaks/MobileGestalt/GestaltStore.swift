@@ -197,7 +197,7 @@ final class GestaltStore: ObservableObject {
         return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
     }
 
-    /// “更改结果展示”行显示：按两个开关的暂存结果拼 代码·后缀·监管型号
+    /// “当前地区代码展示”行显示：按两个开关的暂存结果拼 代码·后缀·监管型号
     var regionModifyResultText: String {
         let prodType = originalHardwareProductType()
         // 地区代码：暂存值优先，否则按原机值（含国行 CH 修正）
@@ -303,7 +303,7 @@ final class GestaltStore: ObservableObject {
         }
         return true
     }
-    /// “更改地区”开关：只负责地区代码。开 = 改成目标地区代码；关 = 恢复备份的地区代码。
+    /// “更改地区代码”开关：只负责地区代码。开 = 改成目标地区代码；关 = 恢复备份的地区代码。
     func mgRegionCodeBinding() -> Binding<Bool> {
         return Binding<Bool>(
             get: { self.isRegionCodeStaged },
