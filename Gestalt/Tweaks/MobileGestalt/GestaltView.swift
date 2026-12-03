@@ -111,7 +111,7 @@ struct GestaltView: View {
                         }
                         .pickerStyle(.menu)
                         .labelsHidden()
-                        .fixedSize()
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                     PlainToggle(L("更改地区代码"), isOn: store.mgRegionCodeBinding())
                     PlainToggle(L("更改销售地区代码"), isOn: store.mgSalesRegionAndRegModelBinding())
