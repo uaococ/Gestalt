@@ -102,7 +102,7 @@ struct GestaltView: View {
 
                 Section {
                     HStack {
-                        Text("选择目标地区")
+                        Text("选择更改地区")
                         Spacer()
                         Picker(selection: store.mgTargetRegionBinding(), label: Text(store.preferredTargetRegion.displayName)) {
                             ForEach(MGTargetRegion.allCases) { region in
@@ -118,9 +118,18 @@ struct GestaltView: View {
                     HStack {
                         Text("当前地区代码展示")
                         Spacer()
-                        Text(store.regionModifyResultText)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                        let segments = store.regionModifyResultSegments
+                        HStack(spacing: 0) {
+                            ForEach(0..<segments.count, id: \.self) { index in
+                                if index > 0 {
+                                    Text("·")
+                                        .foregroundStyle(.secondary)
+                                }
+                                Text(segments[index].text)
+                                    .foregroundStyle(segments[index].isChanged ? .blue : .secondary)
+                            }
+                        }
+                        .font(.subheadline)
                     }
                 }
 

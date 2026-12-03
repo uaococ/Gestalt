@@ -197,51 +197,61 @@ final class GestaltStore: ObservableObject {
         return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
     }
 
-    /// “当前地区代码展示”行显示：按两个开关的暂存结果拼 代码·后缀·监管型号
-    var regionModifyResultText: String {
+    /// “当前地区代码展示”行三段：每段 = (显示文字，是否与原始备份不同)。不同 → 蓝色，相同 → 灰色。
+    /// 按两个开关的暂存结果实时计算，未点“应用”也会变。
+    var regionModifyResultSegments: [(text: String, isChanged: Bool)] {
         let prodType = originalHardwareProductType()
-        // 地区代码：暂存值优先，否则按原机值（含国行 CH 修正）
-        let code: String
-        if let staged = self.cacheExtra[MGKey.regionCode] as? String, !staged.isEmpty {
-            code = staged
-        } else if let ogCode = originalCacheExtraValue(forKey: MGKey.regionCode) as? String, !ogCode.isEmpty {
-            code = (ogCode == "LL" && isConfirmedChinaHardwareFromCacheData()) ? "CH" : ogCode
-        } else if isConfirmedChinaHardwareFromCacheData() {
-            code = "CH"
-        } else {
-            code = "原机值"
-        }
-        // 销售地区后缀：暂存值优先，否则按原机值（含国行 CH/A 修正）
-        let suffix: String
-        if let staged = self.cacheExtra[MGKey.regionSysconfig] as? String, !staged.isEmpty {
-            suffix = staged
-        } else if let ogSys = originalCacheExtraValue(forKey: MGKey.regionSysconfig) as? String, !ogSys.isEmpty {
-            suffix = (ogSys == "LL/A" && isConfirmedChinaHardwareFromCacheData()) ? "CH/A" : ogSys
-        } else if isConfirmedChinaHardwareFromCacheData() {
-            suffix = "CH/A"
-        } else {
-            suffix = "原机值"
-        }
-        // 监管型号：暂存值优先，否则按原机值（含国行型号修正）
-        let model: String
-        if let staged = self.cacheExtra[MGKey.regModelNumber] as? String, !staged.isEmpty {
-            model = staged
-        } else if let ogReg = originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String, !ogReg.isEmpty {
-            if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ""),
-               ogReg == usModel,
-               isConfirmedChinaHardwareFromCacheData(),
-               let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
-                model = cnModel
+        // 地区代码：备份值 = 原始备份（含国行 CH 修正）；显示值 = 暂存值优先，否则备份值
+        let backupCode: String = {
+            if let ogCode = originalCacheExtraValue(forKey: MGKey.regionCode) as? String, !ogCode.isEmpty {
+                return (ogCode == "LL" && isConfirmedChinaHardwareFromCacheData()) ? "CH" : ogCode
+            } else if isConfirmedChinaHardwareFromCacheData() {
+                return "CH"
             } else {
-                model = ogReg
+                return "原机值"
             }
-        } else if isConfirmedChinaHardwareFromCacheData(),
-                  let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
-            model = cnModel
-        } else {
-            model = "原机值"
-        }
-        return "\(code)·\(suffix)·\(model)"
+        }()
+        let code: String = {
+            if let staged = self.cacheExtra[MGKey.regionCode] as? String, !staged.isEmpty { return staged }
+            return backupCode
+        }()
+        // 销售地区后缀：备份值 = 原始备份（含国行 CH/A 修正）
+        let backupSuffix: String = {
+            if let ogSys = originalCacheExtraValue(forKey: MGKey.regionSysconfig) as? String, !ogSys.isEmpty {
+                return (ogSys == "LL/A" && isConfirmedChinaHardwareFromCacheData()) ? "CH/A" : ogSys
+            } else if isConfirmedChinaHardwareFromCacheData() {
+                return "CH/A"
+            } else {
+                return "原机值"
+            }
+        }()
+        let suffix: String = {
+            if let staged = self.cacheExtra[MGKey.regionSysconfig] as? String, !staged.isEmpty { return staged }
+            return backupSuffix
+        }()
+        // 监管型号：备份值 = 原始备份（含国行型号修正）
+        let backupModel: String = {
+            if let ogReg = originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String, !ogReg.isEmpty {
+                if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ""),
+                   ogReg == usModel,
+                   isConfirmedChinaHardwareFromCacheData(),
+                   let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                    return cnModel
+                } else {
+                    return ogReg
+                }
+            } else if isConfirmedChinaHardwareFromCacheData(),
+                      let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                return cnModel
+            } else {
+                return "原机值"
+            }
+        }()
+        let model: String = {
+            if let staged = self.cacheExtra[MGKey.regModelNumber] as? String, !staged.isEmpty { return staged }
+            return backupModel
+        }()
+        return [(code, code != backupCode), (suffix, suffix != backupSuffix), (model, model != backupModel)]
     }
 
     func isConfirmedChinaHardwareFromCacheData() -> Bool {
