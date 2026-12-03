@@ -28,6 +28,7 @@ struct GestaltView: View {
     @State private var hasLoadedInitialData = false
     @State private var hasPromptedBuildMismatch = false
     @State private var hasWriteAccess = false
+    @State private var isShowingRegionMenu = false
 
     // “应用”按钮只在页面配置与磁盘缓存不一致时显示：把候选字典与加载时的基线做 diff；
     // 开关打开又关回原样时 diff 为空，按钮自动隐藏。
@@ -104,21 +105,48 @@ struct GestaltView: View {
                     HStack {
                         Text("选择更改地区")
                         Spacer()
-                        Picker(selection: store.mgTargetRegionBinding(), label: Text(store.preferredTargetRegion.displayName)) {
-                            ForEach(MGTargetRegion.allCases) { region in
-                                Text(region.displayName).tag(region)
+                        Button {
+                            isShowingRegionMenu = true
+                        } label: {
+                            HStack(spacing: 2) {
+                                Text(store.preferredTargetRegion.displayName)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption)
                             }
+                            .foregroundStyle(.blue)
                         }
-                        .pickerStyle(.menu)
-                        .labelsHidden()
-                        .fixedSize(horizontal: true, vertical: false)
                         // 与开关同高(31pt)，行高与其他行一致
                         .frame(height: 31)
+                        .popover(isPresented: $isShowingRegionMenu) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                ForEach(MGTargetRegion.allCases) { region in
+                                    Button {
+                                        store.mgTargetRegionBinding().wrappedValue = region
+                                        isShowingRegionMenu = false
+                                    } label: {
+                                        HStack(spacing: 8) {
+                                            Image(systemName: "checkmark")
+                                                .frame(width: 20)
+                                                .opacity(region == store.preferredTargetRegion ? 1 : 0)
+                                            Text(region.displayName)
+                                            Spacer()
+                                        }
+                                        .padding(.vertical, 10)
+                                        .padding(.horizontal, 16)
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                            .fixedSize()
+                            .padding(.vertical, 6)
+                            .presentationCompactAdaptation(.popover)
+                        }
                     }
                     PlainToggle(L("更改地区代码"), isOn: store.mgRegionCodeBinding())
-                    PlainToggle(L("更改销售地区代码"), isOn: store.mgSalesRegionAndRegModelBinding())
+                    PlainToggle(L("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
-                        Text("当前地区代码展示")
+                        Text("地区代码展示")
                         Spacer()
                         let segments = store.regionModifyResultSegments
                         HStack(spacing: 0) {
@@ -175,6 +203,7 @@ struct GestaltView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Text("一键恢复原始配置")
+                            Spacer()
                             Text("已双重安全备份")
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 8)
@@ -184,7 +213,6 @@ struct GestaltView: View {
                                         .fill(Color.blue.opacity(0.18))
                                 )
                                 .foregroundStyle(Color.blue)
-                            Spacer()
                         }
                     }
                     .foregroundStyle(.black)

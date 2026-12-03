@@ -197,7 +197,7 @@ final class GestaltStore: ObservableObject {
         return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
     }
 
-    /// “当前地区代码展示”行三段：每段 = (显示文字，是否与原始备份不同)。不同 → 蓝色，相同 → 灰色。
+    /// “地区代码展示”行三段：每段 = (显示文字，是否与原始备份不同)。不同 → 蓝色，相同 → 灰色。
     /// 按两个开关的暂存结果实时计算，未点“应用”也会变。
     var regionModifyResultSegments: [(text: String, isChanged: Bool)] {
         let prodType = originalHardwareProductType()
