@@ -112,6 +112,8 @@ struct GestaltView: View {
                         .pickerStyle(.menu)
                         .labelsHidden()
                         .fixedSize(horizontal: true, vertical: false)
+                        // 与开关同高(31pt)，行高与其他行一致
+                        .frame(height: 31)
                     }
                     PlainToggle(L("更改地区代码"), isOn: store.mgRegionCodeBinding())
                     PlainToggle(L("更改销售地区代码"), isOn: store.mgSalesRegionAndRegModelBinding())
