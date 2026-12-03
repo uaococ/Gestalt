@@ -144,7 +144,7 @@ struct GestaltView: View {
                         }
                         // 与开关同高(31pt)，行高与其他行一致
                         .frame(height: 31)
-                        .popover(isPresented: $isShowingRegionMenu, attachmentAnchor: .point(.bottom), arrowEdge: .top) {
+                        .popover(isPresented: $isShowingRegionMenu, attachmentAnchor: .point(.bottomLeading), arrowEdge: .top) {
                             regionMenuPopup
                                 .presentationCompactAdaptation(.popover)
                         }
