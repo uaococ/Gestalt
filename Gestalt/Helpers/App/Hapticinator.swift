@@ -18,10 +18,4 @@ public class Haptic: ObservableObject {
             UIImpactFeedbackGenerator(style: feedbackStyle).impactOccurred(intensity: intensity)
         }
     }
-    
-    public func notify(_ feedbackType: UINotificationFeedbackGenerator.FeedbackType) {
-        Task { @MainActor in
-            UINotificationFeedbackGenerator().notificationOccurred(feedbackType)
-        }
     }
-}

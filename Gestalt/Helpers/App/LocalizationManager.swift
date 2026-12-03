@@ -62,7 +62,6 @@ private final class LocalizationBundleState: @unchecked Sendable {
 
 public final class LocalizationManager: ObservableObject {
     public static let shared = LocalizationManager()
-    nonisolated public static let defaultsKey = "appLanguageMode"
 
     @Published public private(set) var refreshID = UUID()
 

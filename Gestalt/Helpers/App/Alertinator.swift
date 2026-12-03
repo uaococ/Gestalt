@@ -12,7 +12,6 @@ import UIKit
 public class Alertinator {
     public static let shared = Alertinator()
     
-    var alertController: UIAlertController?
     private var pendingAlerts: [UIAlertController] = []
     private var isDraining = false
     
@@ -37,30 +36,16 @@ public class Alertinator {
                 self.scheduleNextDrain()
             }
             alert.addAction(confirmAction)
-            // iOS 26+ 把首选按钮画成蓝色底白字（公开接口，不是上次会崩的 KVC 偏方）
-            alert.preferredAction = confirmAction
             if showCancel {
-                alert.addAction(.init(title: L("取消"), style: .cancel) { _ in
+                let cancelAction = UIAlertAction(title: L("取消"), style: .cancel) { _ in
                     self.scheduleNextDrain()
-                })
+                }
+                alert.addAction(cancelAction)
+                // 取消做首选按钮：蓝底白字；确认恢复原来的颜色
+                alert.preferredAction = cancelAction
             }
             alert.view.tintColor = UIColor(named: "AccentColor")
             self.enqueue(alert)
-        }
-    }
-
-    @MainActor
-    public func runWhenPresentationIdle(_ block: @escaping @MainActor () -> Void) {
-        Task { @MainActor in
-            for _ in 0..<30 {
-                if let host = Self.resolveActivePresenter(),
-                   !Self.isControllerBusy(host) {
-                    block()
-                    return
-                }
-                try? await Task.sleep(nanoseconds: 80_000_000)
-            }
-            block()
         }
     }
 
@@ -90,7 +75,6 @@ public class Alertinator {
                     if let topController = Self.resolveActivePresenter(),
                        !Self.isControllerBusy(topController),
                        !(topController is UIAlertController) {
-                        self.alertController = nextAlert
                         topController.present(nextAlert, animated: true)
                         pendingAlerts.removeFirst()
                         presented = true

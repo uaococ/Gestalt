@@ -133,14 +133,6 @@ struct MGCacheDataLayout: Codable, Equatable, Sendable {
         modelPruningKey
     ]
 
-    static let mediaHealthSlotKeys: Set<String> = [
-        audioMixKey,
-        spatialAudioRecKey,
-        spatialFaceTimeAudioKey,
-        responsiveShutterKey,
-        hypertensionNotifKey
-    ]
-
     let uuid: String
     let slotCount: Int
     let greenTeaIndex: Int
@@ -158,10 +150,6 @@ struct MGCacheDataLayout: Codable, Equatable, Sendable {
         if key == Self.notGreenTeaKey { return notGreenTeaIndex }
         if key == Self.wapiKey { return wapiIndex }
         return featureSlotIndices[key]
-    }
-
-    func valueOffset(forKey key: String) -> Int? {
-        return slotIndex(forKey: key).map { $0 * 8 }
     }
 
     func validityOffset(for slotIndex: Int) -> Int {

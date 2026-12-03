@@ -1,23 +1,6 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
-    "\n\n附加恢复项：%@。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\n\nAdditional restored items: %@."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\n\n附加恢复项：%@。"
-          }
-        }
-      }
-    },
     "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。": {
       "extractionState": "manual",
       "localizations": {
@@ -48,91 +31,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "(csstore) 候选文件无法读取或解析失败: %@"
-          }
-        }
-      }
-    },
-    "(fs) pathleak 枚举完成，共找到 %lld 个容器路径": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) pathleak enumeration finished: found %lld container paths"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) pathleak 枚举完成，共找到 %lld 个容器路径"
-          }
-        }
-      }
-    },
-    "(fs) 动态探测本机当前最大 Inode 基线: %llu": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) Dynamically probed local max Inode baseline: %llu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) 动态探测本机当前最大 Inode 基线: %llu"
-          }
-        }
-      }
-    },
-    "(fs) 已通过 CSStore2 极速映射获取 %@ 下 %lld 个容器路径": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) CSStore2 fast-mapped %@: %lld container paths"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) 已通过 CSStore2 极速映射获取 %@ 下 %lld 个容器路径"
-          }
-        }
-      }
-    },
-    "(fs) 正在通过多线程 pathleak 枚举目录: %@ (扫描上限: %llu, 本机最大 Inode: %llu)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) Enumerating directory via multi-threaded pathleak: %@ (scan cap: %llu, local max Inode: %llu)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) 正在通过多线程 pathleak 枚举目录: %@ (扫描上限: %llu, 本机最大 Inode: %llu)"
-          }
-        }
-      }
-    },
-    "(fs) 获取动态 Inode 基线失败，回退至预设上限: %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) Failed to probe dynamic Inode baseline; falling back to preset cap: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(fs) 获取动态 Inode 基线失败，回退至预设上限: %@"
           }
         }
       }
@@ -375,23 +273,6 @@
         }
       }
     },
-    "Apple 音乐": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Music"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 音乐"
-          }
-        }
-      }
-    },
     "BasebandRegionSKU（基带射频参数，篡改可致基带死锁）": {
       "extractionState": "manual",
       "localizations": {
@@ -494,23 +375,6 @@
         }
       }
     },
-    "FaceTime 通话": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FaceTime"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FaceTime 通话"
-          }
-        }
-      }
-    },
     "MobileGestalt 文件缺少 CacheUUID 字段，拒绝修改。": {
       "extractionState": "manual",
       "localizations": {
@@ -579,23 +443,6 @@
         }
       }
     },
-    "QQ音乐": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QQ Music"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QQ音乐"
-          }
-        }
-      }
-    },
     "RegionInfo（iOS 27 非缓存键，注入将触发开机缓存重置）": {
       "extractionState": "manual",
       "localizations": {
@@ -626,23 +473,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "RegionalBehaviorChinaBrick（非缓存硬件键，注入将触发开机重置）"
-          }
-        }
-      }
-    },
-    "Safari 浏览器": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Safari"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Safari 浏览器"
           }
         }
       }
@@ -2245,23 +2075,6 @@
         }
       }
     },
-    "京东": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "JD.com"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "京东"
-          }
-        }
-      }
-    },
     "保存": {
       "extractionState": "manual",
       "localizations": {
@@ -2275,23 +2088,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "保存"
-          }
-        }
-      }
-    },
-    "信息": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Messages"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "信息"
           }
         }
       }
@@ -2343,40 +2139,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "健康高血压趋势评估 (HypertensionNotifications)"
-          }
-        }
-      }
-    },
-    "健身": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fitness"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "健身"
-          }
-        }
-      }
-    },
-    "元气骑士": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soul Knight"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "元气骑士"
           }
         }
       }
@@ -2653,23 +2415,6 @@
         }
       }
     },
-    "刷新": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refresh"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷新"
-          }
-        }
-      }
-    },
     "功能槽位 %lld (%@) 未通过 8 字节布尔有效性校验，已拒绝修改！": {
       "extractionState": "manual",
       "localizations": {
@@ -2806,40 +2551,6 @@
         }
       }
     },
-    "原神": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Genshin Impact"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原神"
-          }
-        }
-      }
-    },
-    "原神 (国际服)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Genshin Impact (Global)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原神 (国际服)"
-          }
-        }
-      }
-    },
     "取消": {
       "extractionState": "manual",
       "localizations": {
@@ -2908,57 +2619,6 @@
         }
       }
     },
-    "听觉": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hearing"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "听觉"
-          }
-        }
-      }
-    },
-    "和平精英": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Game for Peace"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "和平精英"
-          }
-        }
-      }
-    },
-    "哔哩哔哩": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bilibili"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "哔哩哔哩"
-          }
-        }
-      }
-    },
     "回滚文件失败 (errno=%d)": {
       "extractionState": "manual",
       "localizations": {
@@ -2972,40 +2632,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "回滚文件失败 (errno=%d)"
-          }
-        }
-      }
-    },
-    "图乐园": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image Playground"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "图乐园"
-          }
-        }
-      }
-    },
-    "图书": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Books"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "图书"
           }
         }
       }
@@ -3044,23 +2670,6 @@
         }
       }
     },
-    "地图": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maps"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地图"
-          }
-        }
-      }
-    },
     "备份文件 SHA-256 完整性摘要校验未通过（预期 %@...，实际 %@...），可能已被篡改或损坏！": {
       "extractionState": "manual",
       "localizations": {
@@ -3091,23 +2700,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "备份文件结构已损坏：%@"
-          }
-        }
-      }
-    },
-    "备忘录": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "备忘录"
           }
         }
       }
@@ -3214,23 +2806,6 @@
         }
       }
     },
-    "天气": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weather"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天气"
-          }
-        }
-      }
-    },
     "字符串 (String)": {
       "extractionState": "manual",
       "localizations": {
@@ -3282,40 +2857,6 @@
         }
       }
     },
-    "家庭": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "家庭"
-          }
-        }
-      }
-    },
-    "密码": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passwords"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "密码"
-          }
-        }
-      }
-    },
     "小": {
       "extractionState": "manual",
       "localizations": {
@@ -3329,40 +2870,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "小"
-          }
-        }
-      }
-    },
-    "小丑牌 (Balatro)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Balatro"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小丑牌 (Balatro)"
-          }
-        }
-      }
-    },
-    "小红书": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xiaohongshu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "小红书"
           }
         }
       }
@@ -3397,23 +2904,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "屏幕子类型 (Subtype)"
-          }
-        }
-      }
-    },
-    "崩坏：星穹铁道": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Honkai: Star Rail"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "崩坏：星穹铁道"
           }
         }
       }
@@ -3520,23 +3010,6 @@
         }
       }
     },
-    "已清除锁屏文字/资产铭牌与伪监管残留": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cleared Lock Screen Text / Asset Tag & Fake Supervision Remnants"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已清除锁屏文字/资产铭牌与伪监管残留"
-          }
-        }
-      }
-    },
     "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。": {
       "extractionState": "manual",
       "localizations": {
@@ -3584,23 +3057,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。"
-          }
-        }
-      }
-    },
-    "已重置自定义拨号键盘缓存": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custom Dialer Keypad Cache Reset"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已重置自定义拨号键盘缓存"
           }
         }
       }
@@ -3792,23 +3248,6 @@
         }
       }
     },
-    "当前状态：未命中 CSStore2（已自动回退至 pathleak 遍历）": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current Status: CSStore2 Miss (Automatically fell back to pathleak traversal)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前状态：未命中 CSStore2（已自动回退至 pathleak 遍历）"
-          }
-        }
-      }
-    },
     "当前系统库未能唯一解析 wapi 槽位偏移。": {
       "extractionState": "manual",
       "localizations": {
@@ -3928,74 +3367,6 @@
         }
       }
     },
-    "微信": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WeChat"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "微信"
-          }
-        }
-      }
-    },
-    "微博": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weibo"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "微博"
-          }
-        }
-      }
-    },
-    "快捷指令": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shortcuts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷指令"
-          }
-        }
-      }
-    },
-    "我的世界 (Minecraft)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minecraft"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我的世界 (Minecraft)"
-          }
-        }
-      }
-    },
     "手写体合成底层槽位 (Handwriting Synthesis)": {
       "extractionState": "manual",
       "localizations": {
@@ -4009,23 +3380,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "手写体合成底层槽位 (Handwriting Synthesis)"
-          }
-        }
-      }
-    },
-    "手记": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "手记"
           }
         }
       }
@@ -4064,23 +3418,6 @@
         }
       }
     },
-    "抖音": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Douyin"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "抖音"
-          }
-        }
-      }
-    },
     "拒绝导入：该备份的 CacheData 字节长度 (%lld) 与当前系统 (%lld) 不一致！": {
       "extractionState": "manual",
       "localizations": {
@@ -4111,23 +3448,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "拒绝导入：该备份系统版本 (%@) 与当前系统 (%@) 不一致！"
-          }
-        }
-      }
-    },
-    "指南针": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compass"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "指南针"
           }
         }
       }
@@ -4200,40 +3520,6 @@
         }
       }
     },
-    "提醒事项": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reminders"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提醒事项"
-          }
-        }
-      }
-    },
-    "播客": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podcasts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "播客"
-          }
-        }
-      }
-    },
     "操作": {
       "extractionState": "manual",
       "localizations": {
@@ -4281,40 +3567,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "操作按钮底层槽位 (RingerButton)"
-          }
-        }
-      }
-    },
-    "支付宝": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alipay"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支付宝"
-          }
-        }
-      }
-    },
-    "放大器": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Magnifier"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放大器"
           }
         }
       }
@@ -4523,40 +3775,6 @@
         }
       }
     },
-    "无边记": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freeform"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无边记"
-          }
-        }
-      }
-    },
-    "日历": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calendar"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日历"
-          }
-        }
-      }
-    },
     "日期": {
       "extractionState": "manual",
       "localizations": {
@@ -4570,57 +3788,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "日期"
-          }
-        }
-      }
-    },
-    "时钟": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clock"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "时钟"
-          }
-        }
-      }
-    },
-    "明日方舟": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arknights"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明日方舟"
-          }
-        }
-      }
-    },
-    "星露谷物语": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stardew Valley"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "星露谷物语"
           }
         }
       }
@@ -4740,23 +3907,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "机型标识符 (ProductType)"
-          }
-        }
-      }
-    },
-    "查找": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find My"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查找"
           }
         }
       }
@@ -4914,40 +4064,6 @@
         }
       }
     },
-    "植物大战僵尸 2": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plants vs. Zombies 2"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "植物大战僵尸 2"
-          }
-        }
-      }
-    },
-    "槽位 #%d (0x%04X)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slot #%d (0x%04X)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "槽位 #%d (0x%04X)"
-          }
-        }
-      }
-    },
     "槽位 %lld（有效位偏移 0x%@）未被系统标记为有效 (validity != 1)，拒绝修改！": {
       "extractionState": "manual",
       "localizations": {
@@ -4999,40 +4115,6 @@
         }
       }
     },
-    "泰拉瑞亚": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terraria"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "泰拉瑞亚"
-          }
-        }
-      }
-    },
-    "测距仪": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Measure"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测距仪"
-          }
-        }
-      }
-    },
     "液态玻璃低功耗槽位 (LiquidGlassLowPower)": {
       "extractionState": "manual",
       "localizations": {
@@ -5063,23 +4145,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "液态玻璃低功耗渲染"
-          }
-        }
-      }
-    },
-    "淘宝": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taobao"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "淘宝"
           }
         }
       }
@@ -5169,23 +4234,6 @@
         }
       }
     },
-    "照片": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "照片"
-          }
-        }
-      }
-    },
     "物理闪存同步 F_FULLFSYNC 失败 (errno=%d)": {
       "extractionState": "manual",
       "localizations": {
@@ -5199,74 +4247,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "物理闪存同步 F_FULLFSYNC 失败 (errno=%d)"
-          }
-        }
-      }
-    },
-    "状态：✅ 已激活 CSStore2 (%@) 极速映射\n应用容器：%lld 个 · 扩展插件：%lld 个 · AppGroup：%lld 个": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Status: ✅ CSStore2 (%@) fast mapping active\nApp Containers: %lld · App Extensions: %lld · App Groups: %lld"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "状态：✅ 已激活 CSStore2 (%@) 极速映射\n应用容器：%lld 个 · 扩展插件：%lld 个 · AppGroup：%lld 个"
-          }
-        }
-      }
-    },
-    "王者荣耀": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Honor of Kings"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "王者荣耀"
-          }
-        }
-      }
-    },
-    "电话": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phone"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "电话"
-          }
-        }
-      }
-    },
-    "百度": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baidu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "百度"
           }
         }
       }
@@ -5437,23 +4417,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "相机控制按键底层槽位 (CameraButton)"
-          }
-        }
-      }
-    },
-    "知乎": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zhihu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "知乎"
           }
         }
       }
@@ -5747,23 +4710,6 @@
         }
       }
     },
-    "绝区零": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zenless Zone Zero"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "绝区零"
-          }
-        }
-      }
-    },
     "缓存数据校验未通过，已拒绝修改！": {
       "extractionState": "manual",
       "localizations": {
@@ -5849,40 +4795,6 @@
         }
       }
     },
-    "网易云音乐": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NetEase Cloud Music"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "网易云音乐"
-          }
-        }
-      }
-    },
-    "美团": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meituan"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "美团"
-          }
-        }
-      }
-    },
     "翻译": {
       "extractionState": "manual",
       "localizations": {
@@ -5896,23 +4808,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "翻译"
-          }
-        }
-      }
-    },
-    "股市": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stocks"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "股市"
           }
         }
       }
@@ -6070,23 +4965,6 @@
         }
       }
     },
-    "计算器": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculator"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "计算器"
-          }
-        }
-      }
-    },
     "设备产品名称": {
       "extractionState": "manual",
       "localizations": {
@@ -6185,23 +5063,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "该路径似乎仍无法被当前应用沙盒正常读取"
-          }
-        }
-      }
-    },
-    "语音备忘录": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice Memos"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音备忘录"
           }
         }
       }
@@ -6393,40 +5254,6 @@
         }
       }
     },
-    "通讯录": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contacts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通讯录"
-          }
-        }
-      }
-    },
-    "邮件": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mail"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "邮件"
-          }
-        }
-      }
-    },
     "重建系统纯净缓存": {
       "extractionState": "manual",
       "localizations": {
@@ -6512,40 +5339,6 @@
         }
       }
     },
-    "金铲铲之战": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Battle of Golden Spatula"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "金铲铲之战"
-          }
-        }
-      }
-    },
-    "钱包": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wallet"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "钱包"
-          }
-        }
-      }
-    },
     "销售地区 (RegionInfo)": {
       "extractionState": "manual",
       "localizations": {
@@ -6559,23 +5352,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "销售地区 (RegionInfo)"
-          }
-        }
-      }
-    },
-    "锁屏墙纸 (PosterBoard)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lock Screen Wallpapers (PosterBoard)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "锁屏墙纸 (PosterBoard)"
           }
         }
       }
@@ -6665,23 +5441,6 @@
         }
       }
     },
-    "高德地图": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amap"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高德地图"
-          }
-        }
-      }
-    },
     "高级设置": {
       "extractionState": "manual",
       "localizations": {
@@ -6750,87 +5509,19 @@
         }
       }
     },
-    "中国移动": {
+    "如果注销后没有生效，请手动重启！": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "China Mobile"
+            "value": "If it still doesn't take effect after logging out, please restart your phone manually!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "中国移动"
-          }
-        }
-      }
-    },
-    "携程旅行": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trip.com / Ctrip"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "携程旅行"
-          }
-        }
-      }
-    },
-    "腾讯视频": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tencent Video"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "腾讯视频"
-          }
-        }
-      }
-    },
-    "番茄小说": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fanqie Novel"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "番茄小说"
-          }
-        }
-      }
-    },
-    "大众点评": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dianping"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大众点评"
+            "value": "如果注销后没有生效，请手动重启！"
           }
         }
       }

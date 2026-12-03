@@ -23,8 +23,6 @@ enum MGMsg {
     static var mgReset: String { L("重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。") }
     
     // info
-    static var advAppleIntell: String { L("【防呆护栏警告】真机（iPhone 15 Pro Max · iPhone16,2 与 iPhone 18 Pro Max · iPhone19,7）底层探针交叉核验确认：iOS 27 音频智能 (rb2tKZxlj0Gm2tBmUQSLqQ，槽位 #178) 在 iPhone / iPad 设备树中默认均为 false（0x00），而个人实时翻译 (M1n2sAqf33NAOgZRGxQYBA，槽位 #266) 在所有原生支持 Apple 智能的 iPhone（iPhone 15 Pro 及以上机型）上已自动开启为 true（0x01）。\n\n⚠️ 在 iPhone / iPad 上强行开启非原生的 Audio Intelligence (#178)，或误将原生 AI 机型的 Personal Translator (#266) 设为 false，均会导致系统 GenerativeModels / ModelCatalog 管线校验瞬间断路——直接造成照片【高质量消除、扩图、重构】与【相机 Siri】0 秒瞬间报错！\n\n常规通话录音、语音备忘录转写与系统翻译均由主 AI 开关完整支持。安全护栏已自动校准本机基线（原生 AI 机型锁定 #266=true、#178=false）；若此前受旧版本影响出现槽位偏差，关闭此开关并应用冷重启即可彻底恢复。") }
-    static var expSiriHubInfo: String { L("【防呆护栏警告】真机实测表明：DeviceSupportsSiriHub (waGD2UTpntjbDXD1r3oALQ) 属于带屏家居中枢硬件 (HomeAccessory / HomePad) 专属路由标记。\n\n⚠️ 在 iPhone / iPad 上开启会导致 assistantd 请求不存在的 SiriHub 模型资产，使 Apple 智能无限卡死在“正在添加 Siri 支持内容，更新完成前，Siri 将无法使用”！\n\n安全护栏已默认锁定禁止在 iPhone / iPad 上新开启此项；如果你在旧版本曾开启过此开关，可直接关闭此项并手动重启手机即可恢复正常。") }
     static var mgResetComp: String { L("已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。") }
     static var revertComp: String { L("已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。") }
     static var revertConfirm: String { L("即将执行本机参数恢复：\n\n1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。") }
@@ -70,10 +68,6 @@ enum MGKey {
     static let advAppIntellKeys = [
         "rb2tKZxlj0Gm2tBmUQSLqQ", // Audio Intelligence
         "M1n2sAqf33NAOgZRGxQYBA", // Personal Translator
-    ]
-    static let advAppIntellRules: [MGSlotRule] = [
-        MGSlotRule(key: "rb2tKZxlj0Gm2tBmUQSLqQ", targetValue: true, required: false),
-        MGSlotRule(key: "M1n2sAqf33NAOgZRGxQYBA", targetValue: true, required: false),
     ]
     static let regionCode = "h63QSdBCiT/z0WU6rdQv6Q" // RegionCode
     static let regionInfo = "zHeENZu+wbg7PUprwNwBWg" // RegionInfo
@@ -142,12 +136,6 @@ enum MGKey {
     ]
 }
 
-struct MGSlotRule: Equatable {
-    let key: String
-    let targetValue: Bool
-    var required: Bool = true
-}
-
 final class GestaltStore: ObservableObject {
     static let shared = GestaltStore()
     
@@ -184,31 +172,6 @@ final class GestaltStore: ObservableObject {
         }
     }
 
-    
-    // MARK: actions
-    
-    func isKeyEnabled(_ key: String, enableValue: Int = 1) -> Bool {
-        if let num = self.cacheExtra[key] as? NSNumber, num.intValue == enableValue {
-            return true
-        }
-        if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict),
-           let slotIdx = layout.slotIndex(forKey: key),
-           layout.validateSingleBooleanSlot(slotIdx, in: data),
-           data[slotIdx * 8] == 1 {
-            let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
-            let origVal = MGCacheDataCoordinator.shared.originalSlotValue(forKey: key, layout: layout, savedOriginalDict: savedOrig) ?? false
-            if !origVal {
-                return true
-            }
-        }
-        return false
-    }
-
-    func isEnabled(_ keys: [String], enableValue: Int = 1) -> Bool {
-        guard !keys.isEmpty else { return false }
-        return keys.allSatisfy { self.isKeyEnabled($0, enableValue: enableValue) }
-    }
-    
     
     // MARK: bindings
     
@@ -455,28 +418,6 @@ final class GestaltStore: ObservableObject {
         return false
     }
 
-    func isSlotRulesNativeSatisfied(_ rules: [MGSlotRule]) -> Bool {
-        guard !rules.isEmpty,
-              case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: mgCurrentDict) else {
-            return false
-        }
-        let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
-        var resolvedAny = false
-        for rule in rules {
-            guard let slotIdx = layout.featureSlotIndices[rule.key],
-                  layout.validateSingleBooleanSlot(slotIdx, in: data) else {
-                if rule.required { return false }
-                continue
-            }
-            resolvedAny = true
-            guard let origVal = MGCacheDataCoordinator.shared.originalSlotValue(forKey: rule.key, layout: layout, savedOriginalDict: savedOrig),
-                  origVal == rule.targetValue else {
-                return false
-            }
-        }
-        return resolvedAny
-    }
-
     func mgChinaRestrictionCacheBinding() -> Binding<Bool> {
         return Binding<Bool>(
             get: {
@@ -568,10 +509,4 @@ final class GestaltStore: ObservableObject {
         )
     }
 
-    // MARK: particular non-binded modifications
-    // Disabled permanently by anti-bootloop security audit (SEC-M3-01): blind regex CacheData slicing causes soft-bricks.
-    func mgSetiPadOS(enable: Bool) -> Bool {
-        print("[!] (mg) blocked unsafe mgSetiPadOS regex CacheData mutation")
-        return false
-    }
 }

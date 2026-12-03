@@ -415,7 +415,7 @@ func mgResetLocalTweakPreferences() {
     MGCacheDataCoordinator.shared.clearRecordedBaselines()
 }
 
-func mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: Bool = false) -> Result<Void, Error> {
+func mgExecuteCleanCacheRebuild() -> Result<Void, Error> {
     let fm = FileManager.default
     let cacheDir = MGURL.fsGestaltURL.deletingLastPathComponent()
     if !fm.isWritableFile(atPath: cacheDir.path) {
@@ -433,10 +433,6 @@ func mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: Bool = false) -> Resul
         try? fm.removeItem(at: MGURL.systemVaultSHA256URL)
 
         mgResetLocalTweakPreferences()
-        if alsoResetConfigAndKeypad {
-            try? mgResetSystemConfigSafely()
-            _ = mgResetKeypadCaches()
-        }
 
         if fm.fileExists(atPath: MGURL.fsGestaltURL.path) {
             try fm.removeItem(at: MGURL.fsGestaltURL)
@@ -448,7 +444,7 @@ func mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: Bool = false) -> Resul
     }
 }
 
-func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestoreOutcome {
+func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
     let fm = FileManager.default
     let cacheDir = MGURL.fsGestaltURL.deletingLastPathComponent()
     if !fm.isWritableFile(atPath: cacheDir.path) {
@@ -531,15 +527,6 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         }
 
         mgResetLocalTweakPreferences()
-        var extraResetNotes: [String] = []
-        if alsoResetConfigAndKeypad {
-            if (try? mgResetSystemConfigSafely()) != nil {
-                extraResetNotes.append(L("已清除锁屏文字/资产铭牌与伪监管残留"))
-            }
-            if mgResetKeypadCaches() {
-                extraResetNotes.append(L("已重置自定义拨号键盘缓存"))
-            }
-        }
 
         if let freshBytes = try? Data(contentsOf: MGURL.fsGestaltURL),
            let freshDict = try? PropertyListSerialization.propertyList(from: freshBytes, options: [.mutableContainersAndLeaves], format: nil) as? NSMutableDictionary {
@@ -547,10 +534,6 @@ func mgExecuteFactoryRestore(alsoResetConfigAndKeypad: Bool) -> MGFactoryRestore
         }
 
         var summary = MGMsg.revertComp
-        if !extraResetNotes.isEmpty {
-            let joinedNotes = extraResetNotes.joined(separator: L("；"))
-            summary += L("\n\n附加恢复项：\(joinedNotes)。")
-        }
         return .restoredSuccessfully(details: summary)
     } catch {
         return .failed(reason: error.localizedDescription)
@@ -665,39 +648,6 @@ func originalHardwareProductType() -> String {
     return currentOriginalMachineName()
 }
 
-// MARK: - Safe Read-Only Live MGCopyAnswer Probe (+1 Copy Rule Compliant)
-
-private typealias MGCopyAnswerFn = @convention(c) (CFString) -> Unmanaged<CFTypeRef>?
-
-private let resolvedMGCopyAnswer: MGCopyAnswerFn? = {
-    let handle = dlopen("/usr/lib/libMobileGestalt.dylib", RTLD_LAZY | RTLD_LOCAL)
-    guard let sym = dlsym(handle ?? UnsafeMutableRawPointer(bitPattern: -2), "MGCopyAnswer") else {
-        return nil
-    }
-    return unsafeBitCast(sym, to: MGCopyAnswerFn.self)
-}()
-
-func mgQueryLiveRaw(forKey key: String) -> CFTypeRef? {
-    #if os(iOS) && !targetEnvironment(simulator)
-    guard let fn = resolvedMGCopyAnswer, !key.isEmpty else { return nil }
-    // MGCopyAnswer follows CoreFoundation's +1 Copy rule; takeRetainedValue() transfers ownership to ARC without leaking
-    return fn(key as CFString)?.takeRetainedValue()
-    #else
-    return nil
-    #endif
-}
-
-func mgQueryLiveBool(forKey key: String) -> Bool? {
-    guard let val = mgQueryLiveRaw(forKey: key) else { return nil }
-    let typeID = CFGetTypeID(val)
-    if typeID == CFBooleanGetTypeID() {
-        return CFBooleanGetValue((val as! CFBoolean))
-    }
-    if let num = val as? NSNumber {
-        return num.boolValue
-    }
-    return nil
-}
 
 /// Maps Mainland China / International models & ProductTypes to US (LL/A) RegulatoryModelNumber (97JDvERpVwO+GHtthIh7hA)
 func usRegulatoryModelNumber(productType: String, originalRegModel: String = "") -> String? {
@@ -1071,204 +1021,4 @@ func isAppleIntellHD() -> Bool {
     let m = currentOriginalMachineName()
     let hdDevices = ["iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone17,5", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone18,4", "iPhone18,5", "iPad16,1", "iPad16,2", "iPad13,16", "iPad13,17", "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7", "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11", "iPad14,3", "iPad14,4", "iPad14,5", "iPad14,6", "iPad14,8", "iPad14,9", "iPad14,10", "iPad14,11", "iPad15,3", "iPad15,4", "iPad15,5", "iPad15,6", "iPad16,3", "iPad16,4", "iPad16,5", "iPad16,6", "iPad16,8", "iPad16,9", "iPad16,10", "iPad16,11", "iPad17,1", "iPad17,2", "iPad17,3", "iPad17,4", "iPad19,1", "iPad19,2"]
     return hdDevices.contains(m) || m.hasPrefix("iPhone19,")
-}
-
-func isNativeAudioIntellHD() -> Bool {
-    let m = currentOriginalMachineName()
-    if m.hasPrefix("iPhone") || m.hasPrefix("iPad") {
-        return false
-    }
-    if let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
-       case .success((let layout, _)) = MGCacheDataCoordinator.shared.resolveValidated(for: ogDict),
-       layout.slotIndex(forKey: MGKey.audioIntell) != nil {
-        return MGCacheDataCoordinator.shared.originalSlotValue(forKey: MGKey.audioIntell, layout: layout, savedOriginalDict: ogDict) == true
-    }
-    return false
-}
-
-func isNativePersonalTranslatorHD() -> Bool {
-    guard isAppleIntellHD() else { return false }
-    let m = currentOriginalMachineName()
-    if case .success(let layout) = MGCacheDataCoordinator.shared.libraryLayout() {
-        guard let slotIdx = layout.slotIndex(forKey: MGKey.personalTranslator) else {
-            return false
-        }
-        // All native Apple Intelligence iPhones (iPhone 15 Pro through iPhone 18 Pro Max) have
-        // Personal Translator (slot #266) enabled in factory CacheData; never let a polluted
-        // backup or UserDefaults baseline downgrade it to false.
-        if m.hasPrefix("iPhone") {
-            return true
-        }
-        if let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
-           case .success(let savedData) = layout.validatePlist(ogDict),
-           layout.validateSingleBooleanSlot(slotIdx, in: savedData) {
-            return savedData[slotIdx * 8] == 1
-        }
-        return true
-    }
-    return m.hasPrefix("iPhone") || isAppleIntellHD()
-}
-
-func isAdvAISlotNativeTrue(_ key: String, layout: MGCacheDataLayout, savedOrig: NSDictionary?) -> Bool {
-    let m = currentOriginalMachineName()
-    // Ground-truth verified via MGInspector on live iPhone 18 Pro Max (iPhone19,7) & iPhone 15 Pro Max (iPhone16,2) running iOS 27:
-    // - rb2tKZxlj0Gm2tBmUQSLqQ (Audio Intelligence, slot #178) is natively FALSE (0x00) on iPhone/iPad,
-    //   and forcing it to 1 breaks Photos High-Quality Clean Up ("消除此照片时出错。请稍后再试。").
-    // - M1n2sAqf33NAOgZRGxQYBA (Personal Translator, slot #266) IS natively TRUE (0x01) on all native Apple Intelligence iPhones
-    //   in factory OriginalGestalt.plist; forcing it to 0 breaks GenerativeModels / Photos Cloud Tools & Camera Siri in 0ms.
-    if key == MGKey.audioIntell && (m.hasPrefix("iPhone") || m.hasPrefix("iPad")) {
-        return false
-    }
-    if key == MGKey.personalTranslator {
-        guard isAppleIntellHD(), let slotIdx = layout.slotIndex(forKey: key) else { return false }
-        if m.hasPrefix("iPhone") {
-            return true
-        }
-        if let savedOrig,
-           case .success(let savedData) = layout.validatePlist(savedOrig),
-           layout.validateSingleBooleanSlot(slotIdx, in: savedData) {
-            return savedData[slotIdx * 8] == 1
-        }
-        return true
-    }
-    return MGCacheDataCoordinator.shared.originalSlotValue(forKey: key, layout: layout, savedOriginalDict: savedOrig) ?? false
-}
-
-/// Returns true only on models equipped with the 4-microphone spatial audio array (iPhone 16 series and newer 4-mic hardware).
-/// Pre-iPhone 16 3-mic models (e.g. iPhone 15 Pro) expose a broken "录音室 (Studio)" option in Voice Memos if forced on.
-
-func isAdvAppleIntellHD() -> Bool {
-    let m = currentOriginalMachineName()
-    if m.hasPrefix("iPhone") || m.hasPrefix("iPad") {
-        return false
-    }
-    if GestaltStore.shared.isSlotRulesNativeSatisfied(MGKey.advAppIntellRules) {
-        return true
-    }
-    if let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
-       case .success((let layout, _)) = MGCacheDataCoordinator.shared.resolveValidated(for: ogDict) {
-        let presentKeys = MGKey.advAppIntellKeys.filter { layout.slotIndex(forKey: $0) != nil }
-        if !presentKeys.isEmpty,
-           presentKeys.allSatisfy({ MGCacheDataCoordinator.shared.originalSlotValue(forKey: $0, layout: layout, savedOriginalDict: ogDict) == true }) {
-            return true
-        }
-    }
-    return false
-}
-
-/// Returns `true` on models that natively expose Battery Cycle Count & Manufacture Date in Settings since iOS/iPadOS 17.4+.
-
-// MARK: - System Config Reset (moved from ConfigView.swift, view deleted)
-
-enum CNURL {
-    static var sharedDevConfig = FSURL.configProfiles.appendingPathComponent("SharedDeviceConfiguration.plist")
-    static var cloudConfig = FSURL.configProfiles.appendingPathComponent("CloudConfigurationDetails.plist")
-    static var cloudConfigBackup = URL.documentsDirectory.appendingPathComponent("OriginalCloudConfigurationDetails.plist")
-}
-
-private func mgIsGenuineMDMCloudConfig(_ dict: NSDictionary) -> Bool {
-    let mdmKeys = [
-        "ConfigurationSource",
-        "PostSetupProfileWasInstalled",
-        "AwaitDeviceConfigured",
-        "CloudConfigurationUIComplete",
-        "ConfigurationURL",
-        "AnchorCertificates",
-        "SupervisorHostCertificates"
-    ]
-    for key in mdmKeys where dict[key] != nil {
-        return true
-    }
-    let allKeys = Set(dict.allKeys.compactMap { $0 as? String })
-    let fakeOnlyKeys: Set<String> = ["IsSupervised", "OrganizationName"]
-    return !allKeys.subtracting(fakeOnlyKeys).isEmpty
-}
-
-func mgResetSystemConfigSafely() throws {
-    if !fm.isWritableFile(atPath: FSURL.configProfiles.path) {
-        _ = wq.grantAccess(path: FSURL.configProfiles.path)
-    }
-    if fm.fileExists(atPath: CNURL.sharedDevConfig.path) {
-        try fm.removeItem(at: CNURL.sharedDevConfig)
-    }
-    let originallyExisted = UserDefaults.standard.bool(forKey: "cn_cloud_config_originally_existed")
-    if originallyExisted,
-       fm.fileExists(atPath: CNURL.cloudConfigBackup.path),
-       let backupDict = NSDictionary(contentsOf: CNURL.cloudConfigBackup),
-       mgIsGenuineMDMCloudConfig(backupDict) {
-        let backupData = try Data(contentsOf: CNURL.cloudConfigBackup)
-        if fm.fileExists(atPath: CNURL.cloudConfig.path) {
-            let res = writeFileAtomically(backupData, to: CNURL.cloudConfig)
-            if !res.0 { throw res.1 }
-        } else {
-            try backupData.write(to: CNURL.cloudConfig, options: .atomic)
-        }
-    } else if fm.fileExists(atPath: CNURL.cloudConfig.path) {
-        if let currentDict = NSDictionary(contentsOf: CNURL.cloudConfig),
-           !mgIsGenuineMDMCloudConfig(currentDict) {
-            // Remove fake supervision plist left by older Gestalt versions (SEC-M4-01)
-            try fm.removeItem(at: CNURL.cloudConfig)
-            try? fm.removeItem(at: CNURL.cloudConfigBackup)
-            UserDefaults.standard.set(false, forKey: "cn_cloud_config_originally_existed")
-        } else if !originallyExisted {
-            try fm.removeItem(at: CNURL.cloudConfig)
-        }
-    }
-}
-
-// MARK: - Keypad Cache Reset (moved from KeypadManager.swift, view deleted)
-
-private let mgKeypadKeyFragments = ["-1-", "-2-A B C", "-3-D E F", "-4-G H I", "-5-J K L", "-6-M N O", "-7-P Q R S", "-8-T U V", "-9-W X Y Z", "-*-", "-0-+", "-#-"]
-private let mgKeypadFileSuffixes = ["--mask.png", "--white.png", "-hi-mask.png", "-hi-white.png", "--white-bold.png", "--mask-bold.png"]
-
-private func mgKeypadFileRegCode(base: String) -> String {
-    if !base.isEmpty {
-        let tpURL = URL(fileURLWithPath: base).appendingPathComponent("Library/Caches/TelephonyUI-10")
-        if let tpURLs = try? fm.contentsOfDirectory(at: tpURL, includingPropertiesForKeys: nil, options: .skipsHiddenFiles) {
-            for fileURL in tpURLs where fileURL.pathExtension.lowercased() == "png" {
-                let split = fileURL.lastPathComponent.split(separator: "-").map { String($0) }
-                if let first = split.first, !first.isEmpty, first != "other" {
-                    UserDefaults.standard.set(first, forKey: "kpDetectedFileRegCode")
-                    return first
-                }
-            }
-        }
-    }
-    if let cached = UserDefaults.standard.string(forKey: "kpDetectedFileRegCode"), !cached.isEmpty, cached != "other" {
-        return cached
-    }
-    return "other"
-}
-
-func mgResetKeypadCaches() -> Bool {
-    do {
-        var base = UserDefaults.standard.value(forKey: "mpContainerPath") as? String ?? ""
-        if base.isEmpty {
-            base = fsHandlers.getContainerPath(forMatch: "com.apple.mobilephone")
-            if !base.isEmpty {
-                UserDefaults.standard.set(base, forKey: "mpContainerPath")
-            }
-        }
-        guard !base.isEmpty, wq.grantAccess(path: base).0 else { return false }
-        let filesURL = URL(fileURLWithPath: base).appendingPathComponent("Library/Caches/TelephonyUI-10")
-        let targetPrefix = mgKeypadFileRegCode(base: base)
-        var targetNames = Set<String>()
-        for fragment in mgKeypadKeyFragments {
-            for suffix in mgKeypadFileSuffixes {
-                targetNames.insert(targetPrefix + fragment + suffix)
-                targetNames.insert("other" + fragment + suffix)
-            }
-        }
-        if fm.fileExists(atPath: filesURL.path) {
-            _ = wq.grantAccess(path: filesURL.path)
-            let files = try fm.contentsOfDirectory(at: filesURL, includingPropertiesForKeys: [])
-            for fileURL in files where targetNames.contains(fileURL.lastPathComponent) {
-                try fm.removeItem(at: fileURL)
-            }
-        }
-        return true
-    } catch {
-        print("(kp) failed to reset keypad items: \(error.localizedDescription)")
-    }
-    return false
 }

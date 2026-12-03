@@ -13,7 +13,6 @@ struct GestaltView: View {
     @EnvironmentObject private var mgr: GestaltManager
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
-    @AppStorage("mgWriteAtomically") private var mgWriteAtomically = true
     @Environment(\.dismiss) private var dismiss
     
     @State private var mgSubtype = 0
@@ -495,7 +494,7 @@ struct GestaltView: View {
                 lines.append("    \(plainDiffValue(item.beforeText)) → \(plainDiffValue(item.afterText))")
             }
             lines.append("")
-            lines.append(L("如果注销后没有生效，请手动重启一次手机！"))
+            lines.append(L("如果注销后没有生效，请手动重启！"))
             Alertinator.shared.alert(
                 title: L("确认注销设备后更改生效"),
                 body: lines.joined(separator: "\n"),
@@ -513,7 +512,7 @@ struct GestaltView: View {
             body: MGMsg.revertConfirm,
             actionLabel: L("确认恢复"),
             action: {
-                switch mgExecuteFactoryRestore(alsoResetConfigAndKeypad: false) {
+                switch mgExecuteFactoryRestore() {
                 case .restoredSuccessfully(let details):
                     Haptic.shared.play(.soft)
                     GestaltStore.shared.needsGestaltReload = true
@@ -529,7 +528,7 @@ struct GestaltView: View {
                         body: reason,
                         actionLabel: L("重建系统纯净缓存"),
                         action: {
-                            switch mgExecuteCleanCacheRebuild(alsoResetConfigAndKeypad: false) {
+                            switch mgExecuteCleanCacheRebuild() {
                             case .success:
                                 Alertinator.shared.alert(
                                     title: L("已准备缓存重建！"),

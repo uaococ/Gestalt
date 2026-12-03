@@ -12,8 +12,6 @@ import UniformTypeIdentifiers
 let device = UIDevice.current
 let fm = FileManager.default
 var weOnADebugBuild = false
-var pipe = Pipe()
-var sema = DispatchSemaphore(value: 0)
 
 @main
 struct GestaltApp: App {
@@ -22,17 +20,6 @@ struct GestaltApp: App {
     @State private var didBootstrapLogs = false
     
     init() {
-        UserDefaults.standard.register(defaults: [
-            "mgWriteAtomically": true,
-            "maxInode": 15000000
-        ])
-        if !UserDefaults.standard.bool(forKey: "mgAtomicDefaultMigrated") {
-            UserDefaults.standard.set(true, forKey: "mgWriteAtomically")
-            UserDefaults.standard.set(true, forKey: "mgAtomicDefaultMigrated")
-        }
-        
-        setvbuf(stdout, nil, _IONBF, 0)
-        dup2(pipe.fileHandleForWriting.fileDescriptor, STDOUT_FILENO)
         
         // fix file picker
         let fixMethod = class_getInstanceMethod(UIDocumentPickerViewController.self, #selector(UIDocumentPickerViewController.fix_init(forOpeningContentTypes:asCopy:)))!
@@ -57,23 +44,6 @@ struct GestaltApp: App {
             .onAppear {
                 guard !didBootstrapLogs else { return }
                 didBootstrapLogs = true
-                pipe.fileHandleForReading.readabilityHandler = { fh in
-                    let data = fh.availableData
-                    
-                    if data.isEmpty {
-                        fh.readabilityHandler = nil
-                        sema.signal()
-                        return
-                    }
-                    
-                    guard let text = String(data: data, encoding: .utf8) else {
-                        return
-                    }
-                    
-                    DispatchQueue.main.async {
-                        mgr.logOutput.append(text)
-                    }
-                }
                 print("")
                 print("[*] Gestalt v\(AppInfo.appVersion) (\(build))")
                 print(L("[*] 运行环境：\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)，设备标识符：\(machineName()) (\(buildNumber()))"))

@@ -18,7 +18,6 @@ enum AppMsg {
 
 final class GestaltManager: ObservableObject {
     static let shared = GestaltManager()
-    @Published var logOutput = ""
     @Published var shouldRespring = false
     
     init() {}
