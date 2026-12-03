@@ -9,14 +9,6 @@ import SwiftUI
 
 import UniformTypeIdentifiers
 
-// “选择更改地区”按钮在列表坐标系中的位置：自定义地区菜单用它定位。
-private struct RegionMenuButtonFrameKey: PreferenceKey {
-    static var defaultValue: CGRect = .zero
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
-        value = nextValue()
-    }
-}
-
 struct GestaltView: View {
     @EnvironmentObject private var mgr: GestaltManager
     @StateObject private var store = GestaltStore.shared
@@ -37,7 +29,6 @@ struct GestaltView: View {
     @State private var hasPromptedBuildMismatch = false
     @State private var hasWriteAccess = false
     @State private var isShowingRegionMenu = false
-    @State private var regionMenuButtonFrame: CGRect = .zero
 
     // “应用”按钮只在页面配置与磁盘缓存不一致时显示：把候选字典与加载时的基线做 diff；
     // 开关打开又关回原样时 diff 为空，按钮自动隐藏。
@@ -47,7 +38,7 @@ struct GestaltView: View {
         return !mgComputeDiff(from: mgBaselineDict, to: candidate).isEmpty
     }
 
-    // 自定义地区菜单内容：贴着文字走，左右留白一致；外层叠加层按按钮位置定位。
+    // 自定义地区菜单内容：贴着文字走，左右留白一致；系统弹窗负责外框和位置。
     @ViewBuilder
     private var regionMenuPopup: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -72,11 +63,6 @@ struct GestaltView: View {
         }
         .fixedSize()
         .padding(.vertical, 6)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.systemBackground))
-                .shadow(color: .black.opacity(0.25), radius: 16, x: 0, y: 8)
-        )
     }
 
     var body: some View {
@@ -158,13 +144,10 @@ struct GestaltView: View {
                         }
                         // 与开关同高(31pt)，行高与其他行一致
                         .frame(height: 31)
-                        // 记录按钮在列表坐标系中的位置，供自定义菜单定位
-                        .background(
-                            GeometryReader { geo in
-                                Color.clear
-                                    .preference(key: RegionMenuButtonFrameKey.self, value: geo.frame(in: .named("GestaltList")))
-                            }
-                        )
+                        .popover(isPresented: $isShowingRegionMenu, attachmentAnchor: .point(.bottom), arrowEdge: .top) {
+                            regionMenuPopup
+                                .presentationCompactAdaptation(.popover)
+                        }
                     }
                     PlainToggle(L("更改地区代码"), isOn: store.mgRegionCodeBinding())
                     PlainToggle(L("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
@@ -244,22 +227,6 @@ struct GestaltView: View {
             }
             .listSectionSpacing(16)
             .environment(\.defaultMinListRowHeight, 40)
-            .coordinateSpace(name: "GestaltList")
-            .onPreferenceChange(RegionMenuButtonFrameKey.self) { regionMenuButtonFrame = $0 }
-            .overlay {
-                GeometryReader { proxy in
-                    if isShowingRegionMenu {
-                        ZStack(alignment: .topTrailing) {
-                            Color.clear
-                                .contentShape(Rectangle())
-                                .onTapGesture { isShowingRegionMenu = false }
-                            // 菜单右上角对到按钮右下角再向右下各挪 8pt：正好在“美国”下方，右边缘比开关多 8pt，盖住蓝色开关
-                            regionMenuPopup
-                                .offset(x: regionMenuButtonFrame.maxX + 8 - proxy.size.width, y: regionMenuButtonFrame.maxY + 8)
-                        }
-                    }
-                }
-            }
             .navigationTitle("Gestalt")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
