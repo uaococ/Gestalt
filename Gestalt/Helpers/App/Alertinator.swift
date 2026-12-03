@@ -32,10 +32,13 @@ public class Alertinator {
     public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "确定", action: @escaping () -> Void) {
         Task { @MainActor in
             let alert = UIAlertController(title: title.loc, message: body.loc, preferredStyle: .alert)
-            alert.addAction(.init(title: actionLabel.loc, style: .default) { _ in
+            let confirmAction = UIAlertAction(title: actionLabel.loc, style: .default) { _ in
                 action()
                 self.scheduleNextDrain()
-            })
+            }
+            alert.addAction(confirmAction)
+            // iOS 26+ 把首选按钮画成蓝色底白字（公开接口，不是上次会崩的 KVC 偏方）
+            alert.preferredAction = confirmAction
             if showCancel {
                 alert.addAction(.init(title: L("取消"), style: .cancel) { _ in
                     self.scheduleNextDrain()
