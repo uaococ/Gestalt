@@ -1,18 +1,18 @@
 {
   "name": "Gestalt Official",
-  "identifier": "com.ucuw.gestalt.source",
+  "identifier": "com.uaococ.gestalt.source",
   "subtitle": "Gestalt 官方自动更新源 (SideStore / AltStore / Feather)",
   "description": "uaococ/Gestalt 官方软件源：基于 worse_query 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）。每次 GitHub Release 发布自动同步。",
   "iconURL": "https://raw.githubusercontent.com/uaococ/Gestalt/main/PreviewIcon.png",
   "website": "https://github.com/uaococ/Gestalt",
   "tintColor": "#CF7D46",
   "featuredApps": [
-    "com.ucuw.Gestalt"
+    "com.uaococ.Gestalt"
   ],
   "apps": [
     {
       "name": "Gestalt",
-      "bundleIdentifier": "com.ucuw.Gestalt",
+      "bundleIdentifier": "com.uaococ.Gestalt",
       "developerName": "Kianuni",
       "subtitle": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语）",
       "localizedDescription": "Gestalt 是面向 iOS / iPadOS 27.0–27.2.1 & 27.3 beta 1（及 26.x 部分功能）的中英双语系统配置与 MobileGestalt 研究工具箱（防白苹果安全加固版）。\n\n• 原位覆盖写入（pwrite + F_FULLFSYNC）与写后全量读回校验，杜绝重启反弹与 0 字节白苹果\n• 无损 CoreFoundation 类型直通，根治相机取景黑屏\n• 运行时动态解析 libMobileGestalt.dylib 槽位 + 双金库 SHA-256 备份一键恢复\n• 支持国行 Apple 智能解锁、海外 eSIM 与 FaceTime 音频开启、应用存档备份、缓存清理与电池/崩溃诊断\n\n⚠️ 签名要求：安装时请务必保留 App Group 权限（SideStore / AltStore / Feather 默认支持）。\n\nBilingual (English + Simplified Chinese) bootloop-hardened MobileGestalt & cross-container research toolkit for iOS/iPadOS 27.x. Requires at least one App Group entitlement when signing.",
@@ -26,13 +26,23 @@
         ],
         "privacy": {}
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "buildVersion": "1",
-      "versionDate": "2026-12-01T20:08:40Z",
-      "versionDescription": "Gestalt v1.0.0 — 首个正式版本。\r\n\r\n- 精简版 MobileGestalt 配置工具\r\n- 真机生效核验：原机备份、当前配置、MGCopyAnswer 真机值三源对比\r\n- 地区与功能准入：目标地区（美国 / 日本 / 台湾 / 香港 / 新加坡 / 英国 / 德国）、修改模式、监管型号\r\n- 双备份 + 一键恢复（SHA-256 校验）\r\n- 支持 iOS / iPadOS 27.0–27.2.1 与 27.3 beta 1；27.3 beta 2 已封堵 worse_query\r\n\r\n未签名 IPA，需自行签名后通过 AltStore / SideStore / LiveContainer 安装。",
-      "downloadURL": "https://github.com/uaococ/Gestalt/releases/download/v1.0.0/Gestalt_v1.0.0.ipa",
-      "size": 749683,
+      "versionDate": "2026-12-08T07:26:08Z",
+      "versionDescription": "Gestalt v1.0.1 — rebrand to uaococ.\r\n\r\n- GitHub account renamed ucuw to uaococ.\r\n- Bundle ID: com.ucuw.Gestalt to com.uaococ.Gestalt.\r\n- App Group: group.com.ucuw.Gestalt.WQ to group.com.uaococ.Gestalt.WQ.\r\n- This installs as a NEW app. The old com.ucuw.Gestalt app will not update to it. Install this one, delete the old app, and re-apply your settings in the new app.\r\n- The new app's first backup snapshots the current live state as its factory baseline. If you applied region changes in the old app, restore factory defaults there first, then install this build.\r\n- Works on iOS 27.0 to 27.2.1 and 27.3 beta 1. iOS 27.3 beta 2 patches the worse_query exploit.",
+      "downloadURL": "https://github.com/uaococ/Gestalt/releases/download/v1.0.1/Gestalt_v1.0.1.ipa",
+      "size": 749659,
       "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-08T07:26:08Z",
+          "localizedDescription": "Gestalt v1.0.1 — rebrand to uaococ.\r\n\r\n- GitHub account renamed ucuw to uaococ.\r\n- Bundle ID: com.ucuw.Gestalt to com.uaococ.Gestalt.\r\n- App Group: group.com.ucuw.Gestalt.WQ to group.com.uaococ.Gestalt.WQ.\r\n- This installs as a NEW app. The old com.ucuw.Gestalt app will not update to it. Install this one, delete the old app, and re-apply your settings in the new app.\r\n- The new app's first backup snapshots the current live state as its factory baseline. If you applied region changes in the old app, restore factory defaults there first, then install this build.\r\n- Works on iOS 27.0 to 27.2.1 and 27.3 beta 1. iOS 27.3 beta 2 patches the worse_query exploit.",
+          "downloadURL": "https://github.com/uaococ/Gestalt/releases/download/v1.0.1/Gestalt_v1.0.1.ipa",
+          "size": 749659,
+          "sha256": "7cd9aefb7be0a712b61ae5c65c6ff55daff4eef7e7b4b2fb76fc1bb8f79485d8",
+          "minOSVersion": "26.0"
+        },
         {
           "version": "1.0.0",
           "buildVersion": "1",
