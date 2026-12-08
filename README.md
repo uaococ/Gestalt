@@ -44,7 +44,7 @@
 
 ## 版本
 
-- 当前版本：**v1.0.1（Build 1）**，Bundle ID `com.uaococ.Gestalt`，显示名 **Gestalt**。
+- 当前版本：**v1.0.0（Build 1）**，Bundle ID `com.uaococ.Gestalt`，显示名 **Gestalt**。
 
 ## 许可
 
