@@ -77,7 +77,7 @@ def main() -> None:
     releases = json.loads(http_get_bytes(api_url).decode("utf-8"))
 
     versions_out: list[dict] = []
-    bundle_id = "com.ucuw.Gestalt"
+    bundle_id = "com.uaococ.Gestalt"
 
     for rel in releases:
         if rel.get("draft") or rel.get("prerelease"):
@@ -167,7 +167,7 @@ def main() -> None:
 
     source_doc = {
         "name": "Gestalt Official",
-        "identifier": "com.ucuw.gestalt.source",
+        "identifier": "com.uaococ.gestalt.source",
         "subtitle": "Gestalt 官方自动更新源 (SideStore / AltStore / Feather)",
         "description": "uaococ/Gestalt 官方软件源：基于 worse_query 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）。每次 GitHub Release 发布自动同步。",
         "iconURL": icon_url,
