@@ -34,8 +34,6 @@
 1. 在本仓库 **Releases** 下载未签名 IPA（`Gestalt_v1.0.0.ipa`），或在 **Actions → Build IPA → Run workflow** 自行构建。
 2. 使用 SideStore / AltStore / LiveContainer 等工具自签安装；升级时直接覆盖安装。
 
-订阅源（AltStore / SideStore / LiveContainer）：`https://raw.githubusercontent.com/uaococ/Gestalt/main/apps.json`
-
 ## 使用
 
 1. 打开 **Gestalt**，按需修改开关，点击右上角「应用」。
