@@ -181,6 +181,10 @@ struct GestaltView: View {
                 }
 
                 Section {
+                    Button("注销设备") {
+                        Alertinator.shared.alert(title: L("确认注销设备？"), body: L("确认后将注销当前设备！"), actionLabel: L("确认注销"), action: { mgr.shouldRespring = true })
+                    }
+                    .foregroundStyle(.black)
                     Button("清除并重建缓存") {
                         Alertinator.shared.alert(title: L("确定要彻底重建 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: L("确认重建"), action: {
                             switch mgExecuteCleanCacheRebuild() {
