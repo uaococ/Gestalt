@@ -1,0 +1,55 @@
+//
+//  Extensions.swift
+//  SymlinkSurprise
+//
+//  Created by lunginspector on 8/12/26.
+//
+
+import SwiftUI
+
+// FileManager++
+extension FileManager {
+}
+
+// Arrays+AppStorage
+extension Array: @retroactive RawRepresentable where Element: Codable {
+    public init?(rawValue: String) {
+        guard let data = rawValue.data(using: .utf8),
+              let result = try? JSONDecoder().decode([Element].self, from: data)
+        else {
+            return nil
+        }
+        self = result
+    }
+    
+    public var rawValue: String {
+        guard let data = try? JSONEncoder().encode(self),
+              let result = String(data: data, encoding: .utf8)
+        else {
+            return "[]"
+        }
+        return result
+    }
+}
+
+// String+Error
+extension String: @retroactive Error {}
+extension String: @retroactive LocalizedError {
+    nonisolated public var errorDescription: String? {
+        self
+    }
+}
+
+// ButtonRole++
+extension ButtonRole {
+    static var adaptiveConfirm: ButtonRole? {
+        if #available(iOS 19.0, *) {
+            return .confirm
+        }
+        return nil
+    }
+}
+
+// yuck
+
+// LSApplicationSuprise!!! Yayyyyy!!!!!

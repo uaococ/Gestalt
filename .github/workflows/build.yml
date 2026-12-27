@@ -1,0 +1,62 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a release from this same build
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: brew install ldid xcodegen
+      - run: xcodegen generate
+      - name: Build IPA
+        id: build
+        run: |
+          VERSION=$(grep -m1 'MARKETING_VERSION:' project.yml | awk '{print $2}' | tr -d '"')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          xcodebuild -project Gestalt.xcodeproj -scheme Gestalt \
+            -configuration Release -sdk iphoneos ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/build" build
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/build/Gestalt.app" "$RUNNER_TEMP/ipa/Payload/"
+          ldid -SGestalt.entitlements "$RUNNER_TEMP/ipa/Payload/Gestalt.app/Gestalt"
+          ldid -e "$RUNNER_TEMP/ipa/Payload/Gestalt.app/Gestalt" | grep -q 'com.apple.security.application-groups' || { echo "ipa 缺少 App Group entitlement" >&2; exit 1; }
+          ldid -e "$RUNNER_TEMP/ipa/Payload/Gestalt.app/Gestalt" | grep -q 'group.com.wq.gestalt' || { echo "ipa 缺少 group.com.wq.gestalt" >&2; exit 1; }
+          IPA_PATH="$RUNNER_TEMP/Gestalt_${VERSION}.ipa"
+          (cd "$RUNNER_TEMP/ipa" && zip -qr "$IPA_PATH" Payload)
+          echo "ipa=$IPA_PATH" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gestalt-${{ steps.build.outputs.version }}
+          path: ${{ steps.build.outputs.ipa }}
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish release
+        if: env.TAG != '' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+          IPA: ${{ steps.build.outputs.ipa }}
+        run: |
+          TAG="${TAG:-v$VERSION}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Gestalt $TAG" --notes "Gestalt $TAG：单页面 MobileGestalt 修改，只走 worse_query。Bundle ID com.wq.gestalt，App Group group.com.wq.gestalt。"
+          fi
+          gh release upload "$TAG" "$IPA" --clobber

@@ -1,0 +1,510 @@
+//
+//  GestaltStore.swift
+//  Gestalt
+//
+//  Created by lunginspector on 8/19/26.
+//
+
+import SwiftUI
+
+import Combine
+
+enum MGURL {
+    static let fsGestaltURL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+    // System-level vault inside mobilegestaltcache Caches: survives sideload app uninstall/reinstall while excluded from iCloud/Finder migration
+    static let systemVaultGestaltURL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/.gestalt_factory_vault.plist")
+    static let systemVaultSHA256URL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/.gestalt_factory_vault.sha256")
+}
+
+enum MGMsg {
+    static var revertComp: String { "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。" }
+}
+
+enum MGKey {
+    // bindings
+    static let ipadosCacheEx = [
+        "uKc7FPnEO++lVhHWHFlGbQ", // ipad
+        "mG0AnH/Vy1veoqoLRAIgTA", // MedusaFloatingLiveAppCapability
+        "UCG5MkVahJxG1YULbbd5Bg", // MedusaOverlayAppCapability
+        "ZYqko/XM5zD3XBfN5RmaXA", // MedusaPinnedAppCapability
+        "nVh/gwNpy7Jv1NOk00CMrw", // MedusaPIPCapability,
+        "qeaj75wk3HF4DwQ8qbIi7g", // DeviceSupportsEnhancedMultitasking
+    ]
+    
+    // hardware features
+    static let island = "YlEtTtHlNesRBMal1CqRaA" // DeviceSupportsDynamicIsland
+    static let AOTime = "j8/Omm6s1lsmTDFsXjsBfA" // DeviceSupportsAlwaysOnTime
+    static let AOD = "2OOJf1VhaM7NxfRok3HbWQ" // DeviceSupportsAlwaysOnDisplay
+    static let AODVibrancy = "ykpu7qyhqFweVMKtxNylWA" // DeviceSupportsAODVibrancy
+    static let liquidGlassLowPower = "SAGvsp6O6kAQ4fEfDJpC4Q" // Liquid Glass Low-Power Rendering
+    static let chargeLim = "37NVydb//GP/GrhuTN+exg" // DeviceSupports80ChargeLimit
+    static let bootChime = "QHxt+hGLaBPbQJbXiUJX3w" // DeviceSupportsBootChime
+    
+    // internal
+    static let intInstall = "EqrsVvjcYDdxHBiQmGhAWw" // apple-internal-install
+    static let intBuild = "LBJfwOEzExRxzlAnSuI7eg" // InternalBuild
+    
+    // eligibility
+    static let srd = "XYlJKKkj2hztRP1NWWnhlw" // ResearchFuse
+    static let appIntell = "A62OafQ85EJAiiqKn4agtg" // DeviceSupportsGenerativeModelSystems
+    static let appIntellAllKeys = [
+        "A62OafQ85EJAiiqKn4agtg", // DeviceSupportsGenerativeModelSystems
+        "XNCjqOupLM/S8fNyxRNQTA", // Photos Clean Up
+        "YgYIIViDt1kgzyIsIV61vA", // Handwriting Synthesis
+    ]
+    static let audioIntell = "rb2tKZxlj0Gm2tBmUQSLqQ" // supports-audio-intelligence
+    static let personalTranslator = "M1n2sAqf33NAOgZRGxQYBA" // supports-personal-translator
+    static let advAppIntellKeys = [
+        "rb2tKZxlj0Gm2tBmUQSLqQ", // Audio Intelligence
+        "M1n2sAqf33NAOgZRGxQYBA", // Personal Translator
+    ]
+    static let regionCode = "h63QSdBCiT/z0WU6rdQv6Q" // RegionCode
+    static let regionInfo = "zHeENZu+wbg7PUprwNwBWg" // RegionInfo
+    static let regionSysconfig = "yK+xavymRGZ3xWc1tb8XDg" // RegionInfoFromSysconfig
+    static let regModelNumber = "97JDvERpVwO+GHtthIh7hA" // RegulatoryModelNumber
+
+    // media, camera & health (CacheData boolean slots)
+    static let spatialAudioRec = "X6NGcYcvHmbqlR8hLXASJA"     // spatial-audio-recording
+    static let mediaHealthAllKeys = [
+        "aVL5GE3tx0LSCI/ErfrJGA",
+        "X6NGcYcvHmbqlR8hLXASJA",
+        "/EVOCjM/Nmb2roP5ebtEFA",
+        "gQDt76Te0SPw7N8oTLrBFw",
+        "4fh9efw4o1yaFqkXNCXoeA",
+    ]
+    
+    // prefs
+    static let crashDet = "HCzWusHQwZDea6nNhaKndw" // DeviceSupportsCollisionSOS
+    static let pwm = "6IejgN+1Fmu5/QrZFOIeNw" // DeviceSupportsPulseWidthMaximization
+    static let appPencil = "yhHcB0iH0d1XzPO/CFd3ow" // DeviceSupportsApplePencil
+    static let camButton = "CwvKxM2cEogD3p+HYgaW0Q" // CameraButtonCapability
+    static let grapPefr = "oOV1jhJbdV3AddkcCg0AEA" // apple-graphics-performance-tier
+    static let actButton = "cT44WE1EohiwRzhsZ8xEsw" // RingerButtonCapability
+    static let tapToWake = "yZf3GTRMGTuwSV/lD7Cagw" // DeviceSupportsTapToWake
+    
+    // ipados
+    static let stageMgr = "qeaj75wk3HF4DwQ8qbIi7g" // DeviceSupportsEnhancedMultitasking
+    
+    // lookup
+    static let artwork = "oPeik/9e8lQWMszEjbPzng" // ArtworkTraits
+    static let prodType = "h9jDsbgj7xIVeIQ8S3/X3Q" // ProductType
+    static let modelNameOuter1 = "Z/dqyWS6OZTRy10UcmUAhw" // DeviceProductDescription
+    static let modelNameOuter2 = "bbtR9jQx50Fv5Af/affNtA" // MarketingNameString
+
+    // [测试特性] Experimental CacheData Boolean Slot Keys
+    static let shutterRelaxation = "P4ZJVy/zYuLy4ejRKP+0DA"
+    static let concurrentHPLPMics = "dI30ovtFUIeLioNQKDMbGQ"
+    static let photosLocalLight = "m9ORTKMgu9A+zF+A61Zz5A"
+    static let spatialOverCapture = "SjQQ07G8UacM7E69G7dPbg"
+    static let stereoAudioRec = "YlK+0xmxNWhNn/+r8SM8kA"
+    static let legacyBatteryInfo = "Rq0MF/w+gXM66Ii4fkWOzg"
+    static let highLuminanceAOD = "7brdL5xrEUWnlF9C0kdg5A"
+    static let carPlay2 = "PR+xeEtTAiUN0R25+EYGfw"
+    static let touchDelivery120Hz = "2OK50OGmkXM1ospsh766WQ"
+    static let hearingAidEQ = "SMgTCc2v9AU2ziIHRX8qww"
+    static let breathingDisturbances = "e0HV2blYUDBk/MsMEQACNA"
+    static let usBloodOxygen = "E4vGMChwcVRKD8hMVxnRvg"
+    static let workoutUltra = "fu+4kyf8VcMBtgbMyJlLtg"
+    static let siriHub = "waGD2UTpntjbDXD1r3oALQ"
+
+    static let experimentalCacheSlotKeys: [String] = [
+        shutterRelaxation,
+        concurrentHPLPMics,
+        photosLocalLight,
+        spatialOverCapture,
+        stereoAudioRec,
+        legacyBatteryInfo,
+        highLuminanceAOD,
+        carPlay2,
+        touchDelivery120Hz,
+        hearingAidEQ,
+        breathingDisturbances,
+        usBloodOxygen,
+        workoutUltra,
+        siriHub,
+    ]
+}
+
+final class GestaltStore: ObservableObject {
+    static let shared = GestaltStore()
+    
+    @Published var mgCurrentDict = NSMutableDictionary()
+    var cacheExtra: NSMutableDictionary {
+        return mgCurrentDict["CacheExtra"] as? NSMutableDictionary ?? NSMutableDictionary()
+    }
+
+    /// Set after a factory restore so the Gestalt page reloads its staged dict.
+    @Published var needsGestaltReload = false
+
+    init() {}
+
+    /// Load the live MobileGestalt dict from disk if the store is still empty,
+    /// so tabs that never visited the Gestalt page (e.g. Home's live verifier)
+    /// can show staged values. Best effort and silent: the Gestalt page's own
+    /// loader re-reads with full vault handling and alerts on its first visit.
+    
+    // MARK: helpers
+    func originalCacheExtraValue(forKey key: String) -> Any? {
+        guard let ogDict = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL),
+              let ogCacheExtra = ogDict["CacheExtra"] as? NSDictionary else {
+            return nil
+        }
+        return ogCacheExtra[key]
+    }
+    
+    func restoreOrRemoveKey(_ key: String) {
+        if let ogVal = originalCacheExtraValue(forKey: key) {
+            self.cacheExtra[key] = ogVal
+        } else {
+            self.cacheExtra.removeObject(forKey: key)
+        }
+    }
+
+    
+    // MARK: bindings
+    
+    // 目标地区（更改地区要改成的地区，默认美国）
+    var preferredTargetRegion: MGTargetRegion {
+        get {
+            let raw = UserDefaults.standard.string(forKey: MGTargetRegion.defaultsKey) ?? MGTargetRegion.us.rawValue
+            return MGTargetRegion(rawValue: raw) ?? .us
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: MGTargetRegion.defaultsKey)
+        }
+    }
+
+    /// 当前所选目标地区的地区代码 / 销售地区后缀（按机型分代：iPhone 17+ 代码不同）
+    var targetRegionCode: String { preferredTargetRegion.regionCode(forProductType: originalHardwareProductType()) }
+    var targetRegionSuffix: String { preferredTargetRegion.regionSuffix(forProductType: originalHardwareProductType()) }
+
+    /// 当前所选目标地区对应的监管型号（无映射时为 nil，如 iPad 选非美地区）
+    var expectedTargetRegModel: String? {
+        let prodType = originalHardwareProductType()
+        let ogReg = (self.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? (self.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
+        return regionalRegulatoryModelNumber(region: preferredTargetRegion, productType: prodType, originalRegModel: ogReg)
+    }
+
+    /// “地区代码展示”行三段：每段 = (显示文字，是否与原始备份不同)。不同 → 蓝色，相同 → 灰色。
+    /// 按两个开关的暂存结果实时计算，未点“应用”也会变。
+    var regionModifyResultSegments: [(text: String, isChanged: Bool)] {
+        let prodType = originalHardwareProductType()
+        // 地区代码：备份值 = 原始备份（含国行 CH 修正）；显示值 = 暂存值优先，否则备份值
+        let backupCode: String = {
+            if let ogCode = originalCacheExtraValue(forKey: MGKey.regionCode) as? String, !ogCode.isEmpty {
+                return (ogCode == "LL" && isConfirmedChinaHardwareFromCacheData()) ? "CH" : ogCode
+            } else if isConfirmedChinaHardwareFromCacheData() {
+                return "CH"
+            } else {
+                return "原机值"
+            }
+        }()
+        let code: String = {
+            if let staged = self.cacheExtra[MGKey.regionCode] as? String, !staged.isEmpty { return staged }
+            return backupCode
+        }()
+        // 销售地区后缀：备份值 = 原始备份（含国行 CH/A 修正）
+        let backupSuffix: String = {
+            if let ogSys = originalCacheExtraValue(forKey: MGKey.regionSysconfig) as? String, !ogSys.isEmpty {
+                return (ogSys == "LL/A" && isConfirmedChinaHardwareFromCacheData()) ? "CH/A" : ogSys
+            } else if isConfirmedChinaHardwareFromCacheData() {
+                return "CH/A"
+            } else {
+                return "原机值"
+            }
+        }()
+        let suffix: String = {
+            if let staged = self.cacheExtra[MGKey.regionSysconfig] as? String, !staged.isEmpty { return staged }
+            return backupSuffix
+        }()
+        // 监管型号：备份值 = 原始备份（含国行型号修正）
+        let backupModel: String = {
+            if let ogReg = originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String, !ogReg.isEmpty {
+                if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ""),
+                   ogReg == usModel,
+                   isConfirmedChinaHardwareFromCacheData(),
+                   let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                    return cnModel
+                } else {
+                    return ogReg
+                }
+            } else if isConfirmedChinaHardwareFromCacheData(),
+                      let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                return cnModel
+            } else {
+                return "原机值"
+            }
+        }()
+        let model: String = {
+            if let staged = self.cacheExtra[MGKey.regModelNumber] as? String, !staged.isEmpty { return staged }
+            return backupModel
+        }()
+        return [(code, code != backupCode), (suffix, suffix != backupSuffix), (model, model != backupModel)]
+    }
+
+    func isConfirmedChinaHardwareFromCacheData() -> Bool {
+        let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
+        if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true) {
+            if let origFlags = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: savedOrig) {
+                if origFlags.greenTea || origFlags.wapi == true {
+                    return true
+                }
+            }
+            if let wOff = layout.wapiOffset, data[wOff] == 1 {
+                return true
+            }
+        }
+        return false
+    }
+
+    private func restoreNonUSRegionSysconfig() {
+        if let ogSys = originalCacheExtraValue(forKey: MGKey.regionSysconfig) as? String, !ogSys.isEmpty {
+            if ogSys == "LL/A" && isConfirmedChinaHardwareFromCacheData() {
+                self.cacheExtra[MGKey.regionSysconfig] = "CH/A"
+            } else {
+                self.cacheExtra[MGKey.regionSysconfig] = ogSys
+            }
+        } else if isConfirmedChinaHardwareFromCacheData() {
+            self.cacheExtra[MGKey.regionSysconfig] = "CH/A"
+        } else {
+            self.cacheExtra.removeObject(forKey: MGKey.regionSysconfig)
+        }
+    }
+
+    private func restoreNonUSRegulatoryModel() {
+        let prodType = originalHardwareProductType()
+        if let ogReg = originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String, !ogReg.isEmpty {
+            if let usModel = usRegulatoryModelNumber(productType: prodType, originalRegModel: ""),
+               ogReg == usModel,
+               isConfirmedChinaHardwareFromCacheData(),
+               let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+                self.cacheExtra[MGKey.regModelNumber] = cnModel
+            } else {
+                self.cacheExtra[MGKey.regModelNumber] = ogReg
+            }
+        } else if isConfirmedChinaHardwareFromCacheData(),
+                  let cnModel = chinaRegulatoryModelNumber(productType: prodType) {
+            self.cacheExtra[MGKey.regModelNumber] = cnModel
+        } else {
+            self.cacheExtra.removeObject(forKey: MGKey.regModelNumber)
+        }
+    }
+
+    /// 两个地区开关是否处于开启状态（按暂存值判断）
+    var isRegionCodeStaged: Bool {
+        (self.cacheExtra[MGKey.regionCode] as? String) == targetRegionCode
+    }
+    var isSalesRegionAndRegModelStaged: Bool {
+        guard (self.cacheExtra[MGKey.regionSysconfig] as? String) == targetRegionSuffix else { return false }
+        if let targetModel = expectedTargetRegModel {
+            return (self.cacheExtra[MGKey.regModelNumber] as? String) == targetModel
+        }
+        return true
+    }
+    /// “更改地区代码”开关：只负责地区代码。开 = 改成目标地区代码；关 = 恢复备份的地区代码。
+    func mgRegionCodeBinding() -> Binding<Bool> {
+        return Binding<Bool>(
+            get: { self.isRegionCodeStaged },
+            set: { enabled in
+                self.objectWillChange.send()
+                if enabled {
+                    self.applyRegionCode()
+                } else {
+                    self.restoreRegionCode()
+                }
+            }
+        )
+    }
+
+    /// “更改销售地区”开关：只负责销售地区 + 监管型号。开 = 改成目标销售地区与监管型号；关 = 恢复备份的销售地区与监管型号。
+    func mgSalesRegionAndRegModelBinding() -> Binding<Bool> {
+        return Binding<Bool>(
+            get: { self.isSalesRegionAndRegModelStaged },
+            set: { enabled in
+                self.objectWillChange.send()
+                if enabled {
+                    self.applySalesRegionAndRegModel()
+                } else {
+                    self.restoreSalesRegionAndRegModel()
+                }
+            }
+        )
+    }
+
+    /// 仅写地区代码（RegionCode），销售地区与监管型号不动
+    func applyRegionCode(region: MGTargetRegion? = nil) {
+        let target = region ?? preferredTargetRegion
+        let prodType = originalHardwareProductType()
+        self.cacheExtra[MGKey.regionCode] = target.regionCode(forProductType: prodType)
+    }
+
+    /// 恢复地区代码为备份值（国行硬件 LL → CH 修正）
+    func restoreRegionCode() {
+        if let ogCode = self.originalCacheExtraValue(forKey: MGKey.regionCode) as? String, !ogCode.isEmpty {
+            if ogCode == "LL" && self.isConfirmedChinaHardwareFromCacheData() {
+                self.cacheExtra[MGKey.regionCode] = "CH"
+            } else {
+                self.cacheExtra[MGKey.regionCode] = ogCode
+            }
+        } else if self.isConfirmedChinaHardwareFromCacheData() {
+            self.cacheExtra[MGKey.regionCode] = "CH"
+        } else {
+            self.cacheExtra.removeObject(forKey: MGKey.regionCode)
+        }
+    }
+
+    /// 仅写销售地区（RegionInfoFromSysconfig + 旧版 RegionInfo）与监管型号
+    func applySalesRegionAndRegModel(region: MGTargetRegion? = nil) {
+        let target = region ?? preferredTargetRegion
+        let prodType = originalHardwareProductType()
+        let suffix = target.regionSuffix(forProductType: prodType)
+        self.cacheExtra[MGKey.regionSysconfig] = suffix
+        if !raveSupported(), self.originalCacheExtraValue(forKey: MGKey.regionInfo) != nil {
+            self.cacheExtra[MGKey.regionInfo] = suffix
+        } else {
+            self.cacheExtra.removeObject(forKey: MGKey.regionInfo)
+        }
+        let ogRegModel = (self.originalCacheExtraValue(forKey: MGKey.regModelNumber) as? String) ?? (self.cacheExtra[MGKey.regModelNumber] as? String) ?? ""
+        if let model = regionalRegulatoryModelNumber(region: target, productType: prodType, originalRegModel: ogRegModel) {
+            self.cacheExtra[MGKey.regModelNumber] = model
+        }
+    }
+
+    /// 恢复销售地区与监管型号为备份值
+    func restoreSalesRegionAndRegModel() {
+        self.restoreNonUSRegionSysconfig()
+        self.restoreNonUSRegulatoryModel()
+        if raveSupported() {
+            self.cacheExtra.removeObject(forKey: MGKey.regionInfo)
+        } else {
+            self.restoreOrRemoveKey(MGKey.regionInfo)
+        }
+    }
+
+    func mgTargetRegionBinding() -> Binding<MGTargetRegion> {
+        return Binding<MGTargetRegion>(
+            get: { self.preferredTargetRegion },
+            set: { newRegion in
+                let codeOn = self.isRegionCodeStaged
+                let salesOn = self.isSalesRegionAndRegModelStaged
+                self.objectWillChange.send()
+                self.preferredTargetRegion = newRegion
+                if codeOn {
+                    self.applyRegionCode(region: newRegion)
+                }
+                if salesOn {
+                    self.applySalesRegionAndRegModel(region: newRegion)
+                }
+            }
+        )
+    }
+
+    // MARK: - Dynamic CacheData Resolution & Strictly Gated Bindings
+
+    func canModifyGreenTeaCache() -> Bool {
+        if case .success = MGCacheDataCoordinator.shared.resolveValidated(for: mgCurrentDict) {
+            return true
+        }
+        return false
+    }
+
+    func canModifyWapiCache() -> Bool {
+        if case .success((let layout, _)) = MGCacheDataCoordinator.shared.resolveValidated(for: mgCurrentDict, checkWapiSlot: true),
+           layout.wapiOffset != nil {
+            return true
+        }
+        return false
+    }
+
+    func mgChinaRestrictionCacheBinding() -> Binding<Bool> {
+        return Binding<Bool>(
+            get: {
+                guard case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict) else {
+                    return false
+                }
+                return data[layout.greenTeaOffset] == 0 && data[layout.notGreenTeaOffset] == 1
+            },
+            set: { enabled in
+                switch MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict) {
+                case .failure(let err):
+                    print("[!] (mg-cache) 拒绝修改 green-tea：\(err.localizedDescription)")
+                    Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: err.localizedDescription)
+                case .success((let layout, var data)):
+                    let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
+                    if enabled {
+                        data[layout.greenTeaOffset] = 0
+                        data[layout.notGreenTeaOffset] = 1
+                    } else {
+                        if let orig = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: savedOrig),
+                           !(orig.greenTea == false && orig.notGreenTea == true) {
+                            data[layout.greenTeaOffset] = orig.greenTea ? 1 : 0
+                            data[layout.notGreenTeaOffset] = orig.notGreenTea ? 1 : 0
+                        } else {
+                            data[layout.greenTeaOffset] = 1
+                            data[layout.notGreenTeaOffset] = 0
+                        }
+                    }
+
+                    let testDict = NSMutableDictionary(dictionary: self.mgCurrentDict)
+                    testDict["CacheData"] = data
+                    switch layout.validatePlist(testDict) {
+                    case .failure(let err):
+                        print("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)")
+                        Alertinator.shared.alert(title: "缓存数据校验未通过，已拒绝修改！", body: err.localizedDescription)
+                    case .success:
+                        self.objectWillChange.send()
+                        self.mgCurrentDict["CacheData"] = data
+                    }
+                }
+            }
+        )
+    }
+
+    func mgWapiWifiBinding() -> Binding<Bool> {
+        return Binding<Bool>(
+            get: {
+                guard case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true),
+                      let wOff = layout.wapiOffset else {
+                    return false
+                }
+                return data[wOff] == 0
+            },
+            set: { enabled in
+                switch MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true) {
+                case .failure(let err):
+                    print("[!] (mg-cache) 拒绝修改 wapi：\(err.localizedDescription)")
+                    Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: err.localizedDescription)
+                case .success((let layout, var data)):
+                    guard let wOff = layout.wapiOffset else {
+                        Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: "当前系统库未能唯一解析 wapi 槽位偏移。")
+                        return
+                    }
+                    let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
+                    if enabled {
+                        data[wOff] = 0
+                    } else {
+                        if let orig = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: savedOrig),
+                           let origWapi = orig.wapi,
+                           origWapi == true {
+                            data[wOff] = 1
+                        } else {
+                            data[wOff] = 1
+                        }
+                    }
+
+                    let testDict = NSMutableDictionary(dictionary: self.mgCurrentDict)
+                    testDict["CacheData"] = data
+                    switch layout.validatePlist(testDict, checkWapiSlot: true) {
+                    case .failure(let err):
+                        print("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)")
+                        Alertinator.shared.alert(title: "缓存数据校验未通过，已拒绝修改！", body: err.localizedDescription)
+                    case .success:
+                        self.objectWillChange.send()
+                        self.mgCurrentDict["CacheData"] = data
+                    }
+                }
+            }
+        )
+    }
+
+}
